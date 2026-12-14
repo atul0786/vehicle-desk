@@ -20,6 +20,7 @@ create table public.entries(
   remarks text,
   created_by uuid not null default auth.uid() references auth.users,
   created_at timestamptz not null default now(),
+  updated_at timestamptz,
   constraint dcn_le_cn check (dcn is null or cn is null or dcn<=cn),
   constraint dart_le_art check (dart is null or art is null or dart<=art),
   constraint out_after_in check (in_time is null or out_time is null or out_time>=in_time));
@@ -31,6 +32,10 @@ $$ select exists(select 1 from public.profiles where id=auth.uid() and role='adm
 create function public.handle_new_user() returns trigger language plpgsql security definer set search_path=public as
 $$ begin insert into public.profiles(id,email,name) values (new.id,new.email,coalesce(new.raw_user_meta_data->>'name',split_part(new.email,'@',1))); return new; end $$;
 create trigger on_auth_user_created after insert on auth.users for each row execute function public.handle_new_user();
+
+create function public.touch_updated_at() returns trigger language plpgsql as
+$$ begin new.updated_at := now(); return new; end $$;
+create trigger entries_touch_updated_at before update on public.entries for each row execute function public.touch_updated_at();
 
 alter table public.profiles enable row level security;
 alter table public.settings enable row level security;
@@ -49,5 +54,95 @@ create policy entries_admin_delete on public.entries for delete to authenticated
 
 revoke all on all tables in schema public from anon;
 grant select,insert,update,delete on all tables in schema public to authenticated;
+
+-- v2 RPCs: allow entry users to mark OUT or update their own today's entries safely
+create or replace function public.entry_mark_driver_out(
+  p_driver text,
+  p_out_time time
+) returns int
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_uid uuid := auth.uid();
+  v_today date := (now() at time zone 'Asia/Kolkata')::date;
+  v_count int;
+begin
+  if v_uid is null then raise exception 'Not authenticated'; end if;
+  if p_out_time is null then raise exception 'OUT time is required'; end if;
+
+  update public.entries
+  set out_time = p_out_time, updated_at = now()
+  where driver = p_driver
+    and entry_date = v_today
+    and (created_at at time zone 'Asia/Kolkata')::date = v_today
+    and spec <> 'ABSENT'
+    and (created_by = v_uid or public.is_admin());
+
+  get diagnostics v_count = row_count;
+  if v_count = 0 then raise exception 'No active IN entry found for % today', p_driver; end if;
+  return v_count;
+end;
+$$;
+
+create or replace function public.entry_update_today(
+  p_id uuid,
+  p_trip text default null,
+  p_in_time time default null,
+  p_out_time time default null,
+  p_drs text default null,
+  p_ready_time time default null,
+  p_close_time time default null,
+  p_cn int default null,
+  p_art int default null,
+  p_dcn int default null,
+  p_dart int default null,
+  p_spec text default '',
+  p_remarks text default null
+) returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_uid uuid := auth.uid();
+  v_today date := (now() at time zone 'Asia/Kolkata')::date;
+  v_row public.entries%rowtype;
+begin
+  if v_uid is null then raise exception 'Not authenticated'; end if;
+  select * into v_row from public.entries where id = p_id;
+  if not found then raise exception 'Entry not found'; end if;
+
+  if not public.is_admin() then
+    if v_row.created_by <> v_uid then raise exception 'Permission denied: not your entry'; end if;
+    if v_row.entry_date <> v_today or (v_row.created_at at time zone 'Asia/Kolkata')::date <> v_today then
+      raise exception 'Only today''s entries can be updated by entry users';
+    end if;
+  end if;
+
+  update public.entries
+  set trip       = coalesce(nullif(p_trip, ''), trip),
+      in_time    = p_in_time,
+      out_time   = p_out_time,
+      drs        = nullif(trim(coalesce(p_drs, '')), ''),
+      ready_time = p_ready_time,
+      close_time = p_close_time,
+      cn         = p_cn,
+      art        = p_art,
+      dcn        = p_dcn,
+      dart       = p_dart,
+      spec       = coalesce(p_spec, ''),
+      remarks    = nullif(trim(coalesce(p_remarks, '')), ''),
+      updated_at = now()
+  where id = p_id;
+end;
+$$;
+
+revoke all on function public.entry_mark_driver_out(text, time) from public, anon;
+grant execute on function public.entry_mark_driver_out(text, time) to authenticated;
+revoke all on function public.entry_update_today(uuid, text, time, time, text, time, time, int, int, int, int, text, text) from public, anon;
+grant execute on function public.entry_update_today(uuid, text, time, time, text, time, time, int, int, int, int, text, text) to authenticated;
+
 -- AFTER creating your own login in Authentication -> Users, make yourself admin:
 -- update public.profiles set role='admin' where email='YOUR-EMAIL';
