@@ -23,10 +23,16 @@ Ek hi `index.html`: login ke baad role aur assigned branch dekh kar page badalta
 
 1. **Supabase SQL Editor** kholo → `New query` → **`schema_v2.sql`** paste karke **Run** dabao.
    - *(Purana `schema.sql` dobara mat chalana; sirf `schema_v2.sql` chalana hai.)*
-2. **GitHub** par `vehicle-desk` repo mein updated **`index.html`** (aur chaho to `schema_v2.sql`, `schema.sql`, `README.md`) upload karke **Commit changes** karo.
-3. Live site par `Ctrl+F5` refresh karo.
-4. **Branches & Logins set karo:**
+2. **In-App User Creation enable karo (1-time, 30 sec — bina CLI ke):**
+   - Supabase Dashboard → **Edge Functions** → **Deploy a new function** → **Via Editor**.
+   - Function name: **`manage-users`**
+   - File `supabase/functions/manage-users/index.ts` ka code paste karke **Deploy function** dabao.
+   - Function ki **Details / Settings** mein **Verify JWT with legacy secret** ko **OFF** karo (function andar khud JWT aur `admin` role verify karti hai, isse `sb_publishable_` keys aur CORS bina error chalte hain).
+   - Ab Admin ko kabhi Supabase kholne ki zaroorat nahi — **Users** tab se hi naye branch logins banenge, password reset honge aur delete honge!
+3. **GitHub** par `vehicle-desk` repo mein updated **`index.html`** upload karke **Commit changes** karo.
+4. Live site par `Ctrl+F5` refresh karo.
+5. **Branches & Logins set karo:**
    - Admin login → **Settings → Branch Manager** → `+ Add Branch` (e.g. `NAGPUR`, `MUMBAI`) → har branch ke alag drivers aur trips add karo.
-   - **Users** tab mein har entry login ke saamne uski **Assigned Branch** chuno.
-5. **Testing ke baad Demo Data Clean karna:**
+   - **Users** tab mein seedha **Create New Branch User** form se naya Mumbai/Nagpur user banao (ya existing user ka **Assigned Branch** change karo).
+6. **Testing ke baad Demo Data Clean karna:**
    - **Entry tab → `🧹 Clear Test Data`** ya **Settings → Test / Demo Data Cleanup** se test branch/date ki entries ya saari test entries 1 click mein delete karke live shuru kar sakte ho.

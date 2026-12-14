@@ -344,7 +344,6 @@
 
   <script>
     const SB_URL='https://owsogtgkpcqkhnloftwo.supabase.co',SB_KEY='sb_publishable_DlIAsRP98wqk0pmCd5KXJg_Uo4uDLkS'; // anon/publishable key is public; RLS enforces access
-    const SB_USERS_URL='https://supabase.com/dashboard/project/owsogtgkpcqkhnloftwo/auth/users';
     const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
     let S={set:{shift:9,gb:'PENDING',tgt:98},branches:[],rows:[],users:[]},sb,ME=null,ROLE='',MY_BRANCH='MAIN',HAS_V2=true,lastSync='';
     let tab='dash',P={f:'',t:'',preset:'all'},HM='',FD='',BR_FILT='ALL',ENTRY_BR='',RPT_DATE='',RPT_TRIP='ALL',RPT_BR='ALL',RPT_SUB='overview',EXC_FILT='ALL';
@@ -1415,35 +1414,45 @@
 
     V.users=()=>{
       const counts={};S.rows.forEach(r=>{if(r.createdBy)counts[r.createdBy]=(counts[r.createdBy]||0)+1});
+      const brOpts=S.branches.map(b=>`<option value="${esc(b.id)}">${esc(b.name)} (${esc(b.id)})</option>`).join('');
       return `<div class="bento bento-dash">
         <div class="box" style="--i:0">
           <div class="box-hdr"><h3>👥 User Accounts, Branches &amp; Roles</h3><span class="tag b">${S.users.length} users</span></div>
           ${tblBox(
-            ['Name','Email','Assigned Branch (Entry Lock)','Entries','Role'],
+            ['Name','Email','Assigned Branch','Entries','Role','Actions'],
             S.users.map(u=>[
-              `<div style="display:flex;gap:5px;align-items:center"><input value="${esc(u.name||'')}" style="width:120px" id="un_${u.id}"><button type="button" class="s xs" onclick="setUserName('${u.id}')">Save</button></div>`,
+              `<div style="display:flex;gap:5px;align-items:center"><input value="${esc(u.name||'')}" style="width:110px" id="un_${u.id}"><button type="button" class="s xs" onclick="setUserName('${u.id}')">Save</button></div>`,
               esc(u.email),
               u.role==='admin'
                 ?`<span class="tag g">All Branches (Admin)</span>`
                 :(HAS_V2?`<select onchange="setUserBranch('${u.id}',this.value)">${S.branches.map(b=>`<option value="${esc(b.id)}" ${(u.branch_id||'MAIN')===b.id?'selected':''}>${esc(b.name)} (${esc(b.id)})</option>`).join('')}</select>`:'<span class="m">Run schema_v2.sql</span>'),
               counts[u.id]||0,
-              `<select onchange="setRole('${u.id}',this.value)"><option ${u.role==='entry'?'selected':''}>entry</option><option ${u.role==='admin'?'selected':''}>admin</option></select>`
+              `<select onchange="setRole('${u.id}',this.value)"><option ${u.role==='entry'?'selected':''}>entry</option><option ${u.role==='admin'?'selected':''}>admin</option></select>`,
+              `<div style="display:flex;gap:4px;justify-content:center">
+                <button type="button" class="s xs" title="Reset Password" onclick="openPasswordModal('${u.id}')">🔑</button>
+                ${u.id!==ME.id?`<button type="button" class="s xs r" title="Delete User" onclick="deleteUserFromApp('${u.id}')">🗑️</button>`:''}
+              </div>`
             ]),null,'No profiles found.',true
           )}
         </div>
         <div class="box" style="--i:1">
-          <div class="box-hdr"><h3>➕ Add New Branch Login (Mumbai / Nagpur)</h3></div>
-          <p class="m" style="margin:0 0 10px;font-size:12.5px">Browser mein password create karne wali secret key rakhna unsafe hota hai, isliye naya login Supabase Dashboard se banta hai (10 sec):</p>
-          <ol style="margin:0 0 12px;padding-left:18px;font-size:12.5px;display:grid;gap:6px">
-            <li>Neeche button se <b>Supabase Users</b> kholo → <b>Add user → Create new user</b> dabao.</li>
-            <li>Email + Password daalo aur <b>Auto Confirm User</b> tick karo → Create.</li>
-            <li>Yahan upar <b>Sync</b> dabao (naya user table mein aa jayega).</li>
-            <li>Uske saamne <b>Assigned Branch</b> mein <b>MUMBAI</b> (ya Nagpur) chuno aur Role <b>entry</b> rakho — ab wo login karega to sirf us branch ka Quick Entry page khulega!</li>
-          </ol>
-          <a class="pbtn" href="${SB_USERS_URL}" target="_blank" rel="noopener">🔗 Open Supabase Users Page ↗</a>
-          <div class="al" style="margin-top:12px;margin-bottom:0;font-size:12px">
-            <span>Tip: Agar <b>vijay@gmail.com</b> ko hi Mumbai banana hai, to left table mein uska Branch dropdown badal kar <b>MUMBAI</b> kar do — bas!</span>
+          <div class="box-hdr"><h3>➕ Create New Branch User</h3><span class="tag g">Direct Save</span></div>
+          <div class="fgrid" style="grid-template-columns:1fr 1fr">
+            <label class="span2">Full Name<input id="nu_name" placeholder="e.g. Ajay (Mumbai)"></label>
+            <label class="span2">Login Email<input id="nu_email" type="email" placeholder="e.g. mumbai@saachi.com"></label>
+            <label class="span2">Password (min 6 chars)
+              <div class="trow">
+                <input id="nu_pass" type="password" placeholder="Enter password">
+                <button type="button" class="now-btn" onclick="const p=$('#nu_pass');p.type=p.type==='password'?'text':'password'">👁️</button>
+              </div>
+            </label>
+            <label>Assign Branch<select id="nu_br">${brOpts}</select></label>
+            <label>Role<select id="nu_role"><option value="entry">entry (Only Branch Entry)</option><option value="admin">admin (All Access)</option></select></label>
           </div>
+          <div class="bar" style="margin-top:12px;margin-bottom:6px">
+            <button type="button" id="nu_btn" class="p" style="width:100%" onclick="createUserFromApp()">➕ Create &amp; Assign User</button>
+          </div>
+          <p class="m" style="margin:4px 0 0;font-size:11.5px">Saves directly to Supabase Auth &amp; assigns branch lock immediately (requires 1-time <code>manage-users</code> Edge Function deploy).</p>
         </div>
       </div>`;
     };
@@ -1493,6 +1502,67 @@
       const name=$('#un_'+id).value.trim();if(!name){toast('Name cannot be empty','err');return}
       const {error}=await sb.from('profiles').update({name}).eq('id',id);
       if(error)toast(error.message,'err');else toast('Display name updated!','ok');await load();go();
+    }
+
+    async function callUserAdmin(payload){
+      const {data,error}=await sb.functions.invoke('manage-users',{body:payload});
+      if(error){
+        let msg=error.message||'Request failed';
+        if(error.context&&typeof error.context.json==='function'){
+          try{const j=await error.context.json();if(j&&j.error)msg=j.error}catch(_){}
+        }
+        if(msg.includes('Failed to send a request')||msg.includes('FunctionsFetchError')||msg.includes('not found')){
+          msg='Deploy "manage-users" Edge Function in Supabase once to manage logins from here.';
+        }
+        toast(msg,'err');return null;
+      }
+      return data;
+    }
+
+    async function createUserFromApp(){
+      const name=$('#nu_name').value.trim(),email=$('#nu_email').value.trim().toLowerCase(),password=$('#nu_pass').value;
+      const branch_id=$('#nu_br').value||'MAIN',role=$('#nu_role').value||'entry';
+      if(!email||!email.includes('@')){toast('Enter a valid email','err');return}
+      if(password.length<6){toast('Password must be at least 6 characters','err');return}
+      const b=$('#nu_btn');if(b){b.disabled=true;b.textContent='Creating...'}
+      try{
+        const res=await callUserAdmin({action:'create',name,email,password,branch_id,role});
+        if(res&&res.ok){
+          toast(`Created ${email} (${branchName(branch_id)} • ${role})!`,'ok');
+          await load();go();
+        }
+      }finally{if(b){b.disabled=false;b.textContent='➕ Create & Assign User'}}
+    }
+
+    function openPasswordModal(id){
+      const u=S.users.find(x=>x.id===id);if(!u)return;
+      openModal(`
+        <div class="modal-hdr"><h3>🔑 Reset Password – ${esc(u.email)}</h3><button type="button" class="s xs" onclick="closeModal()">✕</button></div>
+        <div class="fgrid" style="grid-template-columns:1fr">
+          <label>New Password (min 6 characters)
+            <div class="trow"><input id="rp_pass" type="password" placeholder="Enter new password"><button type="button" class="now-btn" onclick="const p=$('#rp_pass');p.type=p.type==='password'?'text':'password'">👁️</button></div>
+          </label>
+        </div>
+        <div class="bar" style="margin-top:12px;margin-bottom:0;justify-content:flex-end">
+          <button type="button" class="s" onclick="closeModal()">Cancel</button>
+          <button type="button" class="p" onclick="submitPasswordReset('${u.id}')">Update Password</button>
+        </div>
+      `);
+    }
+
+    async function submitPasswordReset(id){
+      const password=$('#rp_pass').value;
+      if(password.length<6){toast('Password must be at least 6 characters','err');return}
+      const res=await callUserAdmin({action:'password',user_id:id,password});
+      if(res&&res.ok){toast('Password updated!','ok');closeModal()}
+    }
+
+    async function deleteUserFromApp(id){
+      const u=S.users.find(x=>x.id===id);if(!u)return;
+      if(id===ME.id){toast('Cannot delete your own account','err');return}
+      if(!confirm(`Delete login ${u.email} permanently?`))return;
+      const res=await callUserAdmin({action:'delete',user_id:id});
+      if(res&&res.ok){toast(`Deleted user ${u.email}`,'ok');await load();go()}
     }
 
     // Delegated Events
