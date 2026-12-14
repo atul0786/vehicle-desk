@@ -80,7 +80,8 @@ create policy branches_admin on public.branches for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
 
 revoke all on public.branches from anon;
-grant select, insert, update, delete on public.branches to authenticated;
+grant select, insert, update, delete on public.branches to authenticated, service_role;
+grant select, insert, update, delete on all tables in schema public to service_role;
 
 drop policy if exists entries_insert on public.entries;
 create policy entries_insert on public.entries for insert to authenticated
@@ -93,11 +94,15 @@ drop policy if exists entries_read on public.entries;
 create policy entries_read on public.entries for select to authenticated
   using (
     public.is_admin()
-    or (
-      created_by = auth.uid()
-      and branch_id = public.my_branch()
-      and (created_at at time zone 'Asia/Kolkata')::date = (now() at time zone 'Asia/Kolkata')::date
-    )
+    or branch_id = public.my_branch()
+  );
+
+drop policy if exists profiles_read on public.profiles;
+create policy profiles_read on public.profiles for select to authenticated
+  using (
+    id = auth.uid()
+    or public.is_admin()
+    or branch_id = public.my_branch()
   );
 
 -- 6. Secure RPC: Entry user (or admin) marks OUT on today's active entries of their branch

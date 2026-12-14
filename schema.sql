@@ -69,18 +69,18 @@ alter table public.entries enable row level security;
 
 create policy branches_read on public.branches for select to authenticated using (public.is_admin() or id=public.my_branch());
 create policy branches_admin on public.branches for all to authenticated using (public.is_admin()) with check (public.is_admin());
-create policy profiles_read on public.profiles for select to authenticated using (id=auth.uid() or public.is_admin());
+create policy profiles_read on public.profiles for select to authenticated using (id=auth.uid() or public.is_admin() or branch_id=public.my_branch());
 create policy profiles_admin_write on public.profiles for update to authenticated using (public.is_admin()) with check (public.is_admin());
 create policy settings_read on public.settings for select to authenticated using (true);
 create policy settings_admin on public.settings for all to authenticated using (public.is_admin()) with check (public.is_admin());
 create policy entries_insert on public.entries for insert to authenticated with check (created_by=auth.uid() and (public.is_admin() or branch_id=public.my_branch()));
 create policy entries_read on public.entries for select to authenticated using (
-  public.is_admin() or (created_by=auth.uid() and branch_id=public.my_branch() and (created_at at time zone 'Asia/Kolkata')::date=(now() at time zone 'Asia/Kolkata')::date));
+  public.is_admin() or branch_id=public.my_branch());
 create policy entries_admin_update on public.entries for update to authenticated using (public.is_admin()) with check (public.is_admin());
 create policy entries_admin_delete on public.entries for delete to authenticated using (public.is_admin());
 
 revoke all on all tables in schema public from anon;
-grant select,insert,update,delete on all tables in schema public to authenticated;
+grant select,insert,update,delete on all tables in schema public to authenticated, service_role;
 
 create or replace function public.entry_mark_driver_out(p_driver text, p_out_time time) returns int
 language plpgsql security definer set search_path = public as $$

@@ -348,6 +348,7 @@
     let S={set:{shift:9,gb:'PENDING',tgt:98},branches:[],rows:[],users:[]},sb,ME=null,ROLE='',MY_BRANCH='MAIN',HAS_V2=true,lastSync='';
     let tab='dash',P={f:'',t:'',preset:'all'},HM='',FD='',BR_FILT='ALL',ENTRY_BR='',RPT_DATE='',RPT_TRIP='ALL',RPT_BR='ALL',RPT_SUB='overview',EXC_FILT='ALL';
     let ADM_MODE='quick',ADM_FILT={allDates:false,driver:'ALL',trip:'ALL',status:'ALL',q:''},SET_BR='',SEL_IDS=new Set();
+    let UFILT={preset:'all',f:'',t:'',month:'',driver:'ALL',trip:'ALL',status:'ALL',user:'ALL',q:'',sub:'entries'};
     let EUI={driver:'',mode:'in_drs',showForm:false,bulkSet:false},BUSY=false;
 
     // Theme
@@ -511,7 +512,8 @@
           all=all.concat(data);if(data.length<1000)break;from+=1000;
         }
         S.rows=all.map(fromDB);
-        if(ROLE==='admin'){const p=await sb.from('profiles').select('*').order('email');S.users=p.data||[]}
+        const p=await sb.from('profiles').select('id,email,name,role,branch_id').order('email');
+        S.users=p.data||[];
         if(!SET_BR||!S.branches.some(b=>b.id===SET_BR))SET_BR=S.branches[0].id;
         if(ENTRY_BR&&!S.branches.some(b=>b.id===ENTRY_BR))ENTRY_BR=S.branches[0].id;
         lastSync=nowHHMM();
@@ -842,6 +844,7 @@
 
       if(EUI.driver){
         const d=EUI.driver,drs=dayRows.filter(r=>r.driver===d),w=Hday.find(x=>x.driver===d),isAbs=drs.some(r=>r.spec==='ABSENT');
+        const canOutDriver=ROLE==='admin'||drs.some(r=>r.createdBy===ME.id);
         const defaultIn=(w&&w.in!=null)?minToHHMM(w.in):nowHHMM(),defTrip=trList[0]||'Trip-1';
 
         h+=`<div id="step2-panel" style="border-top:2px solid var(--y);padding-top:10px;margin-top:2px">
@@ -850,7 +853,7 @@
             ${drs.length?`<button type="button" class="s xs" onclick="EUI.showForm=!EUI.showForm;go()">${EUI.showForm?'Hide Form':'➕ Add Another DRS'}</button>`:''}
           </div>`;
 
-        if(!isAbs&&w&&w.miss){
+        if(!isAbs&&w&&w.miss&&canOutDriver){
           h+=`<div class="out-banner">
             <div><div style="display:flex;align-items:center;gap:6px;font-weight:700"><span class="pulse"></span> ON DUTY since ${f12(minToHHMM(w.in))}</div><div class="m" style="font-size:11.5px">Tap Mark Vehicle OUT when leaving</div></div>
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
@@ -862,17 +865,18 @@
 
         if(drs.length){
           h+=`<div style="display:grid;gap:6px;margin-bottom:${EUI.showForm?'10px':'0'}">${drs.map(r=>{
-            const s=st(r),p=pc(r);
+            const s=st(r),p=pc(r),canMod=ROLE==='admin'||(r.createdBy===ME.id&&r.date===today());
             return `<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:var(--card2);border:1px solid var(--line);border-radius:7px;font-size:12.5px">
               <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
                 <span class="tag ${STC[s]}">${s}</span><b>${esc(r.trip||'–')}</b>
                 <span class="m">DRS <b>${esc(r.drs||'–')}</b></span>
                 <span class="m">${f12(r.inT)}→${r.outT?f12(r.outT):'<b class="o">pending</b>'}</span>
                 ${r.cn!=null?`<span>CN/ART <b>${r.cn}/${r.art||0}</b> • Del <b>${r.dcn||0}/${r.dart||0}</b></span>`:''}
+                ${!canMod&&r.createdBy?`<span class="m">by ${esc(userName(r.createdBy))}</span>`:''}
               </div>
               <div style="display:flex;gap:5px">
-                ${r.spec!=='ABSENT'&&r.cn!=null&&p>0&&r.spec!=='GB OFFICE'?`<button type="button" class="s xs g" data-act="all-del" data-id="${r.id}">✅ All Del</button>`:''}
-                <button type="button" class="s xs" data-act="edit-row" data-id="${r.id}">✏️ Edit</button>
+                ${canMod&&r.spec!=='ABSENT'&&r.cn!=null&&p>0&&r.spec!=='GB OFFICE'?`<button type="button" class="s xs g" data-act="all-del" data-id="${r.id}">✅ All Del</button>`:''}
+                ${canMod?`<button type="button" class="s xs" data-act="edit-row" data-id="${r.id}">✏️ Edit</button>`:''}
                 ${ROLE==='admin'?`<button type="button" class="s xs r" data-act="del-row" data-id="${r.id}">🗑️</button>`:''}
               </div>
             </div>`;
@@ -1054,15 +1058,15 @@
         h+=`<div class="bento bento-2">
           ${renderQuickEntryBox(td)}
           <div class="box" style="--i:1">
-            <div class="box-hdr"><h3>📋 My Entries Today (${myRows.length})</h3><span class="m" style="font-size:11.5px">${esc(branchName(MY_BRANCH))}</span></div>
+            <div class="box-hdr"><h3>📋 Branch Entries Today (${myRows.length})</h3><button type="button" class="s xs" onclick="tab='udash';go()">📊 Full Branch Reports →</button></div>
             ${tblBox(
               ['Driver','Trip','IN → OUT','DRS','CN/ART','Status',''],
               myRows.map(r=>[
                 `<b>${esc(r.driver)}</b>`,esc(r.trip||'–'),`${f12(r.inT)}→${r.outT?f12(r.outT):'<span class="o">pend</span>'}`,
                 esc(r.drs)||'–',r.cn==null?'–':`${r.dcn||0}/${r.cn}`,`<span class="tag ${STC[st(r)]}">${st(r)}</span>`,
-                `<button type="button" class="s xs" data-act="edit-row" data-id="${r.id}">✏️</button>`
+                r.createdBy===ME.id?`<button type="button" class="s xs" data-act="edit-row" data-id="${r.id}">✏️</button>`:`<span class="m" style="font-size:11px">${esc(userName(r.createdBy))}</span>`
               ]),
-              null,'Tap a driver on the left to add an entry.',true
+              null,'Tap a driver on the left to add an entry.',true,true
             )}
           </div>
         </div>`;
@@ -1610,9 +1614,219 @@
     $('#v').addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(t)showTT(e,t.dataset.tip);else hideTT()});
     $('#v').addEventListener('mouseleave',hideTT);
 
+    // Entry User Branch Dashboard & Reports (Read-only for MY_BRANCH)
+    const userName=uid=>{
+      if(!uid)return'–';
+      const u=S.users.find(x=>x.id===uid);
+      return u?(u.name||u.email):((ME&&uid===ME.id)?ME.name:'User');
+    };
+
+    function setUPreset(pr){
+      const td=today();UFILT.preset=pr;UFILT.month='';
+      if(pr==='all'){UFILT.f='';UFILT.t=''}
+      else if(pr==='today'){UFILT.f=td;UFILT.t=td}
+      else if(pr==='yest'){const d=new Date(td+'T00:00:00');d.setDate(d.getDate()-1);const y=d.toLocaleDateString('en-CA');UFILT.f=y;UFILT.t=y}
+      else if(pr==='7d'){const d=new Date(td+'T00:00:00');d.setDate(d.getDate()-6);UFILT.f=d.toLocaleDateString('en-CA');UFILT.t=td}
+      else if(pr==='month'){UFILT.f=td.slice(0,7)+'-01';UFILT.t=td;UFILT.month=td.slice(0,7)}
+      else if(pr==='prev_month'){
+        const d=new Date(td.slice(0,7)+'-01T00:00:00');d.setMonth(d.getMonth()-1);
+        const ym=d.toLocaleDateString('en-CA').slice(0,7),end=new Date(d.getFullYear(),d.getMonth()+1,0);
+        UFILT.f=ym+'-01';UFILT.t=end.toLocaleDateString('en-CA');UFILT.month=ym;
+      }
+      go();
+    }
+
+    function resetUFilters(){
+      UFILT={preset:'all',f:'',t:'',month:'',driver:'ALL',trip:'ALL',status:'ALL',user:'ALL',q:'',sub:UFILT.sub||'entries'};
+      go();
+    }
+
+    function userFilteredRows(){
+      return S.rows.filter(r=>{
+        if(r.branch!==MY_BRANCH)return false;
+        if(UFILT.month&&!r.date.startsWith(UFILT.month))return false;
+        if(!UFILT.month){
+          if(UFILT.f&&r.date<UFILT.f)return false;
+          if(UFILT.t&&r.date>UFILT.t)return false;
+        }
+        if(UFILT.driver!=='ALL'&&r.driver!==UFILT.driver)return false;
+        if(UFILT.trip!=='ALL'&&r.trip!==UFILT.trip)return false;
+        if(UFILT.status!=='ALL'&&st(r)!==UFILT.status)return false;
+        if(UFILT.user!=='ALL'&&r.createdBy!==UFILT.user)return false;
+        if(UFILT.q){
+          const q=UFILT.q.toLowerCase();
+          if(!(r.driver+' '+r.drs+' '+r.trip+' '+r.rem+' '+userName(r.createdBy)).toLowerCase().includes(q))return false;
+        }
+        return true;
+      });
+    }
+
+    function downloadBranchCSV(){
+      const rs=userFilteredRows(),h=['branch','date','trip','driver','in','out','drs','ready','close','cn','art','dcn','dart','special','status','entered_by','remarks'];
+      const csv=[h.join(',')].concat(rs.map(r=>[r.branch,r.date,r.trip,r.driver,r.inT,r.outT,r.drs,r.ready,r.close,r.cn,r.art,r.dcn,r.dart,r.spec,st(r),userName(r.createdBy),r.rem].map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(','))).join('\n');
+      triggerDownload(`${MY_BRANCH.toLowerCase()}-report-${today()}.csv`,csv,'text/csv;charset=utf-8');
+      toast('Branch CSV downloaded!','ok');
+    }
+
+    function renderUdashBody(){
+      const R=userFilteredRows(),C=R.filter(cnt),tc=sum(C,r=>r.cn),dc=sum(C,r=>r.dcn),ta=sum(C,r=>r.art),da=sum(C,r=>r.dart),pcn=tc-dc,pct=tc?dc/tc*100:0;
+      const H=wh(R),tm=sum(H,x=>x.tot),dd=H.filter(x=>x.ok).length,otm=sum(H,x=>x.ot);
+      const ab=R.filter(r=>r.spec==='ABSENT').length,nd=R.filter(r=>st(r)==='NO DRS').length,okTgt=tc>0&&pct>=S.set.tgt;
+      const grp=rs=>{const c=rs.filter(cnt);return{drs:c.length,cn:sum(c,r=>r.cn),dc:sum(c,r=>r.dcn),ta:sum(c,r=>r.art),da:sum(c,r=>r.dart),pa:sum(c,pa),ab:rs.filter(r=>r.spec==='ABSENT').length}};
+
+      let h=`<div class="box" style="margin-bottom:12px;--i:0">
+        <div class="kpi-band">
+          <div class="hero-stat">
+            ${gaugeSVG(pct,okTgt)}
+            <div>
+              <span class="m" style="font-size:11.5px;font-weight:600">${esc(branchName(MY_BRANCH))} Delivery %</span>
+              <b class="${tc?(okTgt?'g':'r'):'m'}" ${tc?`data-count="${pct.toFixed(1)}" data-dec="1" data-sfx="%"`:''}>${tc?pct.toFixed(1)+'%':'–'}</b>
+              <span class="m" style="font-size:11px">Target ${S.set.tgt}% • ART ${pc1(da,ta)} • ${R.length} rows</span>
+            </div>
+          </div>
+          <div class="mini-kpis">
+            ${mkTile('Total CN',tc,'','',tc)}
+            ${mkTile('Delivered CN',dc,'','g',dc)}
+            ${mkTile('Pending CN',pcn,'',pcn?'r':'g',pcn)}
+            ${mkTile('Total ART',ta,'','',ta)}
+            ${mkTile('Delivered ART',da,pc1(da,ta),'g',da)}
+            ${mkTile('Pending ART',ta-da,'',ta-da?'r':'g',ta-da)}
+            ${mkTile('Work Hours',hm(tm),dd+' days','b')}
+            ${mkTile('Avg / Day',dd?hm(Math.round(tm/dd)):'–','OT '+hm(otm))}
+            ${mkTile('Absent / No DRS',ab+' / '+nd,'',ab||nd?'r':'m')}
+          </div>
+        </div>
+      </div>`;
+
+      if(UFILT.sub==='entries'){
+        const sorted=[...R].sort((a,b)=>a.date>b.date?-1:a.date<b.date?1:0);
+        h+=`<div class="bento bento-eq">
+          <div class="box" style="--i:1"><div class="box-hdr"><h3>📈 14-Day Trend (${esc(branchName(MY_BRANCH))})</h3></div>${trendChartSVG(R)}</div>
+          <div class="box" style="--i:2">
+            <div class="box-hdr"><h3>📋 Filtered Entries (${sorted.length})</h3><span class="m" style="font-size:11px">Past dates read-only</span></div>
+            ${tblBox(
+              ['Date','Driver','Trip','IN→OUT','DRS','Del/Tot','By','Status',''],
+              sorted.map(r=>{
+                const canEd=r.createdBy===ME.id&&r.date===today();
+                return [
+                  dt(r.date),`<b>${esc(r.driver)}</b>`,esc(r.trip||'–'),
+                  r.spec==='ABSENT'?'–':`${f12(r.inT)}→${r.outT?f12(r.outT):'<span class="o">pend</span>'}`,
+                  esc(r.drs)||'–',r.cn==null?'–':`${r.dcn||0}/${r.cn}`,
+                  `<span class="m" style="font-size:11px">${esc(userName(r.createdBy))}</span>`,
+                  `<span class="tag ${STC[st(r)]}">${st(r)}</span>`,
+                  canEd?`<button type="button" class="s xs" data-act="edit-row" data-id="${r.id}">✏️</button>`:''
+                ];
+              }),null,'No entries match your filters.',true,true
+            )}
+          </div>
+        </div>`;
+      }else if(UFILT.sub==='datewise'){
+        const days=[...new Set(R.map(r=>r.date))].sort((a,b)=>b.localeCompare(a));
+        const tot=grp(R);
+        h+=`<div class="box" style="--i:1">
+          <div class="box-hdr"><h3>📅 Date-wise Report – ${esc(branchName(MY_BRANCH))}</h3><span class="tag b">${days.length} days</span></div>
+          ${tblBox(
+            ['Date','DRS','Total CN','Del CN','Pend CN','Del ART','Pend ART','Delivery %','Absent','Work Hrs'],
+            days.map(d=>{
+              const rs=R.filter(r=>r.date===d),g=grp(rs);
+              return [dt(d)+(isSun(d)?' <span class="sun-tag">SUN</span>':''),g.drs,g.cn,g.dc,g.cn-g.dc,g.da,g.pa,pc1(g.dc,g.cn),g.ab||'–',hm(sum(wh(rs),x=>x.tot)||null)];
+            }),
+            days.length?['TOTAL',tot.drs,tot.cn,tot.dc,tot.cn-tot.dc,tot.da,tot.pa,pc1(tot.dc,tot.cn),tot.ab,hm(tm||null)]:null,
+            'No date-wise records match filters.',true
+          )}
+        </div>`;
+      }else if(UFILT.sub==='monthwise'){
+        const ms=[...new Set(R.map(r=>r.date.slice(0,7)))].sort();
+        let prevPct=null;
+        h+=`<div class="box" style="--i:1">
+          <div class="box-hdr"><h3>🗓️ Month-wise Report – ${esc(branchName(MY_BRANCH))}</h3><span class="tag b">${ms.length} months</span></div>
+          ${tblBox(
+            ['Month','DRS','Total CN','Del CN','Pend CN','Del ART','Delivery %','MoM Change','Work Hrs','Overtime'],
+            ms.map(mo=>{
+              const rs=R.filter(r=>r.date.startsWith(mo)),g=grp(rs),w=wh(rs),pct=g.cn?g.dc/g.cn*100:null;
+              let mom='–';if(pct!=null&&prevPct!=null){const diff=pct-prevPct;mom=`<span class="${diff>=0?'g':'r'}">${diff>=0?'+':''}${diff.toFixed(1)}%</span>`}
+              if(pct!=null)prevPct=pct;
+              return [new Date(mo+'-01T00:00:00').toLocaleDateString('en-GB',{month:'short',year:'numeric'}),g.drs,g.cn,g.dc,g.cn-g.dc,g.da,pc1(g.dc,g.cn),mom,hm(sum(w,x=>x.tot)||null),hm(sum(w,x=>x.ot)||null)];
+            }),null,'No monthly records match filters.',true
+          )}
+        </div>`;
+      }else{
+        const drvList=[...new Set([...driversForBranch(MY_BRANCH),...R.map(r=>r.driver).filter(Boolean)])];
+        const dr=drvList.map(n=>{
+          const drRows=R.filter(r=>r.driver===n),c=drRows.filter(cnt),w=wh(drRows),lag=readyLagMin(drRows);
+          return{n,d:sum(c,r=>r.dart),p:sum(c,pa),cn:sum(c,r=>r.cn),dc:sum(c,r=>r.dcn),ab:drRows.filter(r=>r.spec==='ABSENT').length,hr:sum(w,x=>x.tot),lag,n1:c.length,any:drRows.length};
+        }).sort((a,b)=>b.d-a.d);
+        const mx=Math.max(1,...dr.map(x=>x.d+x.p));
+
+        const uids=[...new Set([...S.users.filter(u=>(u.branch_id||'MAIN')===MY_BRANCH).map(u=>u.id),...R.map(r=>r.createdBy).filter(Boolean)])];
+        const usrRows=uids.map(uid=>{
+          const ur=R.filter(r=>r.createdBy===uid),g=grp(ur);
+          return{uid,name:userName(uid),totRows:ur.length,g};
+        }).sort((a,b)=>b.totRows-a.totRows);
+
+        h+=`<div class="bento bento-eq">
+          <div class="box" style="--i:1">
+            <div class="box-hdr"><h3>🚚 Driver-wise Report (${dr.length})</h3></div>
+            ${tblBox(
+              ['Driver','Progress','Del/P','Del %','Work Hrs','Lag','Abs'],
+              dr.map(x=>[
+                `<b>${esc(x.n)}</b>`,
+                `<div class="bw"><i style="width:${x.d/mx*100}%;background:var(--g)"></i><i style="width:${x.p/mx*100}%;background:var(--r)"></i></div>`,
+                `${x.d}/${x.p}`,x.cn?pc1(x.dc,x.cn):'–',x.hr?hm(x.hr):'–',x.lag!=null?`${x.lag}m`:'–',x.ab||'–'
+              ]),null,'No driver data.',true
+            )}
+          </div>
+          <div class="box" style="--i:2">
+            <div class="box-hdr"><h3>👤 User-wise Report (Entered By)</h3><span class="m" style="font-size:11px">Click Filter to view user</span></div>
+            ${tblBox(
+              ['User','Entries','DRS','Tot CN','Del CN','Pend CN','Del %',''],
+              usrRows.map(u=>[
+                `<b>${esc(u.name)}</b>`,u.totRows,u.g.drs,u.g.cn,u.g.dc,u.g.cn-u.g.dc,pc1(u.g.dc,u.g.cn),
+                `<button type="button" class="s xs" onclick="UFILT.user='${esc(u.uid)}';UFILT.sub='entries';go()">Filter</button>`
+              ]),null,'No user data.',true
+            )}
+          </div>
+        </div>`;
+      }
+      return h;
+    }
+
+    function updateUdashBody(){
+      const b=$('#udash_body');
+      if(b){b.innerHTML=renderUdashBody();animateCounts()}
+    }
+
+    V.udash=()=>{
+      const brRows=S.rows.filter(r=>r.branch===MY_BRANCH);
+      const drvOpts=[...new Set([...driversForBranch(MY_BRANCH),...brRows.map(r=>r.driver).filter(Boolean)])];
+      const trpOpts=[...new Set([...tripsForBranch(MY_BRANCH),...brRows.map(r=>r.trip).filter(Boolean)])];
+      const usrIds=[...new Set([...S.users.filter(u=>(u.branch_id||'MAIN')===MY_BRANCH).map(u=>u.id),...brRows.map(r=>r.createdBy).filter(Boolean)])];
+
+      return `<div class="toolbar" style="flex-direction:column;align-items:stretch;gap:7px">
+        <div class="bar" style="margin-bottom:0">
+          <span class="br-tag">${esc(branchName(MY_BRANCH))}</span>
+          <div class="pills">${[['all','All Data'],['today','Today'],['yest','Yesterday'],['7d','7 Days'],['month','This Month'],['prev_month','Last Month']].map(([k,l])=>`<button type="button" class="pill ${UFILT.preset===k?'on':''}" onclick="setUPreset('${k}')">${l}</button>`).join('')}</div>
+          <div class="fchip"><span>Month</span><input type="month" value="${UFILT.month}" onchange="UFILT.month=this.value;UFILT.preset='month_pick';go()"></div>
+          <div class="fchip"><span>From</span><input type="date" value="${UFILT.f}" onchange="UFILT.f=this.value;UFILT.month='';UFILT.preset='custom';go()"></div>
+          <div class="fchip"><span>To</span><input type="date" value="${UFILT.t}" onchange="UFILT.t=this.value;UFILT.month='';UFILT.preset='custom';go()"></div>
+          <button type="button" class="s xs" onclick="resetUFilters()">↻ Reset</button>
+          <button type="button" class="p" style="margin-left:auto" onclick="downloadBranchCSV()">⬇️ Export CSV</button>
+        </div>
+        <div class="bar" style="margin-bottom:0">
+          <div class="fchip"><span>Driver</span><select onchange="UFILT.driver=this.value;go()"><option value="ALL">All Drivers</option>${drvOpts.map(d=>`<option ${UFILT.driver===d?'selected':''}>${esc(d)}</option>`).join('')}</select></div>
+          <div class="fchip"><span>Trip</span><select onchange="UFILT.trip=this.value;go()"><option value="ALL">All Trips</option>${trpOpts.map(t=>`<option ${UFILT.trip===t?'selected':''}>${esc(t)}</option>`).join('')}</select></div>
+          <div class="fchip"><span>Status</span><select onchange="UFILT.status=this.value;go()"><option value="ALL">All Status</option>${Object.keys(STC).map(s=>`<option ${UFILT.status===s?'selected':''}>${s}</option>`).join('')}</select></div>
+          <div class="fchip"><span>User</span><select onchange="UFILT.user=this.value;go()"><option value="ALL">All Users</option>${usrIds.map(id=>`<option value="${esc(id)}" ${UFILT.user===id?'selected':''}>${esc(userName(id))}</option>`).join('')}</select></div>
+          <input placeholder="Search DRS, driver, note, user..." value="${esc(UFILT.q)}" oninput="UFILT.q=this.value;updateUdashBody()" style="flex:1;min-width:160px">
+          <div class="pills">${[['entries','📋 Entries & Trend'],['datewise','📅 Date-wise'],['monthwise','🗓️ Month-wise'],['drivers','🚚 Driver & User-wise']].map(([k,l])=>`<button type="button" class="pill ${UFILT.sub===k?'on':''}" onclick="UFILT.sub='${k}';go()">${l}</button>`).join('')}</div>
+        </div>
+      </div>
+      <div id="udash_body">${renderUdashBody()}</div>`;
+    };
+
     // Navigation & Boot
     const TABS=()=>{
-      if(ROLE!=='admin')return[['entry','Quick Entry']];
+      if(ROLE!=='admin')return[['entry','Quick Entry'],['udash','Branch Dashboard']];
       const R=rows(),miss=wh(R).filter(x=>x.miss).length,pend=R.filter(r=>['PENDING','PARTIAL','ABSENT','GB OFFICE','NO DRS'].includes(st(r))).length,excN=miss+pend;
       return [['dash','Dashboard'],['entry','Entry'],['hours','Working Hours'],['official','Official Report'],['rep','Reports'],['exc','Exceptions'+(excN?` <span class="nb">${excN}</span>`:'')],['set','Settings'],['users','Users']];
     };
@@ -1668,7 +1882,7 @@
       tab=ROLE==='admin'?'dash':'entry';renderWho();go();
     }
 
-    async function logout(){await sb.auth.signOut();S.rows=[];ROLE='';ME=null;showLogin()}
+    async function logout(){await sb.auth.signOut();S.rows=[];S.users=[];ROLE='';ME=null;UFILT={preset:'all',f:'',t:'',month:'',driver:'ALL',trip:'ALL',status:'ALL',user:'ALL',q:'',sub:'entries'};showLogin()}
 
     async function boot(){
       if(SB_URL.includes('YOUR-')){$('#v').innerHTML='<div class="al bad">Set SB_URL and SB_KEY at the top of index.html.</div>';return}

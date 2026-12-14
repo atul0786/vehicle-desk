@@ -4,9 +4,8 @@ Ek hi `index.html`: login ke baad role aur assigned branch dekh kar page badalta
 
 ## Roles & Multi-Branch Security
 - **entry** login (Branch-locked):
-  - Har entry user ko Admin apni branch (`MAIN`, `NAGPUR`, `MUMBAI`, etc.) assign karta hai.
-  - Entry user ko **sirf apni branch ka naam, apni branch ke drivers/trips**, aur apni **aaj (IST) ki entries** dikhti hain.
-  - Tap-based **Driver Cards** + 3 quick modes (**Vehicle IN + DRS**, **Only Vehicle IN**, **1-Tap Mark ABSENT**) + **1-Tap Mark Vehicle OUT** / **All Delivered** / **Update** (`schema_v2.sql` RPCs ke through).
+  - **Quick Entry:** Tap-based Driver Cards + 3 quick modes (**Vehicle IN + DRS**, **Only Vehicle IN**, **1-Tap Mark ABSENT**) + **1-Tap Mark Vehicle OUT** / **All Delivered** / **Update** (sirf apni aaj ki entries par).
+  - **Branch Dashboard:** Sirf apni assigned branch ke **Date-wise**, **Month-wise**, **Driver-wise**, **User-wise**, **Trip/Status** filtered reports aur CSV export (`schema_v3.sql` ke baad saari past dates dikhti hain; doosri branches aur edit/delete strictly blocked rehte hain).
 - **admin** login (All Branches Control):
   - Top bar mein **Branch Switcher** (`All Branches` ya specific branch).
   - **Dashboard:** Branch-wise comparison table, Live Fleet Status, 14-day SVG trend chart, Animated Ring Gauge & KPIs.
@@ -21,7 +20,7 @@ Ek hi `index.html`: login ke baad role aur assigned branch dekh kar page badalta
 
 ## Upgrade from v1 to v2 (Agar pehle se setup chal raha hai)
 
-1. **Supabase SQL Editor** kholo → `New query` → **`schema_v2.sql`** paste karke **Run** dabao.
+1. **Supabase SQL Editor** kholo → `New query` → **`schema_v2.sql`** (aur agar entry user ko apni branch ke saare purane din ke reports chahiye to **`schema_v3.sql`** bhi) paste karke **Run** dabao.
    - *(Purana `schema.sql` dobara mat chalana; sirf `schema_v2.sql` chalana hai.)*
 2. **In-App User Creation enable karo (1-time, 30 sec — bina CLI ke):**
    - Supabase Dashboard → **Edge Functions** → **Deploy a new function** → **Via Editor**.
