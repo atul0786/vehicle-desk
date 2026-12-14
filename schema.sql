@@ -1,11 +1,12 @@
--- Vehicle Desk Full Schema (Multi-Branch + RLS + v2 RPCs)
+-- Vehicle Desk Full Schema v4 (Multi-Branch + Vehicle Logs/Readings + Branch-wide Entry Edit)
 -- Run once on a FRESH Supabase project in SQL Editor.
--- (If upgrading an existing v1 database, run schema_v2.sql instead.)
+-- (If upgrading an existing database, run schema_v4.sql instead.)
 
 create table public.branches(
   id text primary key,
   name text not null,
   drivers jsonb not null default '[]'::jsonb,
+  vehicles jsonb not null default '{}'::jsonb,
   trips jsonb not null default '["Trip-1","Trip-2","Trip-3"]'::jsonb,
   active boolean not null default true,
   created_at timestamptz not null default now());
@@ -24,6 +25,26 @@ create table public.settings(
   gb text not null default 'PENDING' check (gb in ('PENDING','EXCLUDE')),
   drivers jsonb not null default '[]', trips jsonb not null default '["Trip-1","Trip-2","Trip-3"]');
 insert into public.settings(id,drivers) values (1,'["VIKRANT","KAILASH","PRASHANT","SATISH","ADITYA","AKBAR","VINOD","NARESH JI"]');
+
+create table public.vehicle_logs(
+  id uuid primary key default gen_random_uuid(),
+  branch_id text not null default 'MAIN' references public.branches(id) on update cascade,
+  log_date date not null,
+  driver text not null,
+  vehicle_no text,
+  in_time time,
+  in_reading numeric check (in_reading >= 0),
+  out_time time,
+  out_reading numeric check (out_reading >= 0),
+  absent boolean not null default false,
+  remarks text,
+  created_by uuid not null default auth.uid() references auth.users,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz,
+  constraint vl_unique_driver_day unique (branch_id, log_date, driver),
+  constraint vl_out_after_in check (in_time is null or out_time is null or out_time >= in_time),
+  constraint vl_reading_ge_in check (in_reading is null or out_reading is null or out_reading >= in_reading));
+create index vehicle_logs_branch_date_idx on public.vehicle_logs(branch_id, log_date);
 
 create table public.entries(
   id uuid primary key default gen_random_uuid(),
@@ -61,10 +82,12 @@ create trigger on_auth_user_created after insert on auth.users for each row exec
 create function public.touch_updated_at() returns trigger language plpgsql as
 $$ begin new.updated_at := now(); return new; end $$;
 create trigger entries_touch_updated_at before update on public.entries for each row execute function public.touch_updated_at();
+create trigger vehicle_logs_touch_updated_at before update on public.vehicle_logs for each row execute function public.touch_updated_at();
 
 alter table public.branches enable row level security;
 alter table public.profiles enable row level security;
 alter table public.settings enable row level security;
+alter table public.vehicle_logs enable row level security;
 alter table public.entries enable row level security;
 
 create policy branches_read on public.branches for select to authenticated using (public.is_admin() or id=public.my_branch());
@@ -73,68 +96,32 @@ create policy profiles_read on public.profiles for select to authenticated using
 create policy profiles_admin_write on public.profiles for update to authenticated using (public.is_admin()) with check (public.is_admin());
 create policy settings_read on public.settings for select to authenticated using (true);
 create policy settings_admin on public.settings for all to authenticated using (public.is_admin()) with check (public.is_admin());
+
+create policy vl_read on public.vehicle_logs for select to authenticated using (public.is_admin() or branch_id=public.my_branch());
+create policy vl_insert on public.vehicle_logs for insert to authenticated with check (public.is_admin() or branch_id=public.my_branch());
+create policy vl_update on public.vehicle_logs for update to authenticated using (public.is_admin() or branch_id=public.my_branch()) with check (public.is_admin() or branch_id=public.my_branch());
+create policy vl_admin_delete on public.vehicle_logs for delete to authenticated using (public.is_admin());
+
 create policy entries_insert on public.entries for insert to authenticated with check (created_by=auth.uid() and (public.is_admin() or branch_id=public.my_branch()));
-create policy entries_read on public.entries for select to authenticated using (
-  public.is_admin() or branch_id=public.my_branch());
-create policy entries_admin_update on public.entries for update to authenticated using (public.is_admin()) with check (public.is_admin());
+create policy entries_read on public.entries for select to authenticated using (public.is_admin() or branch_id=public.my_branch());
+create policy entries_branch_update on public.entries for update to authenticated using (public.is_admin() or branch_id=public.my_branch()) with check (public.is_admin() or branch_id=public.my_branch());
 create policy entries_admin_delete on public.entries for delete to authenticated using (public.is_admin());
 
 revoke all on all tables in schema public from anon;
 grant select,insert,update,delete on all tables in schema public to authenticated, service_role;
 
-create or replace function public.entry_mark_driver_out(p_driver text, p_out_time time) returns int
-language plpgsql security definer set search_path = public as $$
-declare v_uid uuid := auth.uid(); v_today date := (now() at time zone 'Asia/Kolkata')::date; v_count int;
-begin
-  if v_uid is null then raise exception 'Not authenticated'; end if;
-  if p_out_time is null then raise exception 'OUT time is required'; end if;
-  update public.entries set out_time=p_out_time, updated_at=now()
-  where driver=p_driver and entry_date=v_today and (created_at at time zone 'Asia/Kolkata')::date=v_today
-    and spec<>'ABSENT' and (public.is_admin() or (created_by=v_uid and branch_id=public.my_branch()));
-  get diagnostics v_count = row_count;
-  if v_count=0 then raise exception 'No active IN entry found for % today', p_driver; end if;
-  return v_count;
-end $$;
-
-create or replace function public.entry_update_today(
-  p_id uuid, p_trip text default null, p_in_time time default null, p_out_time time default null,
-  p_drs text default null, p_ready_time time default null, p_close_time time default null,
-  p_cn int default null, p_art int default null, p_dcn int default null, p_dart int default null,
-  p_spec text default '', p_remarks text default null
-) returns void language plpgsql security definer set search_path = public as $$
-declare v_uid uuid := auth.uid(); v_today date := (now() at time zone 'Asia/Kolkata')::date; v_row public.entries%rowtype;
-begin
-  if v_uid is null then raise exception 'Not authenticated'; end if;
-  select * into v_row from public.entries where id=p_id;
-  if not found then raise exception 'Entry not found'; end if;
-  if not public.is_admin() then
-    if v_row.created_by<>v_uid or v_row.branch_id<>public.my_branch() then raise exception 'Permission denied: not your branch entry'; end if;
-    if v_row.entry_date<>v_today or (v_row.created_at at time zone 'Asia/Kolkata')::date<>v_today then
-      raise exception 'Only today''s entries can be updated by entry users';
-    end if;
-  end if;
-  update public.entries
-  set trip=coalesce(nullif(p_trip,''),trip), in_time=p_in_time, out_time=p_out_time,
-      drs=nullif(trim(coalesce(p_drs,'')),''), ready_time=p_ready_time, close_time=p_close_time,
-      cn=p_cn, art=p_art, dcn=p_dcn, dart=p_dart, spec=coalesce(p_spec,''),
-      remarks=nullif(trim(coalesce(p_remarks,'')),''), updated_at=now()
-  where id=p_id;
-end $$;
-
 create or replace function public.admin_clear_entries(p_branch_id text default null, p_date date default null) returns int
 language plpgsql security definer set search_path = public as $$
-declare v_count int;
+declare v_e int; v_l int;
 begin
   if not public.is_admin() then raise exception 'Permission denied: admin only'; end if;
   delete from public.entries where (p_branch_id is null or branch_id=p_branch_id) and (p_date is null or entry_date=p_date);
-  get diagnostics v_count = row_count;
-  return v_count;
+  get diagnostics v_e = row_count;
+  delete from public.vehicle_logs where (p_branch_id is null or branch_id=p_branch_id) and (p_date is null or log_date=p_date);
+  get diagnostics v_l = row_count;
+  return v_e + v_l;
 end $$;
 
-revoke all on function public.entry_mark_driver_out(text, time) from public, anon;
-grant execute on function public.entry_mark_driver_out(text, time) to authenticated;
-revoke all on function public.entry_update_today(uuid, text, time, time, text, time, time, int, int, int, int, text, text) from public, anon;
-grant execute on function public.entry_update_today(uuid, text, time, time, text, time, time, int, int, int, int, text, text) to authenticated;
 revoke all on function public.admin_clear_entries(text, date) from public, anon;
 grant execute on function public.admin_clear_entries(text, date) to authenticated;
 

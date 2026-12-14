@@ -28,7 +28,7 @@
     body{margin:0;background:var(--bg);color:var(--ink);font:13.5px/1.4 'Barlow',system-ui,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
     .num,td,th,.kpi-num{font-variant-numeric:tabular-nums}
 
-    /* Compact Sticky Header */
+    /* Header & Nav */
     header{
       background:var(--hd);color:var(--hdt);position:sticky;top:0;z-index:40;
       border-top:5px solid transparent;border-image:repeating-linear-gradient(135deg,#F2B705 0 12px,#131E29 12px 24px) 5;
@@ -72,7 +72,7 @@
     main{padding:12px 16px 24px;max-width:1400px;margin:auto}
     .view-anim{animation:viewEnter .22s var(--ease) both}
 
-    /* Aligned Compact Toolbars */
+    /* Toolbars & Inputs */
     .toolbar{
       display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;
       background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:8px 11px;box-shadow:var(--sh);
@@ -98,19 +98,19 @@
     button{font:inherit;transition:transform .12s var(--ease),background .15s,border-color .15s,box-shadow .15s,opacity .15s}
     button:active:not(:disabled){transform:scale(.97)}
     button:disabled{opacity:.55;cursor:not-allowed}
-    button.p,a.pbtn{
+    button.p{
       background:linear-gradient(135deg,var(--y),#FFD038);border:0;color:#131E29;font:700 13px 'Barlow',sans-serif;
-      padding:6px 13px;height:32px;border-radius:var(--rad-sm);cursor:pointer;text-decoration:none;
+      padding:6px 13px;height:32px;border-radius:var(--rad-sm);cursor:pointer;
       box-shadow:0 2px 8px rgba(242,183,5,.26);display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;
     }
-    button.p:hover:not(:disabled),a.pbtn:hover{filter:brightness(1.03)}
+    button.p:hover:not(:disabled){filter:brightness(1.03)}
     button.gbtn{
-      background:linear-gradient(135deg,var(--g),#24A167);border:0;color:#fff;font:700 13px 'Barlow',sans-serif;
-      padding:7px 14px;height:34px;border-radius:var(--rad-sm);cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+      background:linear-gradient(135deg,var(--g),#24A167);border:0;color:#fff;font:700 12.5px 'Barlow',sans-serif;
+      padding:6px 12px;height:32px;border-radius:var(--rad-sm);cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
     }
     button.rbtn{
-      background:linear-gradient(135deg,var(--r),#DF473B);border:0;color:#fff;font:700 13px 'Barlow',sans-serif;
-      padding:7px 14px;height:34px;border-radius:var(--rad-sm);cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+      background:linear-gradient(135deg,var(--r),#DF473B);border:0;color:#fff;font:700 12.5px 'Barlow',sans-serif;
+      padding:6px 12px;height:32px;border-radius:var(--rad-sm);cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
     }
     button.s{
       background:var(--card);border:1px solid var(--line);color:var(--ink);padding:5px 10px;height:32px;
@@ -119,7 +119,7 @@
     button.s:hover:not(:disabled){background:var(--card2);border-color:var(--mut)}
     button.xs{padding:3px 7px;height:25px;font-size:11.5px;border-radius:5px}
 
-    /* Filter Pills */
+    /* Pills */
     .pills{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
     .pill{
       background:var(--card2);border:1px solid var(--line);color:var(--mut);padding:4px 10px;height:28px;border-radius:999px;
@@ -129,7 +129,7 @@
     .pill.on{background:var(--hd);color:#fff;border-color:var(--hd)}
     :root[data-theme=dark] .pill.on{background:var(--y);color:#131E29;border-color:var(--y)}
 
-    /* Bento Box Grid System */
+    /* Bento Box Grid */
     .bento{display:grid;gap:12px;margin-bottom:12px}
     .bento-2{grid-template-columns:1.05fr 0.95fr}
     .bento-eq{grid-template-columns:1fr 1fr}
@@ -139,47 +139,38 @@
     .box{
       background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:12px 14px;
       box-shadow:var(--sh);min-width:0;display:flex;flex-direction:column;
-      animation:cardIn .22s var(--ease) both;animation-delay:calc(min(var(--i,0),6) * 16ms);
+      animation:cardIn .2s var(--ease) both;animation-delay:calc(min(var(--i,0),6) * 14ms);
     }
     .box.danger{border-color:color-mix(in srgb,var(--r) 35%,transparent);border-left:4px solid var(--r)}
     .box-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;flex-wrap:wrap}
-    .box-hdr h2,.box-hdr h3{margin:0;font:700 16px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.3px;display:flex;align-items:center;gap:6px}
+    .box-hdr h2,.box-hdr h3{margin:0;font:700 16px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
     .scroll-box{overflow:auto;max-height:310px;border:1px solid var(--line);border-radius:var(--rad-sm)}
-    .scroll-box.tall{max-height:430px}
-    .scroll-box.compact th,.scroll-box.compact td{padding:5px 6px;font-size:12px}
+    .scroll-box.tall{max-height:460px}
+    .scroll-box th,.scroll-box td{padding:5px 7px;font-size:12.5px}
+    .scroll-box.compact th,.scroll-box.compact td{padding:4px 6px;font-size:11.5px}
 
-    /* Compact Unified KPI Strip & Mini Tiles */
+    /* KPI Band */
     .kpi-band{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
     @media(max-width:680px){.kpi-band{grid-template-columns:1fr}}
-    .hero-stat{
-      display:flex;align-items:center;gap:12px;padding-right:14px;border-right:1px solid var(--line);min-width:210px;
-    }
+    .hero-stat{display:flex;align-items:center;gap:12px;padding-right:14px;border-right:1px solid var(--line);min-width:210px}
     @media(max-width:680px){.hero-stat{border-right:0;border-bottom:1px solid var(--line);padding-right:0;padding-bottom:10px}}
     .hero-stat b{display:block;font:800 32px/1 'Barlow Condensed',sans-serif;margin:2px 0}
-    .mini-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:7px}
-    .mk{
-      background:var(--card2);border:1px solid var(--line);border-radius:7px;padding:7px 9px;min-width:0;
-      transition:transform .16s var(--ease),border-color .16s;
-    }
+    .mini-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(106px,1fr));gap:7px}
+    .mk{background:var(--card2);border:1px solid var(--line);border-radius:7px;padding:7px 9px;min-width:0;transition:transform .14s var(--ease),border-color .14s}
     .mk:hover{transform:translateY(-1px);border-color:var(--mut)}
     .mk span{display:block;font-size:11px;color:var(--mut);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .mk b{display:block;font:700 22px/1.1 'Barlow Condensed',sans-serif;margin:2px 0}
     .mk small{display:block;font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-    /* Status Mini Chips */
     .st-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
     @media(max-width:460px){.st-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    .st-chip{
-      background:var(--card2);border:1px solid var(--line);border-radius:7px;padding:6px 8px;cursor:pointer;
-      display:flex;align-items:center;justify-content:space-between;gap:6px;transition:transform .14s,border-color .14s;
-    }
+    .st-chip{background:var(--card2);border:1px solid var(--line);border-radius:7px;padding:6px 8px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px;transition:transform .14s,border-color .14s}
     .st-chip:hover{transform:translateY(-1px);border-color:var(--y)}
     .st-chip span{font-size:10.5px;font-weight:700;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .st-chip b{font:800 18px/1 'Barlow Condensed',sans-serif}
 
     .g{color:var(--g)}.r{color:var(--r)}.o{color:var(--o)}.b{color:var(--b)}.m{color:var(--mut)}
 
-    /* Compact Alert Strip */
     .al{
       padding:8px 12px;border-radius:var(--rad-sm);margin-bottom:10px;font-weight:600;font-size:12.5px;
       display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
@@ -187,7 +178,6 @@
     }
     .al.bad{background:color-mix(in srgb,var(--r) 11%,var(--card));border-color:color-mix(in srgb,var(--r) 28%,transparent);border-left-color:var(--r)}
     .al.warn{background:color-mix(in srgb,var(--o) 12%,var(--card));border-color:color-mix(in srgb,var(--o) 32%,transparent);border-left-color:var(--o)}
-
     .pulse{width:8px;height:8px;border-radius:50%;background:var(--g);display:inline-block;flex-shrink:0;box-shadow:0 0 0 0 color-mix(in srgb,var(--g) 65%,transparent);animation:pulseRing 1.8s infinite}
     .pulse.amber{background:var(--o);box-shadow:0 0 0 0 color-mix(in srgb,var(--o) 65%,transparent)}
 
@@ -201,18 +191,19 @@
     tbody tr:hover{background:color-mix(in srgb,var(--y) 8%,var(--card))}
     tfoot td{font-weight:700;background:color-mix(in srgb,var(--y) 16%,var(--card))}
 
-    .bw{display:flex;height:10px;background:var(--bg2);border-radius:999px;overflow:hidden;min-width:95px}
+    .bw{display:flex;height:10px;background:var(--bg2);border-radius:999px;overflow:hidden;min-width:64px}
     .bw i{display:block;transition:width .65s var(--ease)}
     .tag{padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700;border:1px solid currentColor;display:inline-flex;align-items:center;gap:4px}
     .sun-tag{padding:1px 5px;border-radius:4px;font-size:10px;font-weight:700;background:color-mix(in srgb,var(--r) 15%,transparent);color:var(--r)}
     .br-tag{padding:1px 6px;border-radius:4px;font-size:10.5px;font-weight:700;background:color-mix(in srgb,var(--b) 14%,transparent);color:var(--b)}
+    .veh-tag{padding:1px 6px;border-radius:4px;font-size:10.5px;font-weight:700;background:color-mix(in srgb,var(--y) 22%,transparent);color:var(--ink);border:1px solid color-mix(in srgb,var(--y) 45%,transparent)}
 
-    /* Compact Driver Tiles */
+    /* Driver Tiles */
     .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));gap:7px;margin-bottom:10px}
     @media(max-width:480px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     .dtile{
-      background:var(--card2);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;text-align:left;
-      cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:4px;min-height:58px;min-width:0;width:100%;
+      background:var(--card2);border:1.5px solid var(--line);border-radius:8px;padding:7px 9px;text-align:left;
+      cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:3px;min-height:60px;min-width:0;width:100%;
       transition:transform .14s var(--ease),border-color .14s,box-shadow .14s,background .14s;
     }
     .dtile:hover{transform:translateY(-1px);border-color:var(--mut)}
@@ -221,19 +212,22 @@
     .dtile.done{border-left:4px solid var(--b)}
     .dtile.abs{border-left:4px solid var(--r);opacity:.85}
     .dtile .dn{font:700 15px/1.1 'Barlow Condensed',sans-serif;display:flex;align-items:center;justify-content:space-between;gap:4px}
-    .dtile .ds{font-size:11px;color:var(--mut);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+    .dtile .dv{font-size:10.5px;color:var(--mut);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .dtile .ds{font-size:11px;color:var(--mut);display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 
-    /* Aligned 4-col Entry Form Grid */
-    .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
-    @media(max-width:560px){.modes{grid-template-columns:1fr}}
-    .mode-btn{
-      background:var(--card2);border:1.5px solid var(--line);border-radius:8px;padding:7px 10px;text-align:left;cursor:pointer;color:var(--ink);
+    /* Vehicle Attendance & Reading Strip (Separated from DRS!) */
+    .vlog-box{
+      background:linear-gradient(135deg,color-mix(in srgb,var(--b) 8%,var(--card2)),var(--card2));
+      border:1px solid color-mix(in srgb,var(--b) 25%,var(--line));border-left:4px solid var(--b);
+      border-radius:8px;padding:9px 11px;margin-bottom:10px;
     }
-    .mode-btn strong{display:block;font-size:13px}
-    .mode-btn span{display:block;font-size:11px;color:var(--mut)}
-    .mode-btn.on{border-color:var(--y);background:color-mix(in srgb,var(--y) 12%,var(--card))}
-    .mode-btn.abs.on{border-color:var(--r);background:color-mix(in srgb,var(--r) 11%,var(--card))}
+    .vlog-box.abs{border-left-color:var(--r);background:color-mix(in srgb,var(--r) 7%,var(--card2))}
+    .vlog-box.ok{border-left-color:var(--g);background:color-mix(in srgb,var(--g) 7%,var(--card2))}
+    .vgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;align-items:end}
+    @media(max-width:780px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .vgrid label{font-size:11px;font-weight:600;color:var(--mut);display:flex;flex-direction:column;gap:2px;min-width:0}
 
+    /* 4-Col Pure DRS Form Grid */
     .fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
     @media(max-width:720px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     .span2{grid-column:span 2}.span4{grid-column:1/-1}
@@ -245,18 +239,9 @@
     }
     .now-btn:hover{border-color:var(--y);background:color-mix(in srgb,var(--y) 18%,var(--card))}
 
-    .out-banner{
-      background:linear-gradient(135deg,color-mix(in srgb,var(--g) 13%,var(--card)),var(--card));
-      border:1px solid color-mix(in srgb,var(--g) 32%,transparent);border-left:4px solid var(--g);
-      border-radius:8px;padding:9px 12px;margin-bottom:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
-    }
-
-    /* Compact Live Fleet List */
+    /* Live Fleet List */
     .fleet-list{display:grid;gap:6px;max-height:145px;overflow-y:auto}
-    .fleet-item{
-      display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;
-      background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--g);border-radius:7px;font-size:12.5px;
-    }
+    .fleet-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--g);border-radius:7px;font-size:12.5px}
 
     /* SVG Charts & Gauge */
     .chart-wrap{position:relative;width:100%;overflow-x:auto}
@@ -264,10 +249,7 @@
     .chart-line{stroke-dasharray:2000;stroke-dashoffset:2000;animation:lineDraw .9s var(--ease) .1s forwards}
     .chart-bar{transform-box:fill-box;transform-origin:bottom;animation:barRise .45s var(--ease) both;animation-delay:calc(var(--i,0) * 24ms)}
     .hbar{transform-box:fill-box;transform-origin:left;animation:barStretch .5s var(--ease) both;animation-delay:calc(var(--i,0) * 24ms)}
-    .tt{
-      position:fixed;z-index:90;pointer-events:none;background:var(--hd);color:#fff;padding:7px 10px;border-radius:7px;
-      font-size:12px;box-shadow:var(--sh2);border:1px solid rgba(255,255,255,.15);opacity:0;transform:translate(-50%,-100%) translateY(-8px);transition:opacity .12s;white-space:nowrap;
-    }
+    .tt{position:fixed;z-index:90;pointer-events:none;background:var(--hd);color:#fff;padding:7px 10px;border-radius:7px;font-size:12px;box-shadow:var(--sh2);border:1px solid rgba(255,255,255,.15);opacity:0;transform:translate(-50%,-100%) translateY(-8px);transition:opacity .12s;white-space:nowrap}
     .tt.show{opacity:1}
     .gauge{width:76px;height:76px;flex-shrink:0}
     .gauge circle.arc{transition:stroke-dashoffset .8s var(--ease)}
@@ -275,7 +257,7 @@
     /* Chips & Matrix */
     .chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
     .chip{display:inline-flex;align-items:center;gap:5px;background:var(--card2);border:1px solid var(--line);padding:3px 9px;border-radius:999px;font-weight:600;font-size:12.5px}
-    .chip button{background:none;border:0;color:var(--r);cursor:pointer;font:700 14px/1 sans-serif;padding:0 2px}
+    .chip button{background:none;border:0;cursor:pointer;font:700 13px/1 sans-serif;padding:0 2px}
     .mx-cell{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:4px;font:700 11px 'Barlow',sans-serif}
     .mx-ok{background:color-mix(in srgb,var(--g) 18%,transparent);color:var(--g)}
     .mx-p{background:color-mix(in srgb,var(--r) 18%,transparent);color:var(--r)}
@@ -345,11 +327,11 @@
   <script>
     const SB_URL='https://owsogtgkpcqkhnloftwo.supabase.co',SB_KEY='sb_publishable_DlIAsRP98wqk0pmCd5KXJg_Uo4uDLkS'; // anon/publishable key is public; RLS enforces access
     const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-    let S={set:{shift:9,gb:'PENDING',tgt:98},branches:[],rows:[],users:[]},sb,ME=null,ROLE='',MY_BRANCH='MAIN',HAS_V2=true,lastSync='';
+    let S={set:{shift:9,gb:'PENDING',tgt:98},branches:[],rows:[],logs:[],users:[]},sb,ME=null,ROLE='',MY_BRANCH='MAIN',HAS_V2=true,HAS_V4=true,lastSync='';
     let tab='dash',P={f:'',t:'',preset:'all'},HM='',FD='',BR_FILT='ALL',ENTRY_BR='',RPT_DATE='',RPT_TRIP='ALL',RPT_BR='ALL',RPT_SUB='overview',EXC_FILT='ALL';
     let ADM_MODE='quick',ADM_FILT={allDates:false,driver:'ALL',trip:'ALL',status:'ALL',q:''},SET_BR='',SEL_IDS=new Set();
     let UFILT={preset:'all',f:'',t:'',month:'',driver:'ALL',trip:'ALL',status:'ALL',user:'ALL',q:'',sub:'entries'};
-    let EUI={driver:'',mode:'in_drs',showForm:false,bulkSet:false},BUSY=false;
+    let EUI={driver:'',rtab:'driver',bulkSet:false},BUSY=false;
 
     // Theme
     function applyTheme(t){
@@ -361,6 +343,7 @@
 
     // Time & Date Helpers (IST safe)
     const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+    const yesterday=()=>{const d=new Date(today()+'T00:00:00');d.setDate(d.getDate()-1);return d.toLocaleDateString('en-CA')};
     const nowHHMM=()=>new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
     const hh=t=>t?String(t).slice(0,5):'';
     const m=t=>t?(+t.slice(0,2))*60+ +t.slice(3,5):null;
@@ -372,25 +355,24 @@
     const pc1=(a,b)=>b?(a/b*100).toFixed(1)+'%':'–';
     const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const sum=(a,f)=>a.reduce((x,r)=>x+(f(r)||0),0);
-    const lastDate=()=>S.rows.reduce((a,r)=>r.date>a?r.date:a,'');
+    const lastDate=()=>{const d1=S.rows.reduce((a,r)=>r.date>a?r.date:a,''),d2=S.logs.reduce((a,l)=>l.date>a?l.date:a,'');return d1>d2?d1:d2};
     FD=today();
 
-    // Branch Helpers
-    const branchObj=id=>S.branches.find(b=>b.id===id)||{id:id||'MAIN',name:id||'Main Branch',drivers:[],trips:['Trip-1','Trip-2','Trip-3'],active:true};
+    // Branch & Vehicle Helpers
+    const branchObj=id=>S.branches.find(b=>b.id===id)||{id:id||'MAIN',name:id||'Main Branch',drivers:[],vehicles:{},trips:['Trip-1','Trip-2','Trip-3'],active:true};
     const branchName=id=>branchObj(id).name;
+    const driverVeh=(brId,drv)=>{const v=branchObj(brId).vehicles;return (v&&v[drv])||''};
     const activeEntryBranch=()=>ROLE==='admin'?(ENTRY_BR||(BR_FILT!=='ALL'?BR_FILT:(S.branches[0]&&S.branches[0].id)||'MAIN')):MY_BRANCH;
     const driversForBranch=brId=>{
-      if(brId==='ALL')return[...new Set([...S.branches.flatMap(b=>b.drivers||[]),...S.rows.map(r=>r.driver).filter(Boolean)])];
+      if(brId==='ALL')return[...new Set([...S.branches.flatMap(b=>b.drivers||[]),...S.rows.map(r=>r.driver),...S.logs.map(l=>l.driver)].filter(Boolean))];
       const b=branchObj(brId);return Array.isArray(b.drivers)?b.drivers:[];
     };
     const tripsForBranch=brId=>{
-      if(brId==='ALL'){
-        const t=[...new Set([...S.branches.flatMap(b=>b.trips||[]),...S.rows.map(r=>r.trip).filter(Boolean)])];
-        return t.length?t:['Trip-1','Trip-2','Trip-3'];
-      }
+      if(brId==='ALL'){const t=[...new Set([...S.branches.flatMap(b=>b.trips||[]),...S.rows.map(r=>r.trip).filter(Boolean)])];return t.length?t:['Trip-1','Trip-2','Trip-3']}
       const b=branchObj(brId);return Array.isArray(b.trips)&&b.trips.length?b.trips:['Trip-1','Trip-2','Trip-3'];
     };
     const multiBranch=()=>ROLE==='admin'&&S.branches.length>1;
+    const userName=uid=>{if(!uid)return'–';const u=S.users.find(x=>x.id===uid);return u?(u.name||u.email):((ME&&uid===ME.id)?ME.name:'User')};
 
     // DB Mapping
     const fromDB=r=>({
@@ -403,37 +385,85 @@
       if(HAS_V2)d.branch_id=o.branch||MY_BRANCH||'MAIN';
       return d;
     };
+    const logFromDB=r=>({
+      id:r.id,branch:r.branch_id||'MAIN',date:r.log_date,driver:r.driver,veh:r.vehicle_no||'',
+      inT:hh(r.in_time),inR:r.in_reading!=null?+r.in_reading:null,
+      outT:hh(r.out_time),outR:r.out_reading!=null?+r.out_reading:null,
+      absent:!!r.absent,rem:r.remarks||'',createdBy:r.created_by||''
+    });
 
-    // Business Logic
+    // Business Logic (Merged vehicle_logs + legacy entries fallback)
     const rows=()=>S.rows.filter(r=>(!P.f||r.date>=P.f)&&(!P.t||r.date<=P.t)&&(ROLE!=='admin'||BR_FILT==='ALL'||r.branch===BR_FILT));
+    const logsFiltered=()=>S.logs.filter(l=>(!P.f||l.date>=P.f)&&(!P.t||l.date<=P.t)&&(ROLE!=='admin'||BR_FILT==='ALL'||l.branch===BR_FILT));
     const cnt=r=>r.cn!=null&&(!r.spec||(r.spec==='GB OFFICE'&&S.set.gb==='PENDING'));
     const pc=r=>cnt(r)?r.cn-(r.dcn||0):0;
     const pa=r=>cnt(r)?(r.art||0)-(r.dart||0):0;
     const st=r=>r.spec||(r.cn==null?'NO DRS':pc(r)<=0?'ALL DELIVERED':(r.dcn>0?'PARTIAL':'PENDING'));
     const STC={'ALL DELIVERED':'g',PARTIAL:'r',PENDING:'r','GB OFFICE':'o',ABSENT:'r','NO DRS':'o'};
 
-    function wh(rs){
+    function findLog(br,date,drv){
+      return S.logs.find(l=>l.branch===br&&l.date===date&&l.driver===drv)||null;
+    }
+
+    function wh(rs,ls=null){
+      const logList=ls!==null?ls:S.logs.filter(l=>{
+        const dates=new Set(rs.map(r=>r.date));
+        const brs=new Set(rs.map(r=>r.branch));
+        return (!rs.length||(dates.has(l.date)&&brs.has(l.branch)));
+      });
       const g={};
-      rs.filter(r=>r.spec!=='ABSENT'&&r.driver).forEach(r=>{
+      // 1. Seed from explicit vehicle_logs
+      logList.forEach(l=>{
+        const k=(l.branch||'MAIN')+'|'+l.driver+'|'+l.date;
+        g[k]={
+          branch:l.branch||'MAIN',driver:l.driver,date:l.date,
+          veh:l.veh||driverVeh(l.branch,l.driver),
+          in:m(l.inT),out:m(l.outT),inR:l.inR,outR:l.outR,
+          absent:!!l.absent,hasLog:true,rows:0,rem:l.rem||''
+        };
+      });
+      // 2. Fold in DRS rows (for row counts + fallback IN/OUT/ABSENT if no vehicle_logs row)
+      rs.filter(r=>r.driver).forEach(r=>{
         const k=(r.branch||'MAIN')+'|'+r.driver+'|'+r.date;
-        const o=g[k]=g[k]||{branch:r.branch||'MAIN',driver:r.driver,date:r.date,i:[],o:[],rows:0};
-        o.rows++;const a=m(r.inT),b=m(r.outT);if(a!=null)o.i.push(a);if(b!=null)o.o.push(b);
+        const o=g[k]=g[k]||{
+          branch:r.branch||'MAIN',driver:r.driver,date:r.date,
+          veh:driverVeh(r.branch,r.driver),
+          in:null,out:null,inR:null,outR:null,absent:false,hasLog:false,rows:0,rem:''
+        };
+        if(r.spec!=='ABSENT')o.rows++;
+        if(!o.hasLog){
+          if(r.spec==='ABSENT'&&o.rows===0&&o.in==null)o.absent=true;
+          if(r.spec!=='ABSENT'){
+            o.absent=false;
+            const a=m(r.inT),b=m(r.outT);
+            if(a!=null)o.in=o.in==null?a:Math.min(o.in,a);
+            if(b!=null)o.out=o.out==null?b:Math.max(o.out,b);
+          }
+        }
       });
       return Object.values(g).map(x=>{
-        x.in=x.i.length?Math.min(...x.i):null;x.out=x.o.length?Math.max(...x.o):null;
-        x.ok=x.in!=null&&x.out!=null&&x.out>=x.in;x.tot=x.ok?x.out-x.in:0;
-        x.am=x.ok?Math.max(0,Math.min(x.out,720)-x.in):0;x.pm=x.tot-x.am;
-        x.ot=Math.max(0,x.tot-S.set.shift*60);x.miss=x.in!=null&&x.out==null;return x;
+        x.ok=!x.absent&&x.in!=null&&x.out!=null&&x.out>=x.in;
+        x.tot=x.ok?x.out-x.in:0;
+        x.am=x.ok?Math.max(0,Math.min(x.out,720)-x.in):0;
+        x.pm=x.tot-x.am;
+        x.ot=Math.max(0,x.tot-S.set.shift*60);
+        x.miss=!x.absent&&(x.in!=null||x.inR!=null)&&x.out==null;
+        x.km=(!x.absent&&x.inR!=null&&x.outR!=null&&x.outR>=x.inR)?+(x.outR-x.inR).toFixed(1):null;
+        x.present=!x.absent&&(x.in!=null||x.inR!=null||x.rows>0);
+        return x;
       }).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.driver<b.driver?-1:1);
     }
 
-    function readyLagMin(rs){
-      const g={};
-      rs.filter(r=>r.spec!=='ABSENT'&&r.inT&&r.ready).forEach(r=>{
-        const k=(r.branch||'MAIN')+'|'+r.driver+'|'+r.date,a=m(r.inT),b=m(r.ready);
-        if(a!=null&&b!=null&&b>=a){const o=g[k]=g[k]||{in:a,rd:b};o.in=Math.min(o.in,a);o.rd=Math.min(o.rd,b)}
+    function readyLagMin(rs,ls=null){
+      const H=wh(rs,ls),inMap={};
+      H.filter(x=>!x.absent&&x.in!=null).forEach(x=>{inMap[x.branch+'|'+x.driver+'|'+x.date]=x.in});
+      const rdMap={};
+      rs.filter(r=>r.spec!=='ABSENT'&&r.ready).forEach(r=>{
+        const k=(r.branch||'MAIN')+'|'+r.driver+'|'+r.date,b=m(r.ready);
+        if(b!=null)rdMap[k]=rdMap[k]==null?b:Math.min(rdMap[k],b);
       });
-      const vals=Object.values(g).map(x=>x.rd-x.in).filter(v=>v>=0);
+      const vals=[];
+      Object.keys(rdMap).forEach(k=>{if(inMap[k]!=null&&rdMap[k]>=inMap[k])vals.push(rdMap[k]-inMap[k])});
       return vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):null;
     }
 
@@ -480,7 +510,9 @@
         const {error}=await sb.from('settings').upsert({id:1,shift:S.set.shift,tgt:S.set.tgt,gb:S.set.gb,drivers:b.drivers,trips:b.trips});
         if(error)toast(error.message,'err');else toast('Saved (v1 fallback)','ok');return;
       }
-      const {error}=await sb.from('branches').upsert({id:b.id,name:b.name,drivers:b.drivers,trips:b.trips,active:b.active!==false});
+      const pay={id:b.id,name:b.name,drivers:b.drivers,trips:b.trips,active:b.active!==false};
+      if(HAS_V4)pay.vehicles=b.vehicles||{};
+      const {error}=await sb.from('branches').upsert(pay);
       if(error)toast(error.message,'err');else toast(`Saved branch ${b.name}`,'ok');
     }
 
@@ -498,13 +530,20 @@
         if(brRes.error){
           const msg=String(brRes.error.message||'');
           if(msg.includes('branches')||brRes.error.code==='PGRST205'||brRes.error.code==='42P01'){
-            HAS_V2=false;S.branches=[{id:'MAIN',name:'Main Branch',drivers:fallbackDrv,trips:fallbackTrp,active:true}];
+            HAS_V2=false;S.branches=[{id:'MAIN',name:'Main Branch',drivers:fallbackDrv,vehicles:{},trips:fallbackTrp,active:true}];
           }else toast(msg,'err');
         }else{
           HAS_V2=true;
-          S.branches=(brRes.data||[]).map(b=>({id:b.id,name:b.name,drivers:Array.isArray(b.drivers)?b.drivers:[],trips:Array.isArray(b.trips)&&b.trips.length?b.trips:['Trip-1','Trip-2','Trip-3'],active:b.active!==false}));
-          if(!S.branches.length)S.branches=[{id:'MAIN',name:'Main Branch',drivers:fallbackDrv,trips:fallbackTrp,active:true}];
+          S.branches=(brRes.data||[]).map(b=>({
+            id:b.id,name:b.name,
+            drivers:Array.isArray(b.drivers)?b.drivers:[],
+            vehicles:(b.vehicles&&typeof b.vehicles==='object'&&!Array.isArray(b.vehicles))?b.vehicles:{},
+            trips:Array.isArray(b.trips)&&b.trips.length?b.trips:['Trip-1','Trip-2','Trip-3'],
+            active:b.active!==false
+          }));
+          if(!S.branches.length)S.branches=[{id:'MAIN',name:'Main Branch',drivers:fallbackDrv,vehicles:{},trips:fallbackTrp,active:true}];
         }
+
         let all=[],from=0;
         for(;;){
           const {data,error}=await sb.from('entries').select('*').order('entry_date').order('id').range(from,from+999);
@@ -512,6 +551,18 @@
           all=all.concat(data);if(data.length<1000)break;from+=1000;
         }
         S.rows=all.map(fromDB);
+
+        // Fetch vehicle_logs (v4)
+        const vlRes=await sb.from('vehicle_logs').select('*').order('log_date');
+        if(vlRes.error){
+          const msg=String(vlRes.error.message||'');
+          if(msg.includes('vehicle_logs')||vlRes.error.code==='PGRST205'||vlRes.error.code==='42P01'){
+            HAS_V4=false;S.logs=[];
+          }else{toast(msg,'err');S.logs=[]}
+        }else{
+          HAS_V4=true;S.logs=(vlRes.data||[]).map(logFromDB);
+        }
+
         const p=await sb.from('profiles').select('id,email,name,role,branch_id').order('email');
         S.users=p.data||[];
         if(!SET_BR||!S.branches.some(b=>b.id===SET_BR))SET_BR=S.branches[0].id;
@@ -520,7 +571,7 @@
       }finally{if(btn)btn.classList.remove('spinning')}
     }
 
-    // Shared Table & Filter Builders
+    // Shared Builders
     const tblRaw=(h,b,foot,empty='No data yet for this selection.')=>`<table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${b.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${h.length}" class="m" style="padding:18px;text-align:center">${empty}</td></tr>`}</tbody>${foot?`<tfoot><tr>${foot.map(x=>`<td>${x}</td>`).join('')}</tr></tfoot>`:''}</table>`;
     const tbl=(h,b,foot,empty)=>`<div class="w">${tblRaw(h,b,foot,empty)}</div>`;
     const tblBox=(h,b,foot,empty,tall=false,compact=false)=>`<div class="scroll-box ${tall?'tall':''} ${compact?'compact':''}">${tblRaw(h,b,foot,empty)}</div>`;
@@ -558,14 +609,15 @@
       </svg>`;
     }
 
-    function trendChartSVG(rs){
-      const days=[...new Set(rs.map(r=>r.date))].sort().slice(-14);
+    function trendChartSVG(rs,ls=null){
+      const H=wh(rs,ls);
+      const days=[...new Set([...rs.map(r=>r.date),...H.map(x=>x.date)])].sort().slice(-14);
       if(!days.length)return'<div class="m" style="padding:36px 12px;text-align:center">No dated entries yet for this branch/period.</div>';
       const data=days.map(d=>{
-        const dr=rs.filter(r=>r.date===d),c=dr.filter(cnt),tc=sum(c,r=>r.cn),dc=sum(c,r=>r.dcn),pcn=Math.max(0,tc-dc);
-        return{d,tc,dc,pcn,pct:tc?dc/tc*100:null,hrs:sum(wh(dr),x=>x.tot),ab:dr.filter(r=>r.spec==='ABSENT').length};
+        const dr=rs.filter(r=>r.date===d),dh=H.filter(x=>x.date===d),c=dr.filter(cnt),tc=sum(c,r=>r.cn),dc=sum(c,r=>r.dcn),pcn=Math.max(0,tc-dc);
+        return{d,tc,dc,pcn,pct:tc?dc/tc*100:null,hrs:sum(dh,x=>x.tot),km:sum(dh,x=>x.km||0),ab:dh.filter(x=>x.absent).length};
       });
-      const W=680,H=185,PL=38,PR=36,PT=16,PB=28,cw=W-PL-PR,ch=H-PT-PB,maxCN=Math.max(10,...data.map(x=>x.tc));
+      const W=680,Hsvg=185,PL=38,PR=36,PT=16,PB=28,cw=W-PL-PR,ch=Hsvg-PT-PB,maxCN=Math.max(10,...data.map(x=>x.tc));
       const bw=Math.min(30,Math.max(12,(cw/data.length)*0.54)),xPos=i=>data.length===1?PL+cw/2:PL+(i+0.5)*(cw/data.length),yPct=p=>PT+ch-(p/100)*ch;
       const grid=[0,0.25,0.5,0.75,1].map(f=>{
         const y=PT+ch*(1-f);
@@ -575,12 +627,12 @@
       }).join('');
       const bars=data.map((x,i)=>{
         const cx=xPos(i),x0=cx-bw/2,hDel=(x.dc/maxCN)*ch,hPend=(x.pcn/maxCN)*ch,yDel=PT+ch-hDel,yPend=yDel-hPend;
-        const tip=`<b>${esc(dt(x.d))}</b><br>Total CN: ${x.tc} | Del: ${x.dc} | Pend: ${x.pcn}<br>Delivery: ${x.pct!=null?x.pct.toFixed(1)+'%':'–'} | Hrs: ${hm(x.hrs||null)}${x.ab?` | Absent: ${x.ab}`:''}`;
+        const tip=`<b>${esc(dt(x.d))}</b><br>Total CN: ${x.tc} | Del: ${x.dc} | Pend: ${x.pcn}<br>Delivery: ${x.pct!=null?x.pct.toFixed(1)+'%':'–'} | Hrs: ${hm(x.hrs||null)}${x.km?` | ${x.km} km`:''}${x.ab?` | Absent: ${x.ab}`:''}`;
         return `<g style="cursor:pointer" data-tip="${esc(tip)}">
           <rect x="${x0}" y="${PT}" width="${bw}" height="${ch}" fill="transparent"/>
           ${hDel>0?`<rect class="chart-bar" style="--i:${i}" x="${x0}" y="${yDel}" width="${bw}" height="${hDel}" rx="3" fill="var(--g)"/>`:''}
           ${hPend>0?`<rect class="chart-bar" style="--i:${i}" x="${x0}" y="${yPend}" width="${bw}" height="${hPend}" rx="3" fill="var(--r)"/>`:''}
-          <text x="${cx}" y="${H-9}" text-anchor="middle" font-size="10" fill="var(--mut)">${x.d.slice(8)}/${x.d.slice(5,7)}</text>
+          <text x="${cx}" y="${Hsvg-9}" text-anchor="middle" font-size="10" fill="var(--mut)">${x.d.slice(8)}/${x.d.slice(5,7)}</text>
         </g>`;
       }).join('');
       const pts=data.map((x,i)=>x.pct!=null?[xPos(i),yPct(x.pct)]:null).filter(Boolean);
@@ -592,24 +644,24 @@
           <span><i style="display:inline-block;width:9px;height:9px;background:var(--r);border-radius:2px;margin-right:4px"></i>Pending</span>
           <span><i style="display:inline-block;width:11px;height:2.5px;background:var(--y);vertical-align:middle;margin-right:4px"></i>Delivery %</span>
         </div>
-        <svg class="chart-svg" viewBox="0 0 ${W} ${H}">${grid}${bars}${line}${dots}</svg>
+        <svg class="chart-svg" viewBox="0 0 ${W} ${Hsvg}">${grid}${bars}${line}${dots}</svg>
       </div>`;
     }
 
     function hoursChartSVG(H){
       const byDrv={};
       H.filter(x=>x.ok).forEach(x=>{
-        const key=multiBranch()&&BR_FILT==='ALL'?`${x.driver} (${x.branch})`:x.driver;
-        const o=byDrv[key]=byDrv[key]||{n:key,am:0,pm:0,ot:0,tot:0,days:0};
-        o.am+=x.am;o.pm+=x.pm;o.ot+=x.ot;o.tot+=x.tot;o.days++;
+        const key=multiBranch()&&BR_FILT==='ALL'?`${x.driver} (${branchName(x.branch)})`:x.driver;
+        const o=byDrv[key]=byDrv[key]||{n:key,am:0,pm:0,ot:0,tot:0,km:0,days:0};
+        o.am+=x.am;o.pm+=x.pm;o.ot+=x.ot;o.tot+=x.tot;o.km+=(x.km||0);o.days++;
       });
       const drs=Object.values(byDrv).sort((a,b)=>b.tot-a.tot);
       if(!drs.length)return'<div class="m" style="padding:26px 12px;text-align:center">No completed IN/OUT hours in this month yet.</div>';
-      const W=620,rowH=28,PT=10,PB=14,PL=130,PR=60,Hsvg=PT+PB+drs.length*rowH,cw=W-PL-PR,maxMin=Math.max(60,...drs.map(x=>x.tot));
+      const W=620,rowH=28,PT=10,PB=14,PL=130,PR=65,Hsvg=PT+PB+drs.length*rowH,cw=W-PL-PR,maxMin=Math.max(60,...drs.map(x=>x.tot));
       const rowsSvg=drs.map((x,i)=>{
         const y=PT+i*rowH+3,bh=17,reg=Math.max(0,x.tot-x.ot),amShow=Math.min(x.am,reg),pmShow=Math.max(0,reg-amShow);
         const wAm=(amShow/maxMin)*cw,wPm=(pmShow/maxMin)*cw,wOt=(x.ot/maxMin)*cw;
-        const tip=`<b>${esc(x.n)}</b> (${x.days} days)<br>Total: ${hm(x.tot)} | AM: ${hm(x.am)} | PM: ${hm(x.pm)} | Overtime: ${hm(x.ot)}`;
+        const tip=`<b>${esc(x.n)}</b> (${x.days} days)<br>Total: ${hm(x.tot)} | AM: ${hm(x.am)} | PM: ${hm(x.pm)} | OT: ${hm(x.ot)}${x.km?` | ${x.km} km`:''}`;
         return `<g style="cursor:pointer" data-tip="${esc(tip)}">
           <text x="${PL-8}" y="${y+12}" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--ink)">${esc(x.n)}</text>
           <rect x="${PL}" y="${y}" width="${cw}" height="${bh}" rx="4" fill="var(--bg2)"/>
@@ -629,16 +681,44 @@
       </div>`;
     }
 
-    // CRUD & Bulk Cleanup
+    // Vehicle Log (Attendance + IN/OUT + Readings) Save
+    async function saveVehicleLog(br,date,drv,payload){
+      if(!date||!drv){toast('Select date and driver','err');return false}
+      const {inT,outT,inR,outR,absent,veh,rem}=payload;
+      if(!absent&&inT&&outT&&outT<inT){toast('Vehicle OUT time cannot be before IN time','err');return false}
+      if(!absent&&inR!=null&&outR!=null&&outR<inR){toast('OUT Reading cannot be less than IN Reading','err');return false}
+      if(!absent&&inR!=null&&inR<0){toast('Reading cannot be negative','err');return false}
+
+      BUSY=true;
+      try{
+        if(!HAS_V4){
+          toast('Run schema_v4.sql in Supabase SQL Editor to save Vehicle Logs & Readings.','err');
+          return false;
+        }
+        const row={
+          branch_id:br,log_date:date,driver:drv,
+          vehicle_no:veh||driverVeh(br,drv)||null,
+          in_time:absent?null:(inT||null),
+          in_reading:absent?null:inR,
+          out_time:absent?null:(outT||null),
+          out_reading:absent?null:outR,
+          absent:!!absent,
+          remarks:rem||null
+        };
+        const {error}=await sb.from('vehicle_logs').upsert(row,{onConflict:'branch_id,log_date,driver'});
+        if(error){toast(error.message,'err');return false}
+        toast(absent?`${drv} marked ABSENT for ${dt(date)}`:`Saved Vehicle Log for ${drv}!`,'ok');
+        await load();return true;
+      }finally{BUSY=false}
+    }
+
+    // DRS CRUD (Pure DRS — no IN/OUT needed!)
     function validateEntry(o){
       const er=[];
       if(!o.date)er.push('Date is required');
       if(!o.driver)er.push('Please select a driver');
-      if(o.spec!=='ABSENT'&&!o.inT&&o.outT)er.push('Enter Vehicle IN time before OUT time');
       if(o.dcn!=null&&o.cn!=null&&o.dcn>o.cn)er.push('Delivered CN cannot exceed Total CN');
       if(o.dart!=null&&o.art!=null&&o.dart>o.art)er.push('Delivered ART cannot exceed Total ART');
-      if(o.inT&&o.outT&&o.outT<o.inT)er.push('Vehicle OUT time cannot be before IN time');
-      if(o.ready&&o.inT&&o.ready<o.inT)er.push('DRS Ready time cannot be before IN time');
       return er;
     }
 
@@ -648,7 +728,7 @@
       try{
         const {error}=await sb.from('entries').insert(toDB(o));
         if(error){toast(error.message,'err');return false}
-        toast(`Saved for ${o.driver}!`,'ok');await load();return true;
+        toast(`Saved DRS for ${o.driver}!`,'ok');await load();return true;
       }finally{BUSY=false}
     }
 
@@ -656,45 +736,15 @@
       const er=validateEntry(o);if(er.length){toast(er.join('. '),'err');return false}
       BUSY=true;
       try{
-        if(ROLE==='admin'){
-          const {error}=await sb.from('entries').update(toDB(o)).eq('id',id);
-          if(error){toast(error.message,'err');return false}
-        }else{
-          const {error}=await sb.rpc('entry_update_today',{
-            p_id:id,p_trip:o.trip||null,p_in_time:o.inT||null,p_out_time:o.outT||null,
-            p_drs:o.drs||null,p_ready_time:o.ready||null,p_close_time:o.close||null,
-            p_cn:o.cn,p_art:o.art,p_dcn:o.dcn,p_dart:o.dart,p_spec:o.spec||'',p_remarks:o.rem||null
-          });
-          if(error){
-            const msg=String(error.message||'');
-            toast((msg.includes('Could not find the function')||error.code==='PGRST202')?'Run schema_v2.sql in Supabase SQL Editor first.':msg,'err');
-            return false;
-          }
+        const {error}=await sb.from('entries').update(toDB(o)).eq('id',id);
+        if(error){
+          const msg=String(error.message||'');
+          if(ROLE!=='admin'&&(msg.includes('row-level security')||msg.includes('permission'))){
+            toast('Run schema_v4.sql in Supabase SQL Editor so entry users can edit past dates.','err');
+          }else toast(msg,'err');
+          return false;
         }
-        toast(`Updated ${o.driver}!`,'ok');await load();return true;
-      }finally{BUSY=false}
-    }
-
-    async function markDriverOut(driver,outTime,dateOpt,brOpt){
-      if(!outTime){toast('Choose an OUT time','err');return}
-      const targetDate=dateOpt||today(),targetBr=brOpt||activeEntryBranch();
-      const dRows=S.rows.filter(r=>r.driver===driver&&r.date===targetDate&&(ROLE!=='admin'||r.branch===targetBr)&&r.spec!=='ABSENT');
-      const maxIn=dRows.reduce((a,r)=>r.inT&&r.inT>a?r.inT:a,'');
-      if(maxIn&&outTime<maxIn){toast(`OUT time (${f12(outTime)}) cannot be before IN (${f12(maxIn)})`,'err');return}
-      BUSY=true;
-      try{
-        if(ROLE==='admin'){
-          let q=sb.from('entries').update({out_time:outTime}).eq('driver',driver).eq('entry_date',targetDate).neq('spec','ABSENT');
-          if(HAS_V2)q=q.eq('branch_id',targetBr);
-          const {error}=await q;if(error){toast(error.message,'err');return}
-        }else{
-          const {error}=await sb.rpc('entry_mark_driver_out',{p_driver:driver,p_out_time:outTime});
-          if(error){
-            const msg=String(error.message||'');
-            toast((msg.includes('Could not find the function')||error.code==='PGRST202')?'Run schema_v2.sql in Supabase SQL Editor first.':msg,'err');return;
-          }
-        }
-        toast(`Vehicle OUT marked for ${driver} (${f12(outTime)})`,'ok');await load();go();
+        toast(`Updated DRS for ${o.driver}!`,'ok');await load();return true;
       }finally{BUSY=false}
     }
 
@@ -704,15 +754,15 @@
     }
 
     async function delRow(id){
-      if(ROLE!=='admin'||!confirm('Delete this entry permanently?'))return;
+      if(ROLE!=='admin'||!confirm('Delete this DRS entry permanently?'))return;
       const {error}=await sb.from('entries').delete().eq('id',id);
-      if(error)toast(error.message,'err');else toast('Entry deleted','ok');
+      if(error)toast(error.message,'err');else toast('DRS deleted','ok');
       SEL_IDS.delete(id);await load();go();
     }
 
     async function deleteSelectedRows(){
       if(ROLE!=='admin'||!SEL_IDS.size)return;
-      const ids=[...SEL_IDS];if(!confirm(`Delete ${ids.length} selected row(s) permanently?`))return;
+      const ids=[...SEL_IDS];if(!confirm(`Delete ${ids.length} selected DRS row(s) permanently?`))return;
       for(let i=0;i<ids.length;i+=100){
         const {error}=await sb.from('entries').delete().in('id',ids.slice(i,i+100));
         if(error){toast(error.message,'err');return}
@@ -720,12 +770,48 @@
       toast(`Deleted ${ids.length} entries`,'ok');SEL_IDS.clear();await load();go();
     }
 
+    // Vehicle Log Quick Modal (from Dashboard Live Fleet or Hours Tab)
+    function openLogModal(br,date,drv){
+      const l=findLog(br,date,drv)||{};
+      const w=wh(S.rows.filter(r=>r.branch===br&&r.date===date&&r.driver===drv),[l].filter(x=>x.driver))[0]||{};
+      const veh=l.veh||driverVeh(br,drv);
+      const inT=l.inT||(w.in!=null?minToHHMM(w.in):''),outT=l.outT||(w.out!=null?minToHHMM(w.out):'');
+      openModal(`
+        <div class="modal-hdr"><h3>🚚 Vehicle Log – ${esc(drv)} (${dt(date)})</h3><button type="button" class="s xs" onclick="closeModal()">✕</button></div>
+        <div class="fgrid">
+          <label>Vehicle No<input id="ml_veh" value="${esc(veh)}" placeholder="MH-31-XX-0000"></label>
+          <label>Vehicle IN<div class="trow"><input id="ml_inT" type="time" value="${esc(inT)}"><button type="button" class="now-btn" onclick="$('#ml_inT').value=nowHHMM()">Now</button></div></label>
+          <label>IN Reading (km)<input id="ml_inR" type="number" step="0.1" min="0" value="${l.inR??''}"></label>
+          <label>Attendance<select id="ml_abs"><option value="0" ${!w.absent?'selected':''}>Present</option><option value="1" ${w.absent?'selected':''}>ABSENT</option></select></label>
+          <label>Vehicle OUT<div class="trow"><input id="ml_outT" type="time" value="${esc(outT||nowHHMM())}"><button type="button" class="now-btn" onclick="$('#ml_outT').value=nowHHMM()">Now</button></div></label>
+          <label>OUT Reading (km)<input id="ml_outR" type="number" step="0.1" min="0" value="${l.outR??''}"></label>
+          <label class="span2">Remarks<input id="ml_rem" value="${esc(l.rem||'')}"></label>
+        </div>
+        <div class="bar" style="margin-top:12px;margin-bottom:0;justify-content:flex-end">
+          <button type="button" class="s" onclick="closeModal()">Cancel</button>
+          <button type="button" class="gbtn" onclick="submitLogModal('${esc(br)}','${esc(date)}','${esc(drv)}')">💾 Save Vehicle Log</button>
+        </div>
+      `);
+    }
+
+    async function submitLogModal(br,date,drv){
+      const n=id=>{const v=$(id).value;return v===''?null:+v};
+      const ok=await saveVehicleLog(br,date,drv,{
+        veh:$('#ml_veh').value.trim().toUpperCase(),
+        inT:$('#ml_inT').value,inR:n('#ml_inR'),
+        outT:$('#ml_outT').value,outR:n('#ml_outR'),
+        absent:$('#ml_abs').value==='1',rem:$('#ml_rem').value.trim()
+      });
+      if(ok){closeModal();go()}
+    }
+
+    // Cleanup Modal
     function openCleanupModal(defaultBr,defaultDt){
       if(ROLE!=='admin')return;
       const brOpts=`<option value="ALL">All Branches</option>${S.branches.map(b=>`<option value="${esc(b.id)}" ${defaultBr===b.id?'selected':''}>${esc(b.name)}</option>`).join('')}`;
       openModal(`
-        <div class="modal-hdr"><h3>🧹 Clear Test / Demo Entries</h3><button type="button" class="s xs" onclick="closeModal()">✕</button></div>
-        <p class="m" style="margin-top:0">Delete test entries cleanly before going live. Branches, drivers, trips, settings and users stay untouched.</p>
+        <div class="modal-hdr"><h3>🧹 Clear Test / Demo Entries &amp; Vehicle Logs</h3><button type="button" class="s xs" onclick="closeModal()">✕</button></div>
+        <p class="m" style="margin-top:0">Delete test DRS &amp; vehicle logs before going live. Branches, drivers, vehicle numbers, settings and users stay safe.</p>
         <div class="fgrid" style="grid-template-columns:1fr 1fr">
           <label>Branch<select id="cl_br" onchange="updateCleanCount()">${brOpts}</select></label>
           <label>Specific Date (blank = All Dates)<input id="cl_dt" type="date" value="${esc(defaultDt||'')}" onchange="updateCleanCount()"></label>
@@ -734,7 +820,7 @@
         <div class="fgrid" style="grid-template-columns:1fr;margin-top:8px"><label>Type <b>DELETE</b> below to confirm<input id="cl_confirm" placeholder="Type DELETE"></label></div>
         <div class="bar" style="margin-top:12px;margin-bottom:0;justify-content:flex-end">
           <button type="button" class="s" onclick="closeModal()">Cancel</button>
-          <button type="button" class="rbtn" onclick="executeCleanup()">🗑️ Delete Matching Entries</button>
+          <button type="button" class="rbtn" onclick="executeCleanup()">🗑️ Delete Matching Records</button>
         </div>
       `);
       updateCleanCount();
@@ -742,8 +828,9 @@
 
     function updateCleanCount(){
       const br=$('#cl_br').value,d=$('#cl_dt').value;
-      const n=S.rows.filter(r=>(br==='ALL'||r.branch===br)&&(!d||r.date===d)).length;
-      $('#cl_info').innerHTML=`<span>Matching entries to delete: <b>${n}</b> (${br==='ALL'?'All Branches':branchName(br)}, ${d?dt(d):'All Dates'})</span>`;
+      const ne=S.rows.filter(r=>(br==='ALL'||r.branch===br)&&(!d||r.date===d)).length;
+      const nl=S.logs.filter(l=>(br==='ALL'||l.branch===br)&&(!d||l.date===d)).length;
+      $('#cl_info').innerHTML=`<span>Matching to delete: <b>${ne}</b> DRS entries + <b>${nl}</b> vehicle logs (${br==='ALL'?'All Branches':branchName(br)}, ${d?dt(d):'All Dates'})</span>`;
     }
 
     async function executeCleanup(){
@@ -752,7 +839,7 @@
       if(HAS_V2){
         const {data,error}=await sb.rpc('admin_clear_entries',{p_branch_id:pBr,p_date:d});
         if(error){toast(error.message,'err');return}
-        toast(`Cleared ${data} entries!`,'ok');
+        toast(`Cleared ${data} records!`,'ok');
       }else{
         let q=sb.from('entries').delete();if(d)q=q.eq('entry_date',d);else q=q.not('id','is',null);
         const {error}=await q;if(error){toast(error.message,'err');return}
@@ -761,12 +848,12 @@
       SEL_IDS.clear();closeModal();await load();go();
     }
 
-    // Edit Modal
+    // Pure DRS Edit Modal (NO Vehicle IN/OUT fields!)
     function openEditModal(id){
       const r=S.rows.find(x=>x.id===id);if(!r)return;
       const canAdm=ROLE==='admin',trList=tripsForBranch(r.branch),drvList=[...new Set([...driversForBranch(r.branch),r.driver])];
       openModal(`
-        <div class="modal-hdr"><h3>Update Entry – ${esc(r.driver)} (${esc(dt(r.date))})</h3><button type="button" class="s xs" onclick="closeModal()">✕</button></div>
+        <div class="modal-hdr"><h3>✏️ Update DRS – ${esc(r.driver)} (${esc(dt(r.date))})</h3><button type="button" class="s xs" onclick="closeModal()">✕</button></div>
         <div class="fgrid">
           ${canAdm?`
             ${multiBranch()?`<label>Branch<select id="m_branch">${S.branches.map(b=>`<option value="${esc(b.id)}" ${b.id===r.branch?'selected':''}>${esc(b.name)}</option>`).join('')}</select></label>`:''}
@@ -774,8 +861,6 @@
             <label>Driver<select id="m_driver">${drvList.map(d=>`<option ${d===r.driver?'selected':''}>${esc(d)}</option>`).join('')}</select></label>
           `:''}
           <label>Trip<select id="m_trip">${trList.map(t=>`<option ${t===r.trip?'selected':''}>${esc(t)}</option>`).join('')}</select></label>
-          <label>Vehicle IN<div class="trow"><input id="m_inT" type="time" value="${esc(r.inT)}"><button type="button" class="now-btn" onclick="$('#m_inT').value=nowHHMM()">Now</button></div></label>
-          <label>Vehicle OUT<div class="trow"><input id="m_outT" type="time" value="${esc(r.outT)}"><button type="button" class="now-btn" onclick="$('#m_outT').value=nowHHMM()">Now</button></div></label>
           <label>DRS / MF No<input id="m_drs" value="${esc(r.drs)}"></label>
           <label>DRS Ready<div class="trow"><input id="m_ready" type="time" value="${esc(r.ready)}"><button type="button" class="now-btn" onclick="$('#m_ready').value=nowHHMM()">Now</button></div></label>
           <label>DRS Close<div class="trow"><input id="m_close" type="time" value="${esc(r.close)}"><button type="button" class="now-btn" onclick="$('#m_close').value=nowHHMM()">Now</button></div></label>
@@ -783,8 +868,8 @@
           <label>Total ART<input id="m_art" type="number" min="0" value="${r.art??''}"></label>
           <label>Delivered CN<input id="m_dcn" type="number" min="0" value="${r.dcn??''}"></label>
           <label>Delivered ART<input id="m_dart" type="number" min="0" value="${r.dart??''}"></label>
-          <label>Special<select id="m_spec"><option value="">Normal</option><option ${r.spec==='ABSENT'?'selected':''}>ABSENT</option><option ${r.spec==='GB OFFICE'?'selected':''}>GB OFFICE</option></select></label>
-          <label class="span4">Remarks<input id="m_rem" value="${esc(r.rem)}"></label>
+          <label>Special<select id="m_spec"><option value="">Normal</option><option ${r.spec==='GB OFFICE'?'selected':''}>GB OFFICE</option></select></label>
+          <label class="span2">Remarks<input id="m_rem" value="${esc(r.rem)}"></label>
         </div>
         <div class="bar" style="margin-top:12px;margin-bottom:0;justify-content:space-between">
           <div class="pills">
@@ -793,7 +878,7 @@
           </div>
           <div style="display:flex;gap:8px">
             <button type="button" class="s" onclick="closeModal()">Cancel</button>
-            <button type="button" class="p" onclick="submitModalEdit('${r.id}')">Save Changes</button>
+            <button type="button" class="p" onclick="submitModalEdit('${r.id}')">Save DRS Changes</button>
           </div>
         </div>
       `);
@@ -803,24 +888,28 @@
       const orig=S.rows.find(x=>x.id===id);if(!orig)return;
       const g=k=>$(k)?$(k).value:'',n=k=>g(k)===''?null:+g(k);
       const o={
-        branch:$('#m_branch')?g('#m_branch'):orig.branch,date:$('#m_date')?g('#m_date'):orig.date,driver:$('#m_driver')?g('#m_driver'):orig.driver,
-        trip:g('#m_trip'),inT:g('#m_inT'),outT:g('#m_outT'),drs:g('#m_drs'),ready:g('#m_ready'),close:g('#m_close'),
+        ...orig,
+        branch:$('#m_branch')?g('#m_branch'):orig.branch,
+        date:$('#m_date')?g('#m_date'):orig.date,
+        driver:$('#m_driver')?g('#m_driver'):orig.driver,
+        trip:g('#m_trip'),drs:g('#m_drs'),ready:g('#m_ready'),close:g('#m_close'),
         cn:n('#m_cn'),art:n('#m_art'),dcn:n('#m_dcn'),dart:n('#m_dart'),spec:g('#m_spec'),rem:g('#m_rem')
       };
       if(await updateEntryRow(id,o)){closeModal();go()}
     }
 
-    // Compact Quick Entry Console
+    // Quick Entry Left Box (Separated Vehicle IN/OUT+Reading bar + Pure DRS Add Form)
     function renderQuickEntryBox(entryDate){
       const brId=activeEntryBranch(),dayRows=S.rows.filter(r=>r.date===entryDate&&r.branch===brId);
-      const drvList=driversForBranch(brId),trList=tripsForBranch(brId),Hday=wh(dayRows);
+      const dayLogs=S.logs.filter(l=>l.date===entryDate&&l.branch===brId);
+      const drvList=driversForBranch(brId),trList=tripsForBranch(brId),Hday=wh(dayRows,dayLogs);
       if(!EUI.driver&&drvList.length)EUI.driver=drvList[0];
       if(EUI.driver&&!drvList.includes(EUI.driver))EUI.driver=drvList[0]||'';
 
       let h=`<div class="box" style="--i:0">
         <div class="box-hdr">
-          <h2>⚡ Quick Entry – ${esc(branchName(brId))} <span class="m" style="font-size:12px;font-weight:500">${dt(entryDate)}</span></h2>
-          ${ROLE==='admin'&&S.branches.length>1?`<div class="pills">${S.branches.map(b=>`<button type="button" class="pill ${brId===b.id?'on':''}" onclick="ENTRY_BR='${esc(b.id)}';EUI.driver='';EUI.showForm=false;go()">${esc(b.name)}</button>`).join('')}</div>`:''}
+          <h2>⚡ ${esc(branchName(brId))} <span class="m" style="font-size:12px;font-weight:500">${dt(entryDate)}</span></h2>
+          ${ROLE==='admin'&&S.branches.length>1?`<div class="pills">${S.branches.map(b=>`<button type="button" class="pill ${brId===b.id?'on':''}" onclick="ENTRY_BR='${esc(b.id)}';EUI.driver='';go()">${esc(b.name)}</button>`).join('')}</div>`:''}
         </div>`;
 
       if(!drvList.length){
@@ -829,106 +918,84 @@
       }
 
       h+=`<div class="dgrid">${drvList.map(d=>{
-        const rs=dayRows.filter(r=>r.driver===d),w=Hday.find(x=>x.driver===d),isAbs=rs.some(r=>r.spec==='ABSENT'),sel=EUI.driver===d;
+        const rs=dayRows.filter(r=>r.driver===d&&r.spec!=='ABSENT'),w=Hday.find(x=>x.driver===d),sel=EUI.driver===d;
+        const veh=driverVeh(brId,d)||(w&&w.veh)||'';
         let cls='dtile'+(sel?' sel':''),badge='<span class="m">Tap to enter</span>';
-        if(isAbs){cls+=' abs';badge='<span class="tag r">ABSENT</span>'}
+        if(w&&w.absent){cls+=' abs';badge='<span class="tag r">ABSENT</span>'}
         else if(w&&w.miss){cls+=' duty';badge=`<span class="pulse"></span><span class="g" style="font-weight:700">IN ${f12(minToHHMM(w.in))}</span>`}
-        else if(w&&w.ok){cls+=' done';badge=`<span class="tag g">OUT ${f12(minToHHMM(w.out))}</span>`}
+        else if(w&&w.ok){cls+=' done';badge=`<span class="tag g">OUT ${f12(minToHHMM(w.out))}</span>${w.km!=null?`<span class="m">${w.km}km</span>`:''}`}
         else if(rs.length){badge=`<span class="tag b">${rs.length} DRS</span>`}
         const pendCount=sum(rs,pc);
         return `<button type="button" class="${cls}" data-act="pick-drv" data-drv="${esc(d)}">
-          <div class="dn"><span>${esc(d)}</span>${pendCount>0?`<span class="tag o">${pendCount}P</span>`:''}</div>
+          <div class="dn"><span>${esc(d)}</span>${rs.length?`<span class="tag b">${rs.length}</span>`:(pendCount>0?`<span class="tag o">${pendCount}P</span>`:'')}</div>
+          ${veh?`<div class="dv">${esc(veh)}</div>`:''}
           <div class="ds">${badge}</div>
         </button>`;
       }).join('')}</div>`;
 
       if(EUI.driver){
-        const d=EUI.driver,drs=dayRows.filter(r=>r.driver===d),w=Hday.find(x=>x.driver===d),isAbs=drs.some(r=>r.spec==='ABSENT');
-        const canOutDriver=ROLE==='admin'||drs.some(r=>r.createdBy===ME.id);
-        const defaultIn=(w&&w.in!=null)?minToHHMM(w.in):nowHHMM(),defTrip=trList[0]||'Trip-1';
+        const d=EUI.driver,l=findLog(brId,entryDate,d),w=Hday.find(x=>x.driver===d)||{};
+        const isAbs=!!w.absent,veh=(l&&l.veh)||driverVeh(brId,d);
+        const inT=(l&&l.inT)||(w.in!=null?minToHHMM(w.in):''),outT=(l&&l.outT)||(w.out!=null?minToHHMM(w.out):'');
+        const inR=l?l.inR:null,outR=l?l.outR:null;
+        const kmRun=(!isAbs&&inR!=null&&outR!=null&&outR>=inR)?+(outR-inR).toFixed(1):null;
+        const defTrip=trList[0]||'Trip-1';
 
         h+=`<div id="step2-panel" style="border-top:2px solid var(--y);padding-top:10px;margin-top:2px">
           <div class="box-hdr" style="margin-bottom:8px">
-            <h3>Selected: ${esc(d)} <span class="br-tag">${esc(branchName(brId))}</span></h3>
-            ${drs.length?`<button type="button" class="s xs" onclick="EUI.showForm=!EUI.showForm;go()">${EUI.showForm?'Hide Form':'➕ Add Another DRS'}</button>`:''}
-          </div>`;
-
-        if(!isAbs&&w&&w.miss&&canOutDriver){
-          h+=`<div class="out-banner">
-            <div><div style="display:flex;align-items:center;gap:6px;font-weight:700"><span class="pulse"></span> ON DUTY since ${f12(minToHHMM(w.in))}</div><div class="m" style="font-size:11.5px">Tap Mark Vehicle OUT when leaving</div></div>
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-              <div class="trow"><input id="q_out_time" type="time" value="${nowHHMM()}" style="width:112px"><button type="button" class="now-btn" onclick="$('#q_out_time').value=nowHHMM()">Now</button></div>
-              <button type="button" class="gbtn" data-act="quick-out" data-drv="${esc(d)}" data-date="${esc(entryDate)}" data-br="${esc(brId)}">🏁 Mark OUT</button>
+            <h3>Selected: ${esc(d)} <span class="br-tag">${esc(branchName(brId))}</span> ${veh?`<span class="veh-tag">${esc(veh)}</span>`:''}</h3>
+            <div style="display:flex;gap:6px;align-items:center">
+              ${isAbs?'<span class="tag r">ABSENT</span>':w.ok?`<span class="tag g">${hm(w.tot)}${kmRun!=null?` • ${kmRun} km`:''}</span>`:w.present?'<span class="tag b">PRESENT</span>':'<span class="m" style="font-size:11.5px">Attendance not marked</span>'}
             </div>
-          </div>`;
-        }
+          </div>
 
-        if(drs.length){
-          h+=`<div style="display:grid;gap:6px;margin-bottom:${EUI.showForm?'10px':'0'}">${drs.map(r=>{
-            const s=st(r),p=pc(r),canMod=ROLE==='admin'||(r.createdBy===ME.id&&r.date===today());
-            return `<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:var(--card2);border:1px solid var(--line);border-radius:7px;font-size:12.5px">
-              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
-                <span class="tag ${STC[s]}">${s}</span><b>${esc(r.trip||'–')}</b>
-                <span class="m">DRS <b>${esc(r.drs||'–')}</b></span>
-                <span class="m">${f12(r.inT)}→${r.outT?f12(r.outT):'<b class="o">pending</b>'}</span>
-                ${r.cn!=null?`<span>CN/ART <b>${r.cn}/${r.art||0}</b> • Del <b>${r.dcn||0}/${r.dart||0}</b></span>`:''}
-                ${!canMod&&r.createdBy?`<span class="m">by ${esc(userName(r.createdBy))}</span>`:''}
-              </div>
+          <!-- Separate Vehicle IN/OUT + Reading Bar -->
+          <div class="vlog-box ${isAbs?'abs':w.ok?'ok':''}">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px">
+              <b style="font-size:12px">🚚 Vehicle IN / OUT &amp; Reading (${dt(entryDate)})</b>
               <div style="display:flex;gap:5px">
-                ${canMod&&r.spec!=='ABSENT'&&r.cn!=null&&p>0&&r.spec!=='GB OFFICE'?`<button type="button" class="s xs g" data-act="all-del" data-id="${r.id}">✅ All Del</button>`:''}
-                ${canMod?`<button type="button" class="s xs" data-act="edit-row" data-id="${r.id}">✏️ Edit</button>`:''}
-                ${ROLE==='admin'?`<button type="button" class="s xs r" data-act="del-row" data-id="${r.id}">🗑️</button>`:''}
+                <button type="button" class="gbtn xs" data-act="save-vlog" data-drv="${esc(d)}" data-date="${esc(entryDate)}" data-br="${esc(brId)}" data-abs="0">💾 Save IN/OUT</button>
+                ${isAbs
+                  ?`<button type="button" class="s xs" data-act="save-vlog" data-drv="${esc(d)}" data-date="${esc(entryDate)}" data-br="${esc(brId)}" data-abs="0">✅ Mark Present</button>`
+                  :`<button type="button" class="rbtn xs" data-act="save-vlog" data-drv="${esc(d)}" data-date="${esc(entryDate)}" data-br="${esc(brId)}" data-abs="1">🚫 Absent</button>`}
               </div>
-            </div>`;
-          }).join('')}</div>`;
-        }
+            </div>
+            <div class="vgrid">
+              <label>Vehicle No<input id="vl_veh" value="${esc(veh)}" placeholder="MH-31-XX-0000" ${isAbs?'disabled':''}></label>
+              <label>IN Time<div class="trow"><input id="vl_inT" type="time" value="${esc(inT)}" ${isAbs?'disabled':''}><button type="button" class="now-btn" onclick="$('#vl_inT').value=nowHHMM()" ${isAbs?'disabled':''}>Now</button></div></label>
+              <label>IN Reading (km)<input id="vl_inR" type="number" step="0.1" min="0" value="${inR??''}" placeholder="e.g. 45210" ${isAbs?'disabled':''}></label>
+              <label>OUT Time<div class="trow"><input id="vl_outT" type="time" value="${esc(outT)}" ${isAbs?'disabled':''}><button type="button" class="now-btn" onclick="$('#vl_outT').value=nowHHMM()" ${isAbs?'disabled':''}>Now</button></div></label>
+              <label>OUT Reading (km)<input id="vl_outR" type="number" step="0.1" min="0" value="${outR??''}" placeholder="e.g. 45295" ${isAbs?'disabled':''}></label>
+            </div>
+          </div>
 
-        if(!drs.length||EUI.showForm){
-          h+=`<div class="modes">
-            <button type="button" class="mode-btn ${EUI.mode==='in_drs'?'on':''}" onclick="EUI.mode='in_drs';go()"><strong>🚚 Vehicle IN + DRS</strong><span>Full dispatch entry</span></button>
-            <button type="button" class="mode-btn ${EUI.mode==='in_only'?'on':''}" onclick="EUI.mode='in_only';go()"><strong>⏱️ Only Vehicle IN</strong><span>Fast check-in</span></button>
-            <button type="button" class="mode-btn abs ${EUI.mode==='absent'?'on':''}" onclick="EUI.mode='absent';go()"><strong>🚫 Mark ABSENT</strong><span>1-tap driver off</span></button>
-          </div>`;
-
-          if(EUI.mode==='absent'){
-            h+=`<div class="fgrid"><label class="span4">Optional Note<input id="q_rem" placeholder="Leave / Sick (optional)"></label></div>
-            <div class="bar" style="margin-top:8px;margin-bottom:0"><button type="button" id="q_save" class="rbtn" data-act="save-quick" data-mode="absent" data-drv="${esc(d)}" data-date="${esc(entryDate)}" data-br="${esc(brId)}">🚫 Confirm Mark ABSENT (${esc(d)})</button></div>`;
-          }else{
-            h+=`<div class="bar" style="margin-bottom:8px"><span class="m" style="font-size:12px;font-weight:600">Trip:</span>
+          <!-- Pure DRS Entry Form (NO Vehicle IN/OUT fields!) -->
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center">
+            <span>📦 Add DRS for ${esc(d)}</span>
+            <div class="bar" style="margin-bottom:0">
               <div class="pills" id="q_trips">${trList.map((t,idx)=>`<button type="button" class="pill ${idx===0?'on':''}" data-trip="${esc(t)}" onclick="$$('#q_trips .pill').forEach(x=>x.classList.remove('on'));this.classList.add('on')">${esc(t)}</button>`).join('')}</div>
               <input type="hidden" id="q_trip_fallback" value="${esc(defTrip)}">
-            </div>`;
-            if(EUI.mode==='in_only'){
-              h+=`<div class="fgrid">
-                <label>Vehicle IN<div class="trow"><input id="q_inT" type="time" value="${esc(defaultIn)}"><button type="button" class="now-btn" onclick="$('#q_inT').value=nowHHMM()">Now</button></div></label>
-                <label style="grid-column:span 3">Remarks (Optional)<input id="q_rem" placeholder="Optional note"></label>
+            </div>
+          </div>
+          <div class="fgrid">
+            <label>DRS / MF No<input id="q_drs" placeholder="e.g. 6474"></label>
+            <label>DRS Ready<div class="trow"><input id="q_ready" type="time"><button type="button" class="now-btn" onclick="$('#q_ready').value=nowHHMM()">Now</button></div></label>
+            <label>DRS Close<div class="trow"><input id="q_close" type="time"><button type="button" class="now-btn" onclick="$('#q_close').value=nowHHMM()">Now</button></div></label>
+            <label>Special<select id="q_spec"><option value="">Normal</option><option>GB OFFICE</option></select></label>
+            <label>Total CN<input id="q_cn" type="number" min="0" placeholder="0"></label>
+            <label>Total ART<input id="q_art" type="number" min="0" placeholder="0"></label>
+            <label>Delivered CN<input id="q_dcn" type="number" min="0" placeholder="Later"></label>
+            <label>Delivered ART<input id="q_dart" type="number" min="0" placeholder="Later"></label>
+            <label class="span2">Remarks<input id="q_rem" placeholder="Optional note"></label>
+            <div class="span2" style="display:flex;align-items:end;justify-content:space-between;gap:6px;flex-wrap:wrap">
+              <div class="pills">
+                <button type="button" class="s xs" onclick="const cn=$('#q_cn').value,art=$('#q_art').value;if(cn===''){toast('Enter Total CN first','err');return}$('#q_dcn').value=cn;$('#q_dart').value=art||0;if(!$('#q_close').value)$('#q_close').value=nowHHMM()">✅ All Del</button>
+                <button type="button" class="s xs" onclick="$('#q_spec').value='GB OFFICE';$('#q_dcn').value='';$('#q_dart').value='';if(!$('#q_rem').value)$('#q_rem').value='In same trip'">🏢 GB</button>
               </div>
-              <div class="bar" style="margin-top:8px;margin-bottom:0"><button type="button" id="q_save" class="p" data-act="save-quick" data-mode="in_only" data-drv="${esc(d)}" data-date="${esc(entryDate)}" data-br="${esc(brId)}">⏱️ Save Vehicle IN</button></div>`;
-            }else{
-              h+=`<div class="fgrid">
-                <label>Vehicle IN<div class="trow"><input id="q_inT" type="time" value="${esc(defaultIn)}"><button type="button" class="now-btn" onclick="$('#q_inT').value=nowHHMM()">Now</button></div></label>
-                <label>DRS / MF No<input id="q_drs" placeholder="e.g. 6474"></label>
-                <label>DRS Ready<div class="trow"><input id="q_ready" type="time"><button type="button" class="now-btn" onclick="$('#q_ready').value=nowHHMM()">Now</button></div></label>
-                <label>Special<select id="q_spec"><option value="">Normal</option><option>GB OFFICE</option></select></label>
-                <label>Total CN<input id="q_cn" type="number" min="0" placeholder="0"></label>
-                <label>Total ART<input id="q_art" type="number" min="0" placeholder="0"></label>
-                <label>Delivered CN<input id="q_dcn" type="number" min="0" placeholder="Later"></label>
-                <label>Delivered ART<input id="q_dart" type="number" min="0" placeholder="Later"></label>
-                <label>DRS Close<div class="trow"><input id="q_close" type="time"><button type="button" class="now-btn" onclick="$('#q_close').value=nowHHMM()">Now</button></div></label>
-                <label>Vehicle OUT<div class="trow"><input id="q_outT" type="time"><button type="button" class="now-btn" onclick="$('#q_outT').value=nowHHMM()">Now</button></div></label>
-                <label class="span2">Remarks<input id="q_rem" placeholder="Optional note"></label>
-              </div>
-              <div class="bar" style="margin-top:9px;margin-bottom:0;justify-content:space-between">
-                <div class="pills">
-                  <button type="button" class="s xs" onclick="const cn=$('#q_cn').value,art=$('#q_art').value;if(cn===''){toast('Enter Total CN first','err');return}$('#q_dcn').value=cn;$('#q_dart').value=art||0;if(!$('#q_close').value)$('#q_close').value=nowHHMM()">✅ Fill All Delivered</button>
-                  <button type="button" class="s xs" onclick="$('#q_spec').value='GB OFFICE';$('#q_dcn').value='';$('#q_dart').value='';if(!$('#q_rem').value)$('#q_rem').value='In same trip'">🏢 Mark GB OFFICE</button>
-                </div>
-                <button type="button" id="q_save" class="p" data-act="save-quick" data-mode="in_drs" data-drv="${esc(d)}" data-date="${esc(entryDate)}" data-br="${esc(brId)}">💾 Save Entry</button>
-              </div>`;
-            }
-          }
-        }
-        h+=`</div>`;
+              <button type="button" id="q_save" class="p" data-act="save-drs" data-drv="${esc(d)}" data-date="${esc(entryDate)}" data-br="${esc(brId)}">➕ Save DRS</button>
+            </div>
+          </div>
+        </div>`;
       }
       h+=`</div>`;
       return h;
@@ -938,26 +1005,26 @@
     const V={};
 
     V.dash=()=>{
-      const R=rows(),C=R.filter(cnt),tc=sum(C,r=>r.cn),dc=sum(C,r=>r.dcn),ta=sum(C,r=>r.art),da=sum(C,r=>r.dart),pcn=tc-dc,pct=tc?dc/tc*100:0;
-      const H=wh(R),tm=sum(H,x=>x.tot),dd=H.filter(x=>x.ok).length,otm=sum(H,x=>x.ot),miss=H.filter(x=>x.miss).length;
-      const ab=R.filter(r=>r.spec==='ABSENT').length,nd=R.filter(r=>st(r)==='NO DRS').length,gb=R.filter(r=>r.spec==='GB OFFICE');
+      const R=rows(),LS=logsFiltered(),C=R.filter(cnt),tc=sum(C,r=>r.cn),dc=sum(C,r=>r.dcn),ta=sum(C,r=>r.art),da=sum(C,r=>r.dart),pcn=tc-dc,pct=tc?dc/tc*100:0;
+      const H=wh(R,LS),tm=sum(H,x=>x.tot),dd=H.filter(x=>x.ok).length,otm=sum(H,x=>x.ot),miss=H.filter(x=>x.miss).length,totKm=sum(H,x=>x.km||0);
+      const ab=H.filter(x=>x.absent).length,nd=R.filter(r=>st(r)==='NO DRS').length,gb=R.filter(r=>r.spec==='GB OFFICE');
       const bad=pcn>0||ab||nd||miss,okTgt=tc>0&&pct>=S.set.tgt;
 
       let h='';
-      if(!HAS_V2)h+=`<div class="al warn"><span>Run <b>schema_v2.sql</b> in Supabase SQL Editor to enable Multi-Branch &amp; Entry Updates.</span></div>`;
+      if(!HAS_V4)h+=`<div class="al warn"><span>Run <b>schema_v4.sql</b> in Supabase SQL Editor to enable Vehicle Readings, Vehicle Nos &amp; Past-Date Updates.</span></div>`;
       h+=per();
       h+=`<div class="al ${bad?'bad':''}">
-        <span>${!R.length?`No entries for ${BR_FILT==='ALL'?'this period':branchName(BR_FILT)}.`:bad
+        <span>${!R.length&&!H.length?`No entries for ${BR_FILT==='ALL'?'this period':branchName(BR_FILT)}.`:bad
           ?`Attention: ${pcn} CN / ${ta-da} ART pending${S.set.gb==='PENDING'&&gb.length?` (incl. GB OFFICE ${sum(gb,r=>r.cn)} CN)`:''}${ab?` • ${ab} absent`:''}${nd?` • ${nd} no DRS`:''}${miss?` • ${miss} missing OUT`:''}`
           :'All consignments delivered cleanly. No absentees or missing OUT times.'}</span>
         ${bad?`<button type="button" class="s xs" onclick="tab='exc';go()">View Exceptions →</button>`:''}
       </div>`;
 
-      // Row 2: Compact Bento Top (Left: Gauge + 9 Mini KPIs | Right: Status Chips + Live Fleet)
       const sc={};R.forEach(r=>{const s=st(r);sc[s]=(sc[s]||0)+1});
-      const td=today(),brScope=S.rows.filter(r=>BR_FILT==='ALL'||r.branch===BR_FILT),ldScope=brScope.reduce((a,r)=>r.date>a?r.date:a,'');
-      const liveDate=brScope.some(r=>r.date===td)?td:ldScope;
-      const liveActive=liveDate?wh(brScope.filter(r=>r.date===liveDate)).filter(x=>x.miss):[];
+      const td=today(),brScopeR=S.rows.filter(r=>BR_FILT==='ALL'||r.branch===BR_FILT),brScopeL=S.logs.filter(l=>BR_FILT==='ALL'||l.branch===BR_FILT);
+      const ld1=brScopeR.reduce((a,r)=>r.date>a?r.date:a,''),ld2=brScopeL.reduce((a,l)=>l.date>a?l.date:a,''),ldScope=ld1>ld2?ld1:ld2;
+      const liveDate=(brScopeR.some(r=>r.date===td)||brScopeL.some(l=>l.date===td))?td:ldScope;
+      const liveActive=liveDate?wh(brScopeR.filter(r=>r.date===liveDate),brScopeL.filter(l=>l.date===liveDate)).filter(x=>x.miss):[];
 
       h+=`<div class="bento bento-dash">
         <div class="box" style="--i:0">
@@ -978,8 +1045,8 @@
               ${mkTile('Delivered ART',da,pc1(da,ta),'g',da)}
               ${mkTile('Pending ART',ta-da,'',ta-da?'r':'g',ta-da)}
               ${mkTile('Work Hours',hm(tm),dd+' days','b')}
-              ${mkTile('Avg / Day',dd?hm(Math.round(tm/dd)):'–','OT '+hm(otm))}
-              ${mkTile('Absent / No DRS',ab+' / '+nd,'',ab||nd?'r':'m')}
+              ${mkTile('Total KM Run',Math.round(totKm)+' km','Avg '+(dd?hm(Math.round(tm/dd)):'–'),'b')}
+              ${mkTile('Absent / No DRS',ab+' / '+nd,'OT '+hm(otm),ab||nd?'r':'m')}
             </div>
           </div>
         </div>
@@ -992,23 +1059,28 @@
             <span class="pulse ${liveActive.length?'':'amber'}"></span> On Duty / OUT Pending (${liveActive.length})
           </div>
           ${liveActive.length?`<div class="fleet-list">${liveActive.map(x=>`<div class="fleet-item">
-            <div><b>${esc(x.driver)}</b> ${multiBranch()?`<span class="br-tag">${esc(x.branch)}</span>`:''} <span class="m">IN ${f12(minToHHMM(x.in))}</span></div>
-            <button type="button" class="s xs" data-act="adm-out-modal" data-drv="${esc(x.driver)}" data-date="${esc(liveDate)}" data-in="${esc(minToHHMM(x.in))}" data-br="${esc(x.branch)}">🏁 OUT</button>
+            <div><b>${esc(x.driver)}</b> ${x.veh?`<span class="veh-tag">${esc(x.veh)}</span>`:''} ${multiBranch()?`<span class="br-tag">${esc(branchName(x.branch))}</span>`:''} <span class="m" style="white-space:nowrap">IN ${f12(minToHHMM(x.in))}</span></div>
+            <button type="button" class="s xs" data-act="adm-log-modal" data-drv="${esc(x.driver)}" data-date="${esc(liveDate)}" data-br="${esc(x.branch)}">🏁 OUT</button>
           </div>`).join('')}</div>`:`<div class="m" style="font-size:12px;padding:6px 0">No vehicles waiting for OUT time.</div>`}
         </div>
       </div>`;
 
-      // Row 3: Left (Branch Overview + 14-Day Chart) | Right (Drivers Leaderboard scrollable)
       const pairs=[],seenPair=new Set();
       if(BR_FILT==='ALL'){
         S.branches.forEach(b=>(b.drivers||[]).forEach(d=>{const k=b.id+'|'+d;if(!seenPair.has(k)){seenPair.add(k);pairs.push([b.id,d])}}));
         R.forEach(r=>{const k=r.branch+'|'+r.driver;if(r.driver&&!seenPair.has(k)){seenPair.add(k);pairs.push([r.branch,r.driver])}});
+        LS.forEach(l=>{const k=l.branch+'|'+l.driver;if(l.driver&&!seenPair.has(k)){seenPair.add(k);pairs.push([l.branch,l.driver])}});
       }else{
-        [...new Set([...driversForBranch(BR_FILT),...R.map(r=>r.driver).filter(Boolean)])].forEach(d=>pairs.push([BR_FILT,d]));
+        [...new Set([...driversForBranch(BR_FILT),...R.map(r=>r.driver),...LS.map(l=>l.driver)].filter(Boolean))].forEach(d=>pairs.push([BR_FILT,d]));
       }
       const dr=pairs.map(([br,n])=>{
-        const drRows=R.filter(r=>r.branch===br&&r.driver===n),c=drRows.filter(cnt),w=wh(drRows),lag=readyLagMin(drRows);
-        return{br,n,d:sum(c,r=>r.dart),p:sum(c,pa),cn:sum(c,r=>r.cn),dc:sum(c,r=>r.dcn),ab:drRows.some(r=>r.spec==='ABSENT'),hr:sum(w,x=>x.tot),lag,n1:c.length,any:drRows.length};
+        const drRows=R.filter(r=>r.branch===br&&r.driver===n),drLogs=LS.filter(l=>l.branch===br&&l.driver===n);
+        const c=drRows.filter(cnt),w=wh(drRows,drLogs),lag=readyLagMin(drRows,drLogs);
+        return{
+          br,n,veh:driverVeh(br,n)||(w[0]&&w[0].veh)||'',
+          d:sum(c,r=>r.dart),p:sum(c,pa),cn:sum(c,r=>r.cn),dc:sum(c,r=>r.dcn),
+          ab:w.some(x=>x.absent),hr:sum(w,x=>x.tot),km:sum(w,x=>x.km||0),lag,n1:c.length,any:drRows.length||drLogs.length
+        };
       }).sort((a,b)=>b.d-a.d);
       const mx=Math.max(1,...dr.map(x=>x.d+x.p));
 
@@ -1017,27 +1089,27 @@
           ${multiBranch()&&BR_FILT==='ALL'?`
             <div class="box-hdr"><h3>🏢 Branch-wise Overview</h3><span class="m" style="font-size:11px">Click Focus to filter</span></div>
             <div style="margin-bottom:10px">${tblBox(
-              ['Branch','DRS','CN (Del/Tot)','Del %','Abs','OUT Miss',''],
+              ['Branch','DRS','CN (Del/Tot)','Del %','KM','Abs','OUT Miss',''],
               S.branches.map(b=>{
-                const brRows=R.filter(r=>r.branch===b.id),bc=brRows.filter(cnt),btc=sum(bc,r=>r.cn),bdc=sum(bc,r=>r.dcn),bw=wh(brRows);
-                return [`<b>${esc(b.name)}</b> <span class="br-tag">${esc(b.id)}</span>`,bc.length,`${bdc} / ${btc}`,pc1(bdc,btc),brRows.filter(r=>r.spec==='ABSENT').length||'–',bw.filter(x=>x.miss).length||'–',`<button type="button" class="s xs" onclick="BR_FILT='${esc(b.id)}';renderWho();go()">Focus</button>`];
+                const brRows=R.filter(r=>r.branch===b.id),brLogs=LS.filter(l=>l.branch===b.id),bc=brRows.filter(cnt),btc=sum(bc,r=>r.cn),bdc=sum(bc,r=>r.dcn),bw=wh(brRows,brLogs);
+                return [`<b>${esc(b.name)}</b>`,bc.length,`${bdc} / ${btc}`,pc1(bdc,btc),Math.round(sum(bw,x=>x.km||0))||'–',bw.filter(x=>x.absent).length||'–',bw.filter(x=>x.miss).length||'–',`<button type="button" class="s xs" onclick="BR_FILT='${esc(b.id)}';renderWho();go()">Focus</button>`];
               })
             )}</div>
           `:''}
           <div class="box-hdr"><h3>📈 14-Day Delivery Trend</h3></div>
-          ${trendChartSVG(R)}
+          ${trendChartSVG(R,LS)}
         </div>
         <div class="box" style="--i:3">
           <div class="box-hdr"><h3>🚚 Drivers Leaderboard (${dr.length})</h3><span class="m" style="font-size:11px">Del vs Pend ART</span></div>
           ${tblBox(
-            ['Driver',...(multiBranch()&&BR_FILT==='ALL'?['Br']:[]),'Progress','Del/P','Del %','Hrs','Lag','Status'],
+            ['Driver',...(multiBranch()&&BR_FILT==='ALL'?['Br']:[]),'Progress','Del/P','Del %','KM','Hrs','Status'],
             dr.map(x=>[
-              `<b>${esc(x.n)}</b>`,
-              ...(multiBranch()&&BR_FILT==='ALL'?[`<span class="br-tag">${esc(x.br)}</span>`]:[]),
+              `<b>${esc(x.n)}</b>${x.veh?`<br><span class="m" style="font-size:10px">${esc(x.veh)}</span>`:''}`,
+              ...(multiBranch()&&BR_FILT==='ALL'?[`<span class="br-tag">${esc(branchName(x.br))}</span>`]:[]),
               `<div class="bw"><i style="width:${x.d/mx*100}%;background:var(--g)"></i><i style="width:${x.p/mx*100}%;background:var(--r)"></i></div>`,
-              `${x.d}/${x.p}`,x.cn?pc1(x.dc,x.cn):'–',x.hr?hm(x.hr):'–',x.lag!=null?`${x.lag}m`:'–',
+              `${x.d}/${x.p}`,x.cn?pc1(x.dc,x.cn):'–',x.km?`${Math.round(x.km)}`:'–',x.hr?hm(x.hr):'–',
               x.ab?'<span class="tag r">ABSENT</span>':!x.any?'<span class="tag">NONE</span>':!x.n1?'<span class="tag o">NO DRS</span>':x.p?'<span class="tag r">PEND</span>':'<span class="tag g">OK</span>'
-            ])
+            ]),null,'No driver data.',false,true
           )}
         </div>
       </div>`;
@@ -1045,28 +1117,52 @@
     };
 
     V.entry=()=>{
+      const brId=activeEntryBranch();
       if(ROLE!=='admin'){
-        const td=today(),myRows=S.rows.filter(r=>r.date===td&&r.branch===MY_BRANCH),Hday=wh(myRows);
+        const dayRows=S.rows.filter(r=>r.date===FD&&r.branch===MY_BRANCH);
+        const dayLogs=S.logs.filter(l=>l.date===FD&&l.branch===MY_BRANCH);
+        const Hday=wh(dayRows,dayLogs);
+        const drvRows=EUI.driver?dayRows.filter(r=>r.driver===EUI.driver):[];
+        const showRows=EUI.rtab==='driver'?drvRows:dayRows;
+
         let h=`<div class="toolbar">
           <span class="br-tag">${esc(branchName(MY_BRANCH))}</span>
-          <b>${dt(td)}</b>
-          <span class="m">•</span><span><b>${myRows.length}</b> Entries</span>
-          <span class="g"><b>${Hday.filter(x=>x.miss).length}</b> On Duty</span>
-          <span class="b"><b>${Hday.filter(x=>x.ok).length}</b> OUT Done</span>
-          <span class="r"><b>${myRows.filter(r=>r.spec==='ABSENT').length}</b> Absent</span>
+          <div class="fchip"><span>Entry Date</span><input type="date" value="${FD}" onchange="FD=this.value;go()"></div>
+          <button type="button" class="s xs" onclick="FD=today();go()">Today</button>
+          <button type="button" class="s xs" onclick="FD=yesterday();go()">Yesterday</button>
+          <span class="m">•</span>
+          <span><b class="g">${Hday.filter(x=>x.present).length}</b> Present</span>
+          <span><b class="r">${Hday.filter(x=>x.absent).length}</b> Absent</span>
+          <span><b>${dayRows.length}</b> DRS</span>
         </div>`;
+
         h+=`<div class="bento bento-2">
-          ${renderQuickEntryBox(td)}
+          ${renderQuickEntryBox(FD)}
           <div class="box" style="--i:1">
-            <div class="box-hdr"><h3>📋 Branch Entries Today (${myRows.length})</h3><button type="button" class="s xs" onclick="tab='udash';go()">📊 Full Branch Reports →</button></div>
+            <div class="box-hdr">
+              <div class="pills">
+                <button type="button" class="pill ${EUI.rtab==='driver'?'on':''}" onclick="EUI.rtab='driver';go()">👤 ${esc(EUI.driver||'Driver')} DRS (${drvRows.length})</button>
+                <button type="button" class="pill ${EUI.rtab==='all'?'on':''}" onclick="EUI.rtab='all';go()">📋 All ${esc(branchName(MY_BRANCH))} (${dayRows.length})</button>
+              </div>
+              <button type="button" class="s xs" onclick="tab='udash';go()">📊 Branch Reports →</button>
+            </div>
             ${tblBox(
-              ['Driver','Trip','IN → OUT','DRS','CN/ART','Status',''],
-              myRows.map(r=>[
-                `<b>${esc(r.driver)}</b>`,esc(r.trip||'–'),`${f12(r.inT)}→${r.outT?f12(r.outT):'<span class="o">pend</span>'}`,
-                esc(r.drs)||'–',r.cn==null?'–':`${r.dcn||0}/${r.cn}`,`<span class="tag ${STC[st(r)]}">${st(r)}</span>`,
-                r.createdBy===ME.id?`<button type="button" class="s xs" data-act="edit-row" data-id="${r.id}">✏️</button>`:`<span class="m" style="font-size:11px">${esc(userName(r.createdBy))}</span>`
-              ]),
-              null,'Tap a driver on the left to add an entry.',true,true
+              [...(EUI.rtab==='all'?['Driver']:[]),'Trip','DRS','Ready→Close','Del/Tot CN','Status',''],
+              showRows.map(r=>{
+                const p=pc(r);
+                return [
+                  ...(EUI.rtab==='all'?[`<b>${esc(r.driver)}</b>`]:[]),
+                  esc(r.trip||'–'),`<b>${esc(r.drs||'–')}</b>`,
+                  `${f12(r.ready)}→${f12(r.close)}`,
+                  r.cn==null?'–':`${r.dcn||0}/${r.cn}`,
+                  `<span class="tag ${STC[st(r)]}">${st(r)}</span>`,
+                  `<div style="display:flex;gap:4px">
+                    ${r.spec!=='ABSENT'&&r.cn!=null&&p>0&&r.spec!=='GB OFFICE'?`<button type="button" class="s xs g" title="Mark All Delivered" data-act="all-del" data-id="${r.id}">✓</button>`:''}
+                    <button type="button" class="s xs" title="Edit DRS" data-act="edit-row" data-id="${r.id}">✏️</button>
+                  </div>`
+                ];
+              }),
+              null,EUI.rtab==='driver'?`No DRS added for ${esc(EUI.driver)} on ${dt(FD)}.`:`No DRS entries on ${dt(FD)}.`,true,true
             )}
           </div>
         </div>`;
@@ -1074,17 +1170,24 @@
       }
 
       // Admin Entry Cockpit
-      const brId=activeEntryBranch(),dayRows=S.rows.filter(r=>r.date===FD&&r.branch===brId),Hday=wh(dayRows),L=filterAdminEntries();
+      const dayRows=S.rows.filter(r=>r.date===FD&&r.branch===brId);
+      const dayLogs=S.logs.filter(l=>l.date===FD&&l.branch===brId);
+      const Hday=wh(dayRows,dayLogs);
+      const L=filterAdminEntries();
+      const drvRowsAdm=EUI.driver?L.filter(r=>r.driver===EUI.driver&&r.branch===brId):[];
+      const splitL=(ADM_MODE==='quick'&&EUI.rtab==='driver'&&!ADM_FILT.allDates)?drvRowsAdm:L;
+
       let h=`<div class="toolbar">
         <div class="pills">
           <button type="button" class="pill ${ADM_MODE==='quick'?'on':''}" onclick="ADM_MODE='quick';go()">⚡ Quick Entry + Split View</button>
           <button type="button" class="pill ${ADM_MODE==='log'?'on':''}" onclick="ADM_MODE='log';go()">📋 Full Entries Table</button>
         </div>
         <div class="fchip"><span>Date</span><input type="date" value="${FD}" onchange="FD=this.value;go()"></div>
-        <button type="button" class="s" onclick="FD=today();go()">Today</button>
-        ${lastDate()?`<button type="button" class="s" onclick="FD=lastDate();go()">Latest (${dt(lastDate())})</button>`:''}
-        <button type="button" class="s r" onclick="openCleanupModal(BR_FILT,ADM_FILT.allDates?'':FD)">🧹 Clear Test Data</button>
-        <span class="m" style="margin-left:auto;font-size:12px"><b>${dayRows.length}</b> entries • <b class="g">${Hday.filter(x=>x.miss).length}</b> duty • <b class="r">${dayRows.filter(r=>r.spec==='ABSENT').length}</b> abs</span>
+        <button type="button" class="s xs" onclick="FD=today();go()">Today</button>
+        <button type="button" class="s xs" onclick="FD=yesterday();go()">Yesterday</button>
+        ${lastDate()?`<button type="button" class="s xs" onclick="FD=lastDate();go()">Latest (${dt(lastDate())})</button>`:''}
+        <button type="button" class="s xs r" onclick="openCleanupModal(BR_FILT,ADM_FILT.allDates?'':FD)">🧹 Clear Test Data</button>
+        <span class="m" style="margin-left:auto;font-size:12px"><b class="g">${Hday.filter(x=>x.present).length}</b> pres • <b class="r">${Hday.filter(x=>x.absent).length}</b> abs • <b>${dayRows.length}</b> DRS</span>
       </div>`;
 
       const logFilters=`<div class="bar" style="margin-bottom:8px">
@@ -1094,23 +1197,23 @@
         ${multiBranch()?`<div class="fchip"><span>Branch</span><select onchange="BR_FILT=this.value;SEL_IDS.clear();renderWho();go()"><option value="ALL">All</option>${S.branches.map(b=>`<option value="${esc(b.id)}" ${BR_FILT===b.id?'selected':''}>${esc(b.name)}</option>`).join('')}</select></div>`:''}
         <div class="fchip"><span>Driver</span><select onchange="ADM_FILT.driver=this.value;go()"><option value="ALL">All</option>${driversForBranch(BR_FILT).map(d=>`<option ${ADM_FILT.driver===d?'selected':''}>${esc(d)}</option>`).join('')}</select></div>
         <div class="fchip"><span>Status</span><select onchange="ADM_FILT.status=this.value;go()"><option value="ALL">All</option>${Object.keys(STC).map(s=>`<option ${ADM_FILT.status===s?'selected':''}>${s}</option>`).join('')}</select></div>
-        <input placeholder="Search driver, DRS..." value="${esc(ADM_FILT.q)}" oninput="ADM_FILT.q=this.value;updateAdminTable()" style="flex:1;min-width:130px">
+        <input placeholder="Search driver, DRS..." value="${esc(ADM_FILT.q)}" oninput="ADM_FILT.q=this.value;updateAdminTable()" style="flex:1;min-width:120px">
       </div>`;
 
       const logBox=`<div class="box" style="--i:1">
         <div class="box-hdr">
-          <h3>${ADM_FILT.allDates?'All Entries':'Entries – '+dt(FD)} <span class="tag b" id="adm_cnt">${L.length}</span></h3>
-          <div id="sel_bar" style="display:flex;gap:6px;align-items:center">${renderSelBar(L)}</div>
+          ${ADM_MODE==='quick'?`<div class="pills">
+            <button type="button" class="pill ${EUI.rtab==='driver'?'on':''}" onclick="EUI.rtab='driver';go()">👤 ${esc(EUI.driver||'Driver')} (${drvRowsAdm.length})</button>
+            <button type="button" class="pill ${EUI.rtab==='all'?'on':''}" onclick="EUI.rtab='all';go()">📋 All DRS (${L.length})</button>
+          </div>`:`<h3>${ADM_FILT.allDates?'All DRS Entries':'DRS Entries – '+dt(FD)} <span class="tag b" id="adm_cnt">${L.length}</span></h3>`}
+          <div id="sel_bar" style="display:flex;gap:6px;align-items:center">${renderSelBar(splitL)}</div>
         </div>
-        ${logFilters}
-        <div id="adm_tbl">${renderAdminTable(L,ADM_MODE==='quick')}</div>
+        ${ADM_MODE==='log'||EUI.rtab==='all'?logFilters:''}
+        <div id="adm_tbl">${renderAdminTable(splitL,ADM_MODE==='quick')}</div>
       </div>`;
 
-      if(ADM_MODE==='quick'){
-        h+=`<div class="bento bento-2">${renderQuickEntryBox(FD)}${logBox}</div>`;
-      }else{
-        h+=logBox;
-      }
+      if(ADM_MODE==='quick')h+=`<div class="bento bento-2">${renderQuickEntryBox(FD)}${logBox}</div>`;
+      else h+=logBox;
       return h;
     };
 
@@ -1121,7 +1224,7 @@
         if(ADM_FILT.driver!=='ALL'&&r.driver!==ADM_FILT.driver)return false;
         if(ADM_FILT.trip!=='ALL'&&r.trip!==ADM_FILT.trip)return false;
         if(ADM_FILT.status!=='ALL'&&st(r)!==ADM_FILT.status)return false;
-        if(ADM_FILT.q){const q=ADM_FILT.q.toLowerCase();if(!(r.driver+' '+r.drs+' '+r.rem+' '+r.trip+' '+r.branch).toLowerCase().includes(q))return false}
+        if(ADM_FILT.q){const q=ADM_FILT.q.toLowerCase();if(!(r.driver+' '+r.drs+' '+r.rem+' '+r.trip+' '+branchName(r.branch)).toLowerCase().includes(q))return false}
         return true;
       }).sort((a,b)=>a.date>b.date?-1:a.date<b.date?1:0);
     }
@@ -1134,8 +1237,8 @@
     function renderAdminTable(L,compact=false){
       const allChecked=L.length>0&&L.every(r=>SEL_IDS.has(r.id));
       const cols=compact
-        ?[`<input type="checkbox" title="Select all" ${allChecked?'checked':''} onchange="toggleAllSel(this.checked)">`,...(ADM_FILT.allDates?['Date']:[]),...(multiBranch()?['Br']:[]),'Driver','IN→OUT','DRS','Del/Tot','Status','']
-        :[`<input type="checkbox" title="Select all" ${allChecked?'checked':''} onchange="toggleAllSel(this.checked)">`,...(ADM_FILT.allDates?['Date']:[]),...(multiBranch()?['Branch']:[]),'Driver','Trip','IN','OUT','DRS','CN / ART','Delivered','Pending','Status','Actions'];
+        ?[`<input type="checkbox" title="Select all" ${allChecked?'checked':''} onchange="toggleAllSel(this.checked)">`,...(ADM_FILT.allDates?['Date']:[]),...(multiBranch()&&EUI.rtab==='all'?['Branch']:[]),...(EUI.rtab==='all'?['Driver']:[]),'Trip','DRS','Del/Tot','Status','']
+        :[`<input type="checkbox" title="Select all" ${allChecked?'checked':''} onchange="toggleAllSel(this.checked)">`,...(ADM_FILT.allDates?['Date']:[]),...(multiBranch()?['Branch']:[]),'Driver','Trip','DRS','Ready','Close','CN / ART','Delivered','Pending','Status','Actions'];
       const rowsData=L.map(r=>{
         const p=pc(r),s=st(r),actBtns=`<div style="display:flex;gap:4px;justify-content:center">
           ${r.spec!=='ABSENT'&&r.cn!=null&&p>0&&r.spec!=='GB OFFICE'?`<button type="button" class="s xs g" title="Mark All Delivered" data-act="all-del" data-id="${r.id}">✓</button>`:''}
@@ -1145,20 +1248,21 @@
         if(compact){
           return [
             `<input type="checkbox" ${SEL_IDS.has(r.id)?'checked':''} onchange="toggleRowSel('${r.id}',this.checked)">`,
-            ...(ADM_FILT.allDates?[dt(r.date)]:[]),...(multiBranch()?[`<span class="br-tag">${esc(r.branch)}</span>`]:[]),
-            `<b>${esc(r.driver)}</b>`,r.spec==='ABSENT'?'–':`${f12(r.inT)}→${r.outT?f12(r.outT):'<span class="o">pend</span>'}`,
-            esc(r.drs)||'–',r.cn==null?'–':`${r.dcn||0}/${r.cn}`,`<span class="tag ${STC[s]}">${s}</span>`,actBtns
+            ...(ADM_FILT.allDates?[dt(r.date)]:[]),
+            ...(multiBranch()&&EUI.rtab==='all'?[`<span class="br-tag">${esc(branchName(r.branch))}</span>`]:[]),
+            ...(EUI.rtab==='all'?[`<b>${esc(r.driver)}</b>`]:[]),
+            esc(r.trip||'–'),`<b>${esc(r.drs||'–')}</b>`,r.cn==null?'–':`${r.dcn||0}/${r.cn}`,`<span class="tag ${STC[s]}">${s}</span>`,actBtns
           ];
         }
         return [
           `<input type="checkbox" ${SEL_IDS.has(r.id)?'checked':''} onchange="toggleRowSel('${r.id}',this.checked)">`,
-          ...(ADM_FILT.allDates?[dt(r.date)]:[]),...(multiBranch()?[`<span class="br-tag">${esc(r.branch)}</span>`]:[]),
-          `<b>${esc(r.driver)}</b>`,esc(r.trip||'–'),f12(r.inT),r.outT?f12(r.outT):(r.spec==='ABSENT'?'–':'<span class="o">pend</span>'),
-          esc(r.drs)||'–',r.cn==null?'–':r.cn+' / '+(r.art||0),r.cn==null?'–':(r.dcn||0)+' / '+(r.dart||0),
+          ...(ADM_FILT.allDates?[dt(r.date)]:[]),...(multiBranch()?[`<span class="br-tag">${esc(branchName(r.branch))}</span>`]:[]),
+          `<b>${esc(r.driver)}</b>`,esc(r.trip||'–'),`<b>${esc(r.drs||'–')}</b>`,f12(r.ready),f12(r.close),
+          r.cn==null?'–':r.cn+' / '+(r.art||0),r.cn==null?'–':(r.dcn||0)+' / '+(r.dart||0),
           cnt(r)?p+' / '+pa(r):'–',`<span class="tag ${STC[s]}">${s}</span>`,actBtns
         ];
       });
-      return tblBox(cols,rowsData,null,'No entries match filter.',true,compact);
+      return tblBox(cols,rowsData,null,'No DRS entries match filter.',true,compact);
     }
 
     function toggleRowSel(id,on){if(on)SEL_IDS.add(id);else SEL_IDS.delete(id);const sb=$('#sel_bar');if(sb)sb.innerHTML=renderSelBar(filterAdminEntries())}
@@ -1171,16 +1275,18 @@
     }
 
     V.hours=()=>{
-      const R=S.rows.filter(r=>r.date.startsWith(HM)&&(BR_FILT==='ALL'||r.branch===BR_FILT)),H=wh(R),ok=H.filter(x=>x.ok);
+      const R=S.rows.filter(r=>r.date.startsWith(HM)&&(BR_FILT==='ALL'||r.branch===BR_FILT));
+      const LS=S.logs.filter(l=>l.date.startsWith(HM)&&(BR_FILT==='ALL'||l.branch===BR_FILT));
+      const H=wh(R,LS),ok=H.filter(x=>x.ok),totKm=sum(H,x=>x.km||0);
       let h=`<div class="toolbar">
         ${multiBranch()?`<div class="fchip"><span>Branch</span><select onchange="BR_FILT=this.value;renderWho();go()"><option value="ALL">All Branches</option>${S.branches.map(b=>`<option value="${esc(b.id)}" ${BR_FILT===b.id?'selected':''}>${esc(b.name)}</option>`).join('')}</select></div>`:''}
         <div class="fchip"><span>Month</span><input type="month" value="${HM}" onchange="HM=this.value;go()"></div>
         <div class="mini-kpis" style="flex:1">
           ${mkTile('Total Hrs',hm(sum(ok,x=>x.tot)),ok.length+' days','b')}
-          ${mkTile('AM (<12PM)',hm(sum(ok,x=>x.am)))}
-          ${mkTile('PM (>12PM)',hm(sum(ok,x=>x.pm)))}
-          ${mkTile('Avg/Day',ok.length?hm(Math.round(sum(ok,x=>x.tot)/ok.length)):'–')}
+          ${mkTile('Total KM Run',Math.round(totKm)+' km','from readings','b')}
+          ${mkTile('AM / PM',hm(sum(ok,x=>x.am)),'PM '+hm(sum(ok,x=>x.pm)))}
           ${mkTile('Overtime',hm(sum(ok,x=>x.ot)),'>'+S.set.shift+'h','o')}
+          ${mkTile('Present / Abs',H.filter(x=>x.present).length+' / '+H.filter(x=>x.absent).length,'attendance')}
           ${mkTile('OUT Missing',H.filter(x=>x.miss).length,'days',H.some(x=>x.miss)?'r':'g')}
         </div>
       </div>`;
@@ -1192,28 +1298,35 @@
       const days=[...new Set(H.map(x=>x.date))].sort();
 
       h+=`<div class="bento bento-eq">
-        <div class="box" style="--i:0"><div class="box-hdr"><h3>⏱️ Monthly Hours Split (Visual)</h3></div>${hoursChartSVG(H)}</div>
-        <div class="box" style="--i:1"><div class="box-hdr"><h3>👤 Monthly Summary by Driver</h3></div>${tblBox(
-          ['Driver',...(multiBranch()&&BR_FILT==='ALL'?['Br']:[]),'Days','Total','AM','PM','OT','Miss'],
+        <div class="box" style="--i:0"><div class="box-hdr"><h3>⏱️ Monthly Hours Split</h3></div>${hoursChartSVG(H)}</div>
+        <div class="box" style="--i:1"><div class="box-hdr"><h3>👤 Driver Attendance, KM &amp; Hours</h3></div>${tblBox(
+          ['Driver',...(multiBranch()&&BR_FILT==='ALL'?['Branch']:[]),'Vehicle','Pres','Abs','KM','Total Hrs','OT','Miss'],
           drvPairs.map(([br,n])=>{
             const a=H.filter(x=>x.branch===br&&x.driver===n),b=a.filter(x=>x.ok),ms=a.filter(x=>x.miss).length;
-            return [`<b>${esc(n)}</b>`,...(multiBranch()&&BR_FILT==='ALL'?[`<span class="br-tag">${esc(br)}</span>`]:[]),b.length,hm(sum(b,x=>x.tot)),hm(sum(b,x=>x.am)),hm(sum(b,x=>x.pm)),hm(sum(b,x=>x.ot)),ms?`<span class="r">${ms}</span>`:'–'];
+            const veh=driverVeh(br,n)||(a[0]&&a[0].veh)||'–',km=sum(a,x=>x.km||0);
+            return [
+              `<b>${esc(n)}</b>`,...(multiBranch()&&BR_FILT==='ALL'?[`<span class="br-tag">${esc(branchName(br))}</span>`]:[]),
+              `<span class="m">${esc(veh)}</span>`,a.filter(x=>x.present).length,a.filter(x=>x.absent).length||'0',
+              km?Math.round(km):'–',hm(sum(b,x=>x.tot)),hm(sum(b,x=>x.ot)),ms?`<span class="r">${ms}</span>`:'–'
+            ];
           })
         )}</div>
       </div>
       <div class="bento bento-eq">
-        <div class="box" style="--i:2"><div class="box-hdr"><h3>📅 Daily Working Hours</h3></div>${tblBox(
-          ['Date','Drivers','Total Hrs','AM','PM','OT','Miss'],
-          days.map(d=>{const a=H.filter(x=>x.date===d),b=a.filter(x=>x.ok),ms=a.filter(x=>x.miss).length;return[dt(d)+(isSun(d)?' <span class="sun-tag">SUN</span>':''),a.length,hm(sum(b,x=>x.tot)),hm(sum(b,x=>x.am)),hm(sum(b,x=>x.pm)),hm(sum(b,x=>x.ot)),ms?`<span class="r">${ms}</span>`:'–']})
+        <div class="box" style="--i:2"><div class="box-hdr"><h3>📅 Daily Working Hours &amp; KM</h3></div>${tblBox(
+          ['Date','Pres','Abs','Total KM','Total Hrs','AM','PM','OT'],
+          days.map(d=>{const a=H.filter(x=>x.date===d),b=a.filter(x=>x.ok);return[dt(d)+(isSun(d)?' <span class="sun-tag">SUN</span>':''),a.filter(x=>x.present).length,a.filter(x=>x.absent).length||'–',Math.round(sum(a,x=>x.km||0))||'–',hm(sum(b,x=>x.tot)),hm(sum(b,x=>x.am)),hm(sum(b,x=>x.pm)),hm(sum(b,x=>x.ot))]})
         )}</div>
-        <div class="box" style="--i:3"><div class="box-hdr"><h3>🔍 Driver-Day Detail</h3></div>${tblBox(
-          ['Date',...(multiBranch()&&BR_FILT==='ALL'?['Br']:[]),'Driver','IN → OUT','Hrs','OT',''],
+        <div class="box" style="--i:3"><div class="box-hdr"><h3>🔍 Driver-Day Log (Times &amp; Readings)</h3></div>${tblBox(
+          ['Date',...(multiBranch()&&BR_FILT==='ALL'?['Br']:[]),'Driver','IN (Time/KM)','OUT (Time/KM)','KM','Hrs',''],
           H.map(x=>[
-            dt(x.date),...(multiBranch()&&BR_FILT==='ALL'?[`<span class="br-tag">${esc(x.branch)}</span>`]:[]),`<b>${esc(x.driver)}</b>`,
-            `${f12(minToHHMM(x.in))} → ${x.miss?'<span class="tag o">pending</span>':f12(minToHHMM(x.out))}`,
-            x.ok?hm(x.tot):'–',x.ot?`<span class="o">${hm(x.ot)}</span>`:'–',
-            x.miss?`<button type="button" class="s xs" data-act="adm-out-modal" data-drv="${esc(x.driver)}" data-date="${esc(x.date)}" data-in="${esc(minToHHMM(x.in))}" data-br="${esc(x.branch)}">🏁 OUT</button>`:''
-          ])
+            dt(x.date),...(multiBranch()&&BR_FILT==='ALL'?[`<span class="br-tag">${esc(branchName(x.branch))}</span>`]:[]),
+            `<b>${esc(x.driver)}</b>${x.veh&&x.veh!=='–'?`<br><span class="m" style="font-size:10px">${esc(x.veh)}</span>`:''}`,
+            x.absent?'<span class="tag r">ABSENT</span>':`${f12(minToHHMM(x.in))}${x.inR!=null?` / <b>${x.inR}</b>`:''}`,
+            x.absent?'–':x.miss?'<span class="tag o">pending</span>':`${f12(minToHHMM(x.out))}${x.outR!=null?` / <b>${x.outR}</b>`:''}`,
+            x.km!=null?`<b>${x.km}</b>`:'–',x.ok?hm(x.tot):'–',
+            `<button type="button" class="s xs" data-act="adm-log-modal" data-drv="${esc(x.driver)}" data-date="${esc(x.date)}" data-br="${esc(x.branch)}">✏️</button>`
+          ]),null,'No driver logs in this month.',false,true
         )}</div>
       </div>`;
       return h;
@@ -1222,8 +1335,10 @@
     V.official=()=>{
       if(!RPT_DATE)RPT_DATE=lastDate()||today();
       const rs=S.rows.filter(r=>r.date===RPT_DATE&&(RPT_BR==='ALL'||r.branch===RPT_BR)&&(RPT_TRIP==='ALL'||r.trip===RPT_TRIP));
+      const ls=S.logs.filter(l=>l.date===RPT_DATE&&(RPT_BR==='ALL'||l.branch===RPT_BR));
+      const H=wh(rs,ls);
       const c=rs.filter(cnt),tc=sum(c,r=>r.cn),dc=sum(c,r=>r.dcn),ta=sum(c,r=>r.art),da=sum(c,r=>r.dart),pcn=tc-dc,part=ta-da;
-      const ab=rs.filter(r=>r.spec==='ABSENT').length,totHrs=sum(wh(rs),x=>x.tot),showBr=multiBranch()&&RPT_BR==='ALL';
+      const ab=H.filter(x=>x.absent).length,totHrs=sum(H,x=>x.tot),totKm=sum(H,x=>x.km||0),showBr=multiBranch()&&RPT_BR==='ALL';
 
       let h=`<div class="toolbar no-print">
         ${multiBranch()?`<div class="fchip"><span>Branch</span><select onchange="RPT_BR=this.value;go()"><option value="ALL">All Branches</option>${S.branches.map(b=>`<option value="${esc(b.id)}" ${RPT_BR===b.id?'selected':''}>${esc(b.name)}</option>`).join('')}</select></div>`:''}
@@ -1235,27 +1350,44 @@
 
       h+=`<div class="sheet">
         <div class="sheet-hdr">
-          <div><h2>SAACHI LOGISTICS – LOCAL VEHICLE REPORT</h2><div style="font-size:12.5px;color:#475569;margin-top:2px">Branch: <b>${RPT_BR==='ALL'?'All Branches':esc(branchName(RPT_BR))}</b> &nbsp;|&nbsp; Daily Dispatch &amp; Working Hours Statement</div></div>
+          <div><h2>SAACHI LOGISTICS – LOCAL VEHICLE REPORT</h2><div style="font-size:12.5px;color:#475569;margin-top:2px">Branch: <b>${RPT_BR==='ALL'?'All Branches':esc(branchName(RPT_BR))}</b> &nbsp;|&nbsp; Vehicle Attendance, Odometer &amp; DRS Statement</div></div>
           <div style="text-align:right;font-size:12.5px"><div><b>Report Date:</b> ${dt(RPT_DATE)} ${isSun(RPT_DATE)?'(Sunday)':''}</div><div><b>Trip:</b> ${RPT_TRIP==='ALL'?'All Trips':esc(RPT_TRIP)} &nbsp;|&nbsp; <b>Printed:</b> ${dt(today())} ${f12(nowHHMM())}</div></div>
         </div>
+        <div style="font-weight:700;font-size:12px;margin-bottom:4px">1. Vehicle Attendance, Timings &amp; Odometer Readings</div>
+        <div style="overflow-x:auto;margin-bottom:10px">
+          <table>
+            <thead><tr><th>S.No</th>${showBr?'<th>Branch</th>':''}<th>Driver</th><th>Vehicle No</th><th>IN Time</th><th>IN Reading</th><th>OUT Time</th><th>OUT Reading</th><th>Run KM</th><th>Work Hrs</th><th>Status</th></tr></thead>
+            <tbody>
+              ${H.map((x,i)=>`<tr style="${x.absent?'background:#FEE2E2':''}">
+                <td>${i+1}</td>${showBr?`<td>${esc(branchName(x.branch))}</td>`:''}<td><b>${esc(x.driver)}</b></td><td>${esc(x.veh||'–')}</td>
+                <td>${x.absent?'–':f12(minToHHMM(x.in))}</td><td>${x.inR??'–'}</td>
+                <td>${x.absent?'–':f12(minToHHMM(x.out))}</td><td>${x.outR??'–'}</td>
+                <td><b>${x.km!=null?x.km+' km':'–'}</b></td><td>${x.ok?hm(x.tot):'–'}</td>
+                <td><b>${x.absent?'ABSENT':x.miss?'OUT PENDING':'PRESENT'}</b></td>
+              </tr>`).join('')||`<tr><td colspan="${showBr?11:10}" style="padding:12px;color:#64748B">No vehicle attendance logs on ${dt(RPT_DATE)}.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+        <div style="font-weight:700;font-size:12px;margin-bottom:4px">2. DRS Dispatch &amp; Delivery Summary</div>
         <div style="overflow-x:auto">
           <table>
-            <thead><tr><th>S.No</th>${showBr?'<th>Branch</th>':''}<th>Driver</th><th>Trip</th><th>Veh IN</th><th>Veh OUT</th><th>DRS / MF</th><th>Ready</th><th>Close</th><th>Tot CN</th><th>Tot ART</th><th>Del CN</th><th>Del ART</th><th>Pend CN</th><th>Pend ART</th><th>Status / Remarks</th></tr></thead>
+            <thead><tr><th>S.No</th>${showBr?'<th>Branch</th>':''}<th>Driver</th><th>Vehicle No</th><th>Trip</th><th>DRS / MF</th><th>Ready</th><th>Close</th><th>Tot CN</th><th>Tot ART</th><th>Del CN</th><th>Del ART</th><th>Pend CN</th><th>Pend ART</th><th>Status / Remarks</th></tr></thead>
             <tbody>
               ${rs.map((r,i)=>{
                 const s=st(r),p=cnt(r)?pc(r):null,pa1=cnt(r)?pa(r):null,rowBg=s==='ABSENT'?'background:#FEE2E2':s==='GB OFFICE'?'background:#FEF3C7':p>0?'background:#FFF1F2':'';
-                return `<tr style="${rowBg}"><td>${i+1}</td>${showBr?`<td>${esc(r.branch)}</td>`:''}<td><b>${esc(r.driver)}</b></td><td>${esc(r.trip||'–')}</td><td>${f12(r.inT)}</td><td>${f12(r.outT)}</td><td>${esc(r.drs||'–')}</td><td>${f12(r.ready)}</td><td>${f12(r.close)}</td><td>${r.cn??'–'}</td><td>${r.art??'–'}</td><td>${r.dcn??'–'}</td><td>${r.dart??'–'}</td><td>${p==null?'–':p}</td><td>${pa1==null?'–':pa1}</td><td style="text-align:left"><b>${s}</b>${r.rem?' – '+esc(r.rem):''}</td></tr>`;
-              }).join('')||`<tr><td colspan="${showBr?16:15}" style="padding:18px;color:#64748B">No records on ${dt(RPT_DATE)}.</td></tr>`}
+                const veh=(findLog(r.branch,r.date,r.driver)?.veh)||driverVeh(r.branch,r.driver);
+                return `<tr style="${rowBg}"><td>${i+1}</td>${showBr?`<td>${esc(branchName(r.branch))}</td>`:''}<td><b>${esc(r.driver)}</b></td><td>${esc(veh||'–')}</td><td>${esc(r.trip||'–')}</td><td>${esc(r.drs||'–')}</td><td>${f12(r.ready)}</td><td>${f12(r.close)}</td><td>${r.cn??'–'}</td><td>${r.art??'–'}</td><td>${r.dcn??'–'}</td><td>${r.dart??'–'}</td><td>${p==null?'–':p}</td><td>${pa1==null?'–':pa1}</td><td style="text-align:left"><b>${s}</b>${r.rem?' – '+esc(r.rem):''}</td></tr>`;
+              }).join('')||`<tr><td colspan="${showBr?15:14}" style="padding:14px;color:#64748B">No DRS records on ${dt(RPT_DATE)}.</td></tr>`}
             </tbody>
-            <tfoot><tr><td colspan="${showBr?9:8}" style="text-align:right">TOTAL (${c.length} Counted DRS):</td><td>${tc}</td><td>${ta}</td><td>${dc}</td><td>${da}</td><td>${pcn}</td><td>${part}</td><td>Delivery: ${pc1(dc,tc)} CN / ${pc1(da,ta)} ART</td></tr></tfoot>
+            <tfoot><tr><td colspan="${showBr?8:7}" style="text-align:right">TOTAL (${c.length} Counted DRS):</td><td>${tc}</td><td>${ta}</td><td>${dc}</td><td>${da}</td><td>${pcn}</td><td>${part}</td><td>Delivery: ${pc1(dc,tc)} CN / ${pc1(da,ta)} ART</td></tr></tfoot>
           </table>
         </div>
         <div class="sheet-sum">
           <div><small style="color:#64748B">Delivery % (CN)</small><br><b style="font-size:17px">${pc1(dc,tc)}</b></div>
           <div><small style="color:#64748B">Delivery % (ART)</small><br><b style="font-size:17px">${pc1(da,ta)}</b></div>
           <div><small style="color:#64748B">Pending (CN / ART)</small><br><b style="font-size:17px">${pcn} / ${part}</b></div>
-          <div><small style="color:#64748B">Drivers Absent</small><br><b style="font-size:17px">${ab}</b></div>
-          <div><small style="color:#64748B">Total Working Hrs</small><br><b style="font-size:17px">${hm(totHrs||null)}</b></div>
+          <div><small style="color:#64748B">Present / Absent</small><br><b style="font-size:17px">${H.filter(x=>x.present).length} / ${ab}</b></div>
+          <div><small style="color:#64748B">Total KM / Work Hrs</small><br><b style="font-size:17px">${Math.round(totKm)} km / ${hm(totHrs||null)}</b></div>
         </div>
         <div style="font-size:11px;color:#475569;margin-top:8px">Note: GB OFFICE policy is set to <b>${S.set.gb}</b> (${S.set.gb==='PENDING'?'included in pending totals':'excluded from totals'}).</div>
         <div class="sheet-signs"><div>Prepared By</div><div>Checked By</div><div>Authorized Signatory</div></div>
@@ -1264,17 +1396,17 @@
     };
 
     V.rep=()=>{
-      const R=rows(),grp=rs=>{const c=rs.filter(cnt);return{drs:c.length,cn:sum(c,r=>r.cn),dc:sum(c,r=>r.dcn),ta:sum(c,r=>r.art),da:sum(c,r=>r.dart),pa:sum(c,pa),ab:rs.filter(r=>r.spec==='ABSENT').length}};
+      const R=rows(),LS=logsFiltered(),grp=rs=>{const c=rs.filter(cnt);return{drs:c.length,cn:sum(c,r=>r.cn),dc:sum(c,r=>r.dcn),ta:sum(c,r=>r.art),da:sum(c,r=>r.dart),pa:sum(c,pa)}};
       let h=per()+`<div class="bar"><div class="pills">
         ${[['overview','📅 Day & Trip Overview'],['monthly','🗓️ Month-wise Trend'],['matrix','🟩 Driver × Day Matrix']].map(([k,l])=>`<button type="button" class="pill ${RPT_SUB===k?'on':''}" onclick="RPT_SUB='${k}';go()">${l}</button>`).join('')}
       </div></div>`;
 
       if(RPT_SUB==='overview'){
-        const days=[...new Set(R.map(r=>r.date))].sort(),trips=tripsForBranch(BR_FILT);
+        const days=[...new Set([...R.map(r=>r.date),...LS.map(l=>l.date)])].sort(),trips=tripsForBranch(BR_FILT);
         h+=`<div class="bento bento-dash">
           <div class="box" style="--i:0"><div class="box-hdr"><h3>📅 Day-wise Report</h3></div>${tblBox(
-            ['Date','DRS','Tot CN','Del CN','Pend CN','Del %','Absent','Work Hrs'],
-            days.map(d=>{const rs=R.filter(r=>r.date===d),g=grp(rs);return[dt(d)+(isSun(d)?' <span class="sun-tag">SUN</span>':''),g.drs,g.cn,g.dc,g.cn-g.dc,pc1(g.dc,g.cn),g.ab||'–',hm(sum(wh(rs),x=>x.tot)||null)]}),
+            ['Date','DRS','Tot CN','Del CN','Pend CN','Del %','Abs','KM','Work Hrs'],
+            days.map(d=>{const rs=R.filter(r=>r.date===d),ls=LS.filter(l=>l.date===d),H=wh(rs,ls),g=grp(rs);return[dt(d)+(isSun(d)?' <span class="sun-tag">SUN</span>':''),g.drs,g.cn,g.dc,g.cn-g.dc,pc1(g.dc,g.cn),H.filter(x=>x.absent).length||'–',Math.round(sum(H,x=>x.km||0))||'–',hm(sum(H,x=>x.tot)||null)]}),
             null,'No data in selected period.',true
           )}</div>
           <div class="box" style="--i:1"><div class="box-hdr"><h3>🚚 Trip-wise Summary</h3></div>${tblBox(
@@ -1283,23 +1415,25 @@
           )}</div>
         </div>`;
       }else if(RPT_SUB==='monthly'){
-        const brScopeRows=S.rows.filter(r=>BR_FILT==='ALL'||r.branch===BR_FILT),ms=[...new Set(brScopeRows.map(r=>r.date.slice(0,7)))].sort();
+        const brScopeR=S.rows.filter(r=>BR_FILT==='ALL'||r.branch===BR_FILT),brScopeL=S.logs.filter(l=>BR_FILT==='ALL'||l.branch===BR_FILT);
+        const ms=[...new Set([...brScopeR.map(r=>r.date.slice(0,7)),...brScopeL.map(l=>l.date.slice(0,7))])].sort();
         let prevPct=null;
         h+=`<div class="box" style="--i:0"><div class="box-hdr"><h3>🗓️ Month-wise Summary</h3></div>${tblBox(
-          ['Month','DRS','Total CN','Del CN','Pend CN','Del ART','Delivery %','MoM Change','Work Hrs','Overtime'],
+          ['Month','DRS','Total CN','Del CN','Pend CN','Del ART','Delivery %','MoM','Total KM','Work Hrs','Overtime'],
           ms.map(mo=>{
-            const rs=brScopeRows.filter(r=>r.date.startsWith(mo)),g=grp(rs),w=wh(rs),pct=g.cn?g.dc/g.cn*100:null;
+            const rs=brScopeR.filter(r=>r.date.startsWith(mo)),ls=brScopeL.filter(l=>l.date.startsWith(mo)),g=grp(rs),w=wh(rs,ls),pct=g.cn?g.dc/g.cn*100:null;
             let mom='–';if(pct!=null&&prevPct!=null){const diff=pct-prevPct;mom=`<span class="${diff>=0?'g':'r'}">${diff>=0?'+':''}${diff.toFixed(1)}%</span>`}
             if(pct!=null)prevPct=pct;
-            return [new Date(mo+'-01T00:00:00').toLocaleDateString('en-GB',{month:'short',year:'numeric'}),g.drs,g.cn,g.dc,g.cn-g.dc,g.da,pc1(g.dc,g.cn),mom,hm(sum(w,x=>x.tot)||null),hm(sum(w,x=>x.ot)||null)];
+            return [new Date(mo+'-01T00:00:00').toLocaleDateString('en-GB',{month:'short',year:'numeric'}),g.drs,g.cn,g.dc,g.cn-g.dc,g.da,pc1(g.dc,g.cn),mom,Math.round(sum(w,x=>x.km||0))||'–',hm(sum(w,x=>x.tot)||null),hm(sum(w,x=>x.ot)||null)];
           }),null,'No monthly data yet.',true
         )}</div>`;
       }else{
-        const brScopeRows=S.rows.filter(r=>BR_FILT==='ALL'||r.branch===BR_FILT),[yy,mm]=HM.split('-').map(Number),dim=yy&&mm?new Date(yy,mm,0).getDate():31,mRows=brScopeRows.filter(r=>r.date.startsWith(HM));
+        const brScopeR=S.rows.filter(r=>BR_FILT==='ALL'||r.branch===BR_FILT),brScopeL=S.logs.filter(l=>BR_FILT==='ALL'||l.branch===BR_FILT);
+        const [yy,mm]=HM.split('-').map(Number),dim=yy&&mm?new Date(yy,mm,0).getDate():31,mRows=brScopeR.filter(r=>r.date.startsWith(HM)),mLogs=brScopeL.filter(l=>l.date.startsWith(HM));
         const dayHdrs=[];for(let d=1;d<=dim;d++){const ds=`${HM}-${String(d).padStart(2,'0')}`;dayHdrs.push(`<span class="${isSun(ds)?'r':''}">${d}</span>`)}
         const mxPairs=[],seenM=new Set();
-        if(BR_FILT==='ALL'){S.branches.forEach(b=>(b.drivers||[]).forEach(d=>{const k=b.id+'|'+d;if(!seenM.has(k)){seenM.add(k);mxPairs.push([b.id,d])}}));mRows.forEach(r=>{const k=r.branch+'|'+r.driver;if(r.driver&&!seenM.has(k)){seenM.add(k);mxPairs.push([r.branch,r.driver])}})}
-        else{[...new Set([...driversForBranch(BR_FILT),...mRows.map(r=>r.driver).filter(Boolean)])].forEach(d=>mxPairs.push([BR_FILT,d]))}
+        if(BR_FILT==='ALL'){S.branches.forEach(b=>(b.drivers||[]).forEach(d=>{const k=b.id+'|'+d;if(!seenM.has(k)){seenM.add(k);mxPairs.push([b.id,d])}}));mRows.forEach(r=>{const k=r.branch+'|'+r.driver;if(r.driver&&!seenM.has(k)){seenM.add(k);mxPairs.push([r.branch,r.driver])}});mLogs.forEach(l=>{const k=l.branch+'|'+l.driver;if(l.driver&&!seenM.has(k)){seenM.add(k);mxPairs.push([l.branch,l.driver])}})}
+        else{[...new Set([...driversForBranch(BR_FILT),...mRows.map(r=>r.driver),...mLogs.map(l=>l.driver)].filter(Boolean))].forEach(d=>mxPairs.push([BR_FILT,d]))}
 
         h+=`<div class="box" style="--i:0"><div class="box-hdr">
           <h3>🟩 Driver × Day Matrix</h3>
@@ -1308,19 +1442,19 @@
             <span class="m" style="font-size:11.5px"><span class="mx-cell mx-ok">✓</span> OK &nbsp;<span class="mx-cell mx-p">!</span> Pend &nbsp;<span class="mx-cell mx-g">G</span> GB &nbsp;<span class="mx-cell mx-a">A</span> Abs</span>
           </div>
         </div>${tblBox(
-          ['Driver',...(multiBranch()&&BR_FILT==='ALL'?['Br']:[]),...dayHdrs,'Pres','Abs'],
+          ['Driver',...(multiBranch()&&BR_FILT==='ALL'?['Branch']:[]),...dayHdrs,'Pres','Abs'],
           mxPairs.map(([br,n])=>{
             let pres=0,ab=0;const cells=[];
             for(let d=1;d<=dim;d++){
-              const ds=`${HM}-${String(d).padStart(2,'0')}`,dr=mRows.filter(r=>r.branch===br&&r.driver===n&&r.date===ds);
-              if(!dr.length){cells.push('<span class="m">·</span>');continue}
-              if(dr.some(r=>r.spec==='ABSENT')){ab++;cells.push('<span class="mx-cell mx-a">A</span>');continue}
+              const ds=`${HM}-${String(d).padStart(2,'0')}`,dr=mRows.filter(r=>r.branch===br&&r.driver===n&&r.date===ds),dl=mLogs.find(l=>l.branch===br&&l.driver===n&&l.date===ds);
+              if(!dr.length&&!dl){cells.push('<span class="m">·</span>');continue}
+              if((dl&&dl.absent)||(!dl&&dr.some(r=>r.spec==='ABSENT'))){ab++;cells.push('<span class="mx-cell mx-a">A</span>');continue}
               pres++;const pend=sum(dr,pc);
               if(dr.some(r=>r.spec==='GB OFFICE')&&pend>0)cells.push('<span class="mx-cell mx-g">G</span>');
-              else if(pend>0||dr.every(r=>r.cn==null))cells.push('<span class="mx-cell mx-p">!</span>');
+              else if(pend>0||(dr.length&&dr.every(r=>r.cn==null)))cells.push('<span class="mx-cell mx-p">!</span>');
               else cells.push('<span class="mx-cell mx-ok">✓</span>');
             }
-            return [`<b>${esc(n)}</b>`,...(multiBranch()&&BR_FILT==='ALL'?[`<span class="br-tag">${esc(br)}</span>`]:[]),...cells,`<b class="g">${pres}</b>`,ab?`<b class="r">${ab}</b>`:'0'];
+            return [`<b>${esc(n)}</b>`,...(multiBranch()&&BR_FILT==='ALL'?[`<span class="br-tag">${esc(branchName(br))}</span>`]:[]),...cells,`<b class="g">${pres}</b>`,ab?`<b class="r">${ab}</b>`:'0'];
           }),null,'No data for this month.',true
         )}</div>`;
       }
@@ -1328,30 +1462,34 @@
     };
 
     V.exc=()=>{
-      const R=rows(),H=wh(R);
+      const R=rows(),LS=logsFiltered(),H=wh(R,LS);
       const iss=R.filter(r=>['PENDING','PARTIAL','ABSENT','GB OFFICE','NO DRS'].includes(st(r))).map(r=>({
         sortD:r.date,br:r.branch,type:st(r),date:dt(r.date),drv:r.driver,trip:r.trip||'–',drs:r.drs||'–',pcn:cnt(r)?pc(r):'–',part:cnt(r)?pa(r):'–',note:r.rem||'',
         act:r.spec!=='ABSENT'&&r.cn!=null&&pc(r)>0&&r.spec!=='GB OFFICE'?`<button type="button" class="s xs g" data-act="all-del" data-id="${r.id}">✓ All Del</button> <button type="button" class="s xs" data-act="edit-row" data-id="${r.id}">Edit</button>`:`<button type="button" class="s xs" data-act="edit-row" data-id="${r.id}">Edit</button>`
       }));
-      const outMiss=H.filter(x=>x.miss).map(x=>({
-        sortD:x.date,br:x.branch,type:'OUT MISSING',date:dt(x.date),drv:x.driver,trip:'–',drs:'–',pcn:'–',part:'–',note:'IN '+f12(minToHHMM(x.in)),
-        act:`<button type="button" class="s xs" data-act="adm-out-modal" data-drv="${esc(x.driver)}" data-date="${esc(x.date)}" data-in="${esc(minToHHMM(x.in))}" data-br="${esc(x.branch)}">🏁 Mark OUT</button>`
+      const absFromLog=H.filter(x=>x.absent&&!R.some(r=>r.branch===x.branch&&r.date===x.date&&r.driver===x.driver&&r.spec==='ABSENT')).map(x=>({
+        sortD:x.date,br:x.branch,type:'ABSENT',date:dt(x.date),drv:x.driver,trip:'–',drs:'–',pcn:'–',part:'–',note:x.rem||'Vehicle Log',
+        act:`<button type="button" class="s xs" data-act="adm-log-modal" data-drv="${esc(x.driver)}" data-date="${esc(x.date)}" data-br="${esc(x.branch)}">Edit Log</button>`
       }));
-      const all=iss.concat(outMiss).filter(x=>EXC_FILT==='ALL'||x.type===EXC_FILT).sort((a,b)=>a.sortD>b.sortD?-1:1);
+      const outMiss=H.filter(x=>x.miss).map(x=>({
+        sortD:x.date,br:x.branch,type:'OUT MISSING',date:dt(x.date),drv:x.driver,trip:'–',drs:'–',pcn:'–',part:'–',note:'IN '+f12(minToHHMM(x.in))+(x.inR!=null?` (${x.inR} km)`:''),
+        act:`<button type="button" class="s xs" data-act="adm-log-modal" data-drv="${esc(x.driver)}" data-date="${esc(x.date)}" data-br="${esc(x.branch)}">🏁 Mark OUT</button>`
+      }));
+      const all=iss.concat(absFromLog,outMiss).filter(x=>EXC_FILT==='ALL'||x.type===EXC_FILT).sort((a,b)=>a.sortD>b.sortD?-1:1);
 
       return per()+`<div class="box" style="--i:0">
         <div class="box-hdr">
           <h3>⚠️ Exceptions Queue (${all.length})</h3>
           <div class="pills">${['ALL','PENDING','PARTIAL','GB OFFICE','ABSENT','NO DRS','OUT MISSING'].map(k=>`<button type="button" class="pill ${EXC_FILT===k?'on':''}" onclick="EXC_FILT='${k}';go()">${k}</button>`).join('')}</div>
         </div>
-        ${tblBox(['Date',...(multiBranch()?['Br']:[]),'Driver','Trip','DRS','Issue','Pend CN','Pend ART','Note','Resolve'],
-          all.map(x=>[x.date,...(multiBranch()?[`<span class="br-tag">${esc(x.br)}</span>`]:[]),`<b>${esc(x.drv)}</b>`,esc(x.trip),esc(x.drs),`<span class="tag ${STC[x.type]||'o'}">${x.type}</span>`,x.pcn,x.part,esc(x.note),x.act]),
+        ${tblBox(['Date',...(multiBranch()?['Branch']:[]),'Driver','Trip','DRS','Issue','Pend CN','Pend ART','Note','Resolve'],
+          all.map(x=>[x.date,...(multiBranch()?[`<span class="br-tag">${esc(branchName(x.br))}</span>`]:[]),`<b>${esc(x.drv)}</b>`,esc(x.trip),esc(x.drs),`<span class="tag ${STC[x.type]||'o'}">${x.type}</span>`,x.pcn,x.part,esc(x.note),x.act]),
           null,'No exceptions match this filter!',true)}
       </div>`;
     };
 
     V.set=()=>{
-      const curTheme=localStorage.getItem('vdesk_theme')||'auto',b=branchObj(SET_BR||S.branches[0]?.id||'MAIN'),brDrv=b.drivers||[],brTrp=b.trips||['Trip-1','Trip-2','Trip-3'];
+      const curTheme=localStorage.getItem('vdesk_theme')||'auto',b=branchObj(SET_BR||S.branches[0]?.id||'MAIN'),brDrv=b.drivers||[],brTrp=b.trips||['Trip-1','Trip-2','Trip-3'],brVeh=b.vehicles||{};
       return `<div class="bento bento-eq">
         <div style="display:grid;gap:12px">
           <div class="box" style="--i:0">
@@ -1374,42 +1512,46 @@
           </div>
           <div class="box danger" style="--i:2">
             <div class="box-hdr"><h3 class="r">🧹 Test / Demo Data Cleanup</h3></div>
-            <p class="m" style="margin:0 0 8px;font-size:12px">Delete test rows before going live. Branches, drivers, settings &amp; users stay safe.</p>
+            <p class="m" style="margin:0 0 8px;font-size:12px">Delete test DRS &amp; vehicle logs before going live. Branches, drivers, vehicles, settings &amp; users stay safe.</p>
             <div class="bar" style="margin-bottom:0">
-              <button type="button" class="s r" onclick="openCleanupModal('${esc(b.id)}',today())">Clear Today (${esc(b.id)})</button>
-              <button type="button" class="s r" onclick="openCleanupModal('${esc(b.id)}','')">Clear ${esc(b.id)}</button>
+              <button type="button" class="s r" onclick="openCleanupModal('${esc(b.id)}',today())">Clear Today (${esc(b.name)})</button>
+              <button type="button" class="s r" onclick="openCleanupModal('${esc(b.id)}','')">Clear ${esc(b.name)}</button>
               <button type="button" class="rbtn" onclick="openCleanupModal('ALL','')">⚠️ Wipe ALL Entries</button>
             </div>
           </div>
         </div>
         <div class="box" style="--i:1">
           <div class="box-hdr">
-            <h3>🏢 Branch Manager (Drivers &amp; Trips per Branch)</h3>
+            <h3>🏢 Branch Manager (Drivers, Vehicle Nos &amp; Trips)</h3>
             <button type="button" class="s xs" onclick="EUI.bulkSet=!EUI.bulkSet;go()">${EUI.bulkSet?'Chip View':'Bulk Text'}</button>
           </div>
           ${HAS_V2?`<div class="bar" style="padding:8px;background:var(--card2);border:1px solid var(--line);border-radius:7px">
-            <input id="new_br_id" placeholder="Code e.g. NAGPUR" style="width:130px;text-transform:uppercase">
+            <input id="new_br_id" placeholder="Code e.g. NAGPUR" style="width:152px;text-transform:uppercase">
             <input id="new_br_name" placeholder="Name e.g. Nagpur Branch" style="flex:1;min-width:140px">
             <button type="button" class="p" onclick="createBranch()">+ Add Branch</button>
           </div>`:''}
-          <div class="pills" style="margin-bottom:10px">${S.branches.map(x=>`<button type="button" class="pill ${b.id===x.id?'on':''}" onclick="SET_BR='${esc(x.id)}';go()">${esc(x.name)} (${esc(x.id)})</button>`).join('')}</div>
+          <div class="pills" style="margin-bottom:10px">${S.branches.map(x=>`<button type="button" class="pill ${b.id===x.id?'on':''}" onclick="SET_BR='${esc(x.id)}';go()">${esc(x.name)}</button>`).join('')}</div>
           <div class="bar" style="margin-bottom:10px">
             <input id="ed_br_name" value="${esc(b.name)}" style="flex:1;min-width:150px">
             <button type="button" class="s" onclick="bNameSave('${esc(b.id)}')">Save Name</button>
             ${HAS_V2&&b.id!=='MAIN'?`<button type="button" class="s r" onclick="deleteBranch('${esc(b.id)}')">🗑️ Delete</button>`:''}
           </div>
           ${EUI.bulkSet?`
-            <label style="font-size:11.5px;font-weight:600;color:var(--mut)">Drivers (${esc(b.id)})</label>
-            <textarea id="s_dr" style="width:100%;height:70px;margin:3px 0 8px">${esc(brDrv.join(', '))}</textarea>
-            <label style="font-size:11.5px;font-weight:600;color:var(--mut)">Trips (${esc(b.id)})</label>
-            <textarea id="s_tr" style="width:100%;height:50px;margin:3px 0 8px">${esc(brTrp.join(', '))}</textarea>
+            <label style="font-size:11.5px;font-weight:600;color:var(--mut)">Drivers &amp; Vehicle Nos (${esc(b.name)} — format: NAME | MH31AB1234, comma or newline)</label>
+            <textarea id="s_dr" style="width:100%;height:82px;margin:3px 0 8px">${esc(brDrv.map(d=>brVeh[d]?`${d} | ${brVeh[d]}`:d).join(', '))}</textarea>
+            <label style="font-size:11.5px;font-weight:600;color:var(--mut)">Trips (${esc(b.name)})</label>
+            <textarea id="s_tr" style="width:100%;height:46px;margin:3px 0 8px">${esc(brTrp.join(', '))}</textarea>
             <button type="button" class="p" onclick="saveBulkBranch('${esc(b.id)}')">Save Lists</button>
           `:`
-            <div style="font-size:11.5px;font-weight:600;color:var(--mut);margin-bottom:4px">${esc(b.name)} Drivers (${brDrv.length})</div>
-            <div class="chips">${brDrv.map((d,i)=>`<span class="chip">${esc(d)}<button type="button" onclick="removeBrDriver('${esc(b.id)}',${i})">×</button></span>`).join('')}</div>
-            <div class="bar" style="margin-bottom:10px"><input id="add_drv" placeholder="New driver for ${esc(b.id)}" style="flex:1" onkeydown="if(event.key==='Enter')addBrDriver('${esc(b.id)}')"><button type="button" class="p" onclick="addBrDriver('${esc(b.id)}')">+ Add Driver</button></div>
+            <div style="font-size:11.5px;font-weight:600;color:var(--mut);margin-bottom:4px">${esc(b.name)} Drivers &amp; Vehicle Numbers (${brDrv.length})</div>
+            <div class="chips">${brDrv.map((d,i)=>`<span class="chip"><b>${esc(d)}</b>${brVeh[d]?` <span class="veh-tag">${esc(brVeh[d])}</span>`:''}<button type="button" title="Set Vehicle No" style="color:var(--b)" onclick="editDriverVehicle('${esc(b.id)}','${esc(d)}')">🚗</button><button type="button" title="Remove Driver" style="color:var(--r)" onclick="removeBrDriver('${esc(b.id)}',${i})">×</button></span>`).join('')}</div>
+            <div class="bar" style="margin-bottom:10px">
+              <input id="add_drv" placeholder="Driver name" style="flex:1;min-width:120px" onkeydown="if(event.key==='Enter')addBrDriver('${esc(b.id)}')">
+              <input id="add_veh" placeholder="Vehicle No (e.g. MH31AB1234)" style="flex:1;min-width:140px;text-transform:uppercase" onkeydown="if(event.key==='Enter')addBrDriver('${esc(b.id)}')">
+              <button type="button" class="p" onclick="addBrDriver('${esc(b.id)}')">+ Add Driver</button>
+            </div>
             <div style="font-size:11.5px;font-weight:600;color:var(--mut);margin-bottom:4px">${esc(b.name)} Trips (${brTrp.length})</div>
-            <div class="chips">${brTrp.map((t,i)=>`<span class="chip">${esc(t)}<button type="button" onclick="removeBrTrip('${esc(b.id)}',${i})">×</button></span>`).join('')}</div>
+            <div class="chips">${brTrp.map((t,i)=>`<span class="chip">${esc(t)}<button type="button" style="color:var(--r)" onclick="removeBrTrip('${esc(b.id)}',${i})">×</button></span>`).join('')}</div>
             <div class="bar" style="margin-bottom:0"><input id="add_trp" placeholder="New trip (e.g. Trip-4)" style="flex:1" onkeydown="if(event.key==='Enter')addBrTrip('${esc(b.id)}')"><button type="button" class="p" onclick="addBrTrip('${esc(b.id)}')">+ Add Trip</button></div>
           `}
         </div>
@@ -1418,7 +1560,7 @@
 
     V.users=()=>{
       const counts={};S.rows.forEach(r=>{if(r.createdBy)counts[r.createdBy]=(counts[r.createdBy]||0)+1});
-      const brOpts=S.branches.map(b=>`<option value="${esc(b.id)}">${esc(b.name)} (${esc(b.id)})</option>`).join('');
+      const brOpts=S.branches.map(b=>`<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('');
       return `<div class="bento bento-dash">
         <div class="box" style="--i:0">
           <div class="box-hdr"><h3>👥 User Accounts, Branches &amp; Roles</h3><span class="tag b">${S.users.length} users</span></div>
@@ -1429,7 +1571,7 @@
               esc(u.email),
               u.role==='admin'
                 ?`<span class="tag g">All Branches (Admin)</span>`
-                :(HAS_V2?`<select onchange="setUserBranch('${u.id}',this.value)">${S.branches.map(b=>`<option value="${esc(b.id)}" ${(u.branch_id||'MAIN')===b.id?'selected':''}>${esc(b.name)} (${esc(b.id)})</option>`).join('')}</select>`:'<span class="m">Run schema_v2.sql</span>'),
+                :(HAS_V2?`<select onchange="setUserBranch('${u.id}',this.value)">${S.branches.map(b=>`<option value="${esc(b.id)}" ${(u.branch_id||'MAIN')===b.id?'selected':''}>${esc(b.name)}</option>`).join('')}</select>`:'<span class="m">Run schema_v2.sql</span>'),
               counts[u.id]||0,
               `<select onchange="setRole('${u.id}',this.value)"><option ${u.role==='entry'?'selected':''}>entry</option><option ${u.role==='admin'?'selected':''}>admin</option></select>`,
               `<div style="display:flex;gap:4px;justify-content:center">
@@ -1445,52 +1587,86 @@
             <label class="span2">Full Name<input id="nu_name" placeholder="e.g. Ajay (Mumbai)"></label>
             <label class="span2">Login Email<input id="nu_email" type="email" placeholder="e.g. mumbai@saachi.com"></label>
             <label class="span2">Password (min 6 chars)
-              <div class="trow">
-                <input id="nu_pass" type="password" placeholder="Enter password">
-                <button type="button" class="now-btn" onclick="const p=$('#nu_pass');p.type=p.type==='password'?'text':'password'">👁️</button>
-              </div>
+              <div class="trow"><input id="nu_pass" type="password" placeholder="Enter password"><button type="button" class="now-btn" onclick="const p=$('#nu_pass');p.type=p.type==='password'?'text':'password'">👁️</button></div>
             </label>
             <label>Assign Branch<select id="nu_br">${brOpts}</select></label>
-            <label>Role<select id="nu_role"><option value="entry">entry (Only Branch Entry)</option><option value="admin">admin (All Access)</option></select></label>
+            <label>Role<select id="nu_role"><option value="entry">entry (Branch Entry + Reports)</option><option value="admin">admin (All Access)</option></select></label>
           </div>
-          <div class="bar" style="margin-top:12px;margin-bottom:6px">
-            <button type="button" id="nu_btn" class="p" style="width:100%" onclick="createUserFromApp()">➕ Create &amp; Assign User</button>
-          </div>
-          <p class="m" style="margin:4px 0 0;font-size:11.5px">Saves directly to Supabase Auth &amp; assigns branch lock immediately (requires 1-time <code>manage-users</code> Edge Function deploy).</p>
+          <div class="bar" style="margin-top:12px;margin-bottom:6px"><button type="button" id="nu_btn" class="p" style="width:100%" onclick="createUserFromApp()">➕ Create &amp; Assign User</button></div>
+          <p class="m" style="margin:4px 0 0;font-size:11.5px">Saves directly to Supabase Auth &amp; assigns branch lock immediately.</p>
         </div>
       </div>`;
     };
 
-    // Branch Management Helpers
+    // Branch & Vehicle Management Helpers
     async function createBranch(){
       const rawId=$('#new_br_id').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g,''),name=$('#new_br_name').value.trim()||rawId;
       if(!rawId){toast('Enter a Branch Code (e.g. NAGPUR)','err');return}
       if(S.branches.some(b=>b.id===rawId)){toast('Branch already exists','err');return}
-      const {error}=await sb.from('branches').insert({id:rawId,name,drivers:[],trips:['Trip-1','Trip-2','Trip-3'],active:true});
+      const pay={id:rawId,name,drivers:[],trips:['Trip-1','Trip-2','Trip-3'],active:true};
+      if(HAS_V4)pay.vehicles={};
+      const {error}=await sb.from('branches').insert(pay);
       if(error){toast(error.message,'err');return}
       toast(`Created branch ${name}!`,'ok');SET_BR=rawId;await load();go();
     }
     async function bNameSave(id){const b=branchObj(id),nm=$('#ed_br_name').value.trim();if(!nm){toast('Branch name required','err');return}b.name=nm;await saveBranch(b);await load();renderWho();go()}
     async function deleteBranch(id){
-      if(S.rows.some(r=>r.branch===id)||S.users.some(u=>u.branch_id===id)){toast(`Cannot delete ${id}: remove its entries/users first`,'err');return}
-      if(!confirm(`Delete branch ${id}?`))return;
+      if(S.rows.some(r=>r.branch===id)||S.logs.some(l=>l.branch===id)||S.users.some(u=>u.branch_id===id)){toast(`Cannot delete ${branchName(id)}: remove its entries/users first`,'err');return}
+      if(!confirm(`Delete branch ${branchName(id)}?`))return;
       const {error}=await sb.from('branches').delete().eq('id',id);if(error){toast(error.message,'err');return}
-      toast(`Deleted branch ${id}`,'ok');SET_BR='MAIN';if(BR_FILT===id)BR_FILT='ALL';await load();go();
+      toast(`Deleted branch ${branchName(id)}`,'ok');SET_BR='MAIN';if(BR_FILT===id)BR_FILT='ALL';await load();go();
     }
-    async function saveBulkBranch(brId){const b=branchObj(brId);b.drivers=$('#s_dr').value.split(',').map(x=>x.trim()).filter(Boolean);b.trips=$('#s_tr').value.split(',').map(x=>x.trim()).filter(Boolean);await saveBranch(b);go()}
-    async function addBrDriver(brId){const b=branchObj(brId),v=$('#add_drv').value.trim().toUpperCase();if(!v)return;if(b.drivers.includes(v)){toast('Driver already exists','err');return}b.drivers.push(v);await saveBranch(b);go()}
-    async function removeBrDriver(brId,idx){const b=branchObj(brId);b.drivers.splice(idx,1);await saveBranch(b);go()}
+    async function saveBulkBranch(brId){
+      const b=branchObj(brId),items=$('#s_dr').value.split(/[,\n]/).map(x=>x.trim()).filter(Boolean);
+      const drvs=[],vehs={...(b.vehicles||{})};
+      items.forEach(item=>{
+        const parts=item.split('|').map(s=>s.trim());
+        const d=parts[0].toUpperCase();if(!d)return;
+        if(!drvs.includes(d))drvs.push(d);
+        if(parts[1])vehs[d]=parts[1].toUpperCase();
+      });
+      b.drivers=drvs;b.vehicles=vehs;
+      b.trips=$('#s_tr').value.split(/[,\n]/).map(x=>x.trim()).filter(Boolean);
+      await saveBranch(b);go();
+    }
+    async function addBrDriver(brId){
+      const b=branchObj(brId),v=$('#add_drv').value.trim().toUpperCase(),veh=$('#add_veh')?$('#add_veh').value.trim().toUpperCase():'';
+      if(!v)return;if(b.drivers.includes(v)){toast('Driver already exists','err');return}
+      b.drivers.push(v);b.vehicles=b.vehicles||{};if(veh)b.vehicles[v]=veh;
+      await saveBranch(b);go();
+    }
+    function editDriverVehicle(brId,drv){
+      const b=branchObj(brId),cur=(b.vehicles&&b.vehicles[drv])||'';
+      openModal(`
+        <div class="modal-hdr"><h3>🚗 Vehicle Number – ${esc(drv)}</h3><button type="button" class="s xs" onclick="closeModal()">✕</button></div>
+        <div class="fgrid" style="grid-template-columns:1fr"><label>Vehicle No<input id="ev_no" value="${esc(cur)}" placeholder="e.g. MH-31-AB-1234" style="text-transform:uppercase"></label></div>
+        <div class="bar" style="margin-top:12px;margin-bottom:0;justify-content:flex-end">
+          <button type="button" class="s" onclick="closeModal()">Cancel</button>
+          <button type="button" class="p" onclick="saveDriverVehicle('${esc(brId)}','${esc(drv)}')">Save Vehicle No</button>
+        </div>
+      `);
+    }
+    async function saveDriverVehicle(brId,drv){
+      const b=branchObj(brId),val=$('#ev_no').value.trim().toUpperCase();
+      b.vehicles=b.vehicles||{};if(val)b.vehicles[drv]=val;else delete b.vehicles[drv];
+      await saveBranch(b);closeModal();go();
+    }
+    async function removeBrDriver(brId,idx){const b=branchObj(brId),d=b.drivers[idx];b.drivers.splice(idx,1);if(b.vehicles&&d)delete b.vehicles[d];await saveBranch(b);go()}
     async function addBrTrip(brId){const b=branchObj(brId),v=$('#add_trp').value.trim();if(!v)return;if(b.trips.includes(v)){toast('Trip already exists','err');return}b.trips.push(v);await saveBranch(b);go()}
     async function removeBrTrip(brId,idx){const b=branchObj(brId);b.trips.splice(idx,1);await saveBranch(b);go()}
 
-    function buildCSV(){
-      const h=['branch','date','trip','driver','in','out','drs','ready','close','cn','art','dcn','dart','special','status','remarks'];
-      return [h.join(',')].concat(S.rows.map(r=>[r.branch,r.date,r.trip,r.driver,r.inT,r.outT,r.drs,r.ready,r.close,r.cn,r.art,r.dcn,r.dart,r.spec,st(r),r.rem].map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(','))).join('\n');
+    function buildCSV(rsList=S.rows){
+      const h=['branch','date','driver','vehicle_no','in_time','in_reading','out_time','out_reading','run_km','trip','drs','ready','close','cn','art','dcn','dart','special','status','entered_by','remarks'];
+      return [h.join(',')].concat(rsList.map(r=>{
+        const l=findLog(r.branch,r.date,r.driver)||{};
+        const inT=l.inT||r.inT,outT=l.outT||r.outT,km=(l.inR!=null&&l.outR!=null&&l.outR>=l.inR)?+(l.outR-l.inR).toFixed(1):'';
+        return [branchName(r.branch),r.date,r.driver,l.veh||driverVeh(r.branch,r.driver),inT,l.inR??'',outT,l.outR??'',km,r.trip,r.drs,r.ready,r.close,r.cn,r.art,r.dcn,r.dart,r.spec,st(r),userName(r.createdBy),r.rem].map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',');
+      })).join('\n');
     }
     function previewCSV(){$('#bx').value=buildCSV();toast('CSV loaded in preview box','ok')}
     function triggerDownload(name,content,mime){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:mime}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
     function downloadCSV(){triggerDownload(`saachi-vehicle-report-${today()}.csv`,buildCSV(),'text/csv;charset=utf-8');toast('CSV downloaded!','ok')}
-    function downloadJSON(){triggerDownload(`saachi-vehicle-backup-${today()}.json`,JSON.stringify({exportedAt:new Date().toISOString(),settings:S.set,branches:S.branches,entries:S.rows},null,2),'application/json');toast('JSON backup downloaded!','ok')}
+    function downloadJSON(){triggerDownload(`saachi-vehicle-backup-${today()}.json`,JSON.stringify({exportedAt:new Date().toISOString(),settings:S.set,branches:S.branches,vehicleLogs:S.logs,entries:S.rows},null,2),'application/json');toast('JSON backup downloaded!','ok')}
 
     async function setRole(id,r){
       if(id===ME.id){toast('You cannot change your own role.','err');go();return}
@@ -1515,9 +1691,6 @@
         if(error.context&&typeof error.context.json==='function'){
           try{const j=await error.context.json();if(j&&j.error)msg=j.error}catch(_){}
         }
-        if(msg.includes('Failed to send a request')||msg.includes('FunctionsFetchError')||msg.includes('not found')){
-          msg='Deploy "manage-users" Edge Function in Supabase once to manage logins from here.';
-        }
         toast(msg,'err');return null;
       }
       return data;
@@ -1531,10 +1704,7 @@
       const b=$('#nu_btn');if(b){b.disabled=true;b.textContent='Creating...'}
       try{
         const res=await callUserAdmin({action:'create',name,email,password,branch_id,role});
-        if(res&&res.ok){
-          toast(`Created ${email} (${branchName(branch_id)} • ${role})!`,'ok');
-          await load();go();
-        }
+        if(res&&res.ok){toast(`Created ${email} (${branchName(branch_id)} • ${role})!`,'ok');await load();go()}
       }finally{if(b){b.disabled=false;b.textContent='➕ Create & Assign User'}}
     }
 
@@ -1542,11 +1712,7 @@
       const u=S.users.find(x=>x.id===id);if(!u)return;
       openModal(`
         <div class="modal-hdr"><h3>🔑 Reset Password – ${esc(u.email)}</h3><button type="button" class="s xs" onclick="closeModal()">✕</button></div>
-        <div class="fgrid" style="grid-template-columns:1fr">
-          <label>New Password (min 6 characters)
-            <div class="trow"><input id="rp_pass" type="password" placeholder="Enter new password"><button type="button" class="now-btn" onclick="const p=$('#rp_pass');p.type=p.type==='password'?'text':'password'">👁️</button></div>
-          </label>
-        </div>
+        <div class="fgrid" style="grid-template-columns:1fr"><label>New Password (min 6 chars)<div class="trow"><input id="rp_pass" type="password" placeholder="Enter new password"><button type="button" class="now-btn" onclick="const p=$('#rp_pass');p.type=p.type==='password'?'text':'password'">👁️</button></div></label></div>
         <div class="bar" style="margin-top:12px;margin-bottom:0;justify-content:flex-end">
           <button type="button" class="s" onclick="closeModal()">Cancel</button>
           <button type="button" class="p" onclick="submitPasswordReset('${u.id}')">Update Password</button>
@@ -1569,63 +1735,12 @@
       if(res&&res.ok){toast(`Deleted user ${u.email}`,'ok');await load();go()}
     }
 
-    // Delegated Events
-    $('#v').addEventListener('click',async e=>{
-      const btn=e.target.closest('[data-act]');if(!btn)return;
-      const act=btn.dataset.act;
-      if(act==='pick-drv'){
-        EUI.driver=btn.dataset.drv;EUI.showForm=false;EUI.mode='in_drs';go();
-        const p=$('#step2-panel');if(p&&window.innerWidth<768)p.scrollIntoView({behavior:'smooth',block:'nearest'});
-      }else if(act==='jump-status'){
-        const s=btn.dataset.status;
-        if(s==='ALL DELIVERED'){ADM_MODE='log';ADM_FILT.allDates=true;ADM_FILT.status=s;tab='entry';go()}
-        else{EXC_FILT=s;tab='exc';go()}
-      }else if(act==='quick-out'){
-        await markDriverOut(btn.dataset.drv,$('#q_out_time').value,btn.dataset.date,btn.dataset.br);
-      }else if(act==='all-del'){
-        await quickAllDelivered(btn.dataset.id);
-      }else if(act==='edit-row'){
-        openEditModal(btn.dataset.id);
-      }else if(act==='del-row'){
-        await delRow(btn.dataset.id);
-      }else if(act==='adm-out-modal'){
-        const d=btn.dataset.drv,dt1=btn.dataset.date,inT=btn.dataset.in,br1=btn.dataset.br;
-        openModal(`<div class="modal-hdr"><h3>Mark Vehicle OUT – ${esc(d)}</h3><button type="button" class="s xs" onclick="closeModal()">✕</button></div>
-          <p class="m" style="margin-top:0">Branch: <b>${esc(branchName(br1))}</b> • Date: <b>${esc(dt(dt1))}</b> • Earliest IN: <b>${esc(f12(inT))}</b></p>
-          <div class="fgrid" style="grid-template-columns:1fr"><label>Vehicle OUT Time<div class="trow"><input id="ao_t" type="time" value="${nowHHMM()}"><button type="button" class="now-btn" onclick="$('#ao_t').value=nowHHMM()">Now</button></div></label></div>
-          <div class="bar" style="margin-top:12px;margin-bottom:0;justify-content:flex-end">
-            <button type="button" class="s" onclick="closeModal()">Cancel</button>
-            <button type="button" class="gbtn" id="ao_go">🏁 Save OUT Time</button>
-          </div>`);
-        $('#ao_go').onclick=async()=>{await markDriverOut(d,$('#ao_t').value,dt1,br1);closeModal()};
-      }else if(act==='save-quick'){
-        if(BUSY)return;
-        const drv=btn.dataset.drv,dStr=btn.dataset.date,br=btn.dataset.br,mode=btn.dataset.mode;
-        const g=id=>$(id)?$(id).value:'',n=id=>g(id)===''?null:+g(id);
-        const selTrip=$('#q_trips .pill.on')?$('#q_trips .pill.on').dataset.trip:g('#q_trip_fallback');
-        let o;
-        if(mode==='absent')o={branch:br,date:dStr,trip:tripsForBranch(br)[0]||'Trip-1',driver:drv,inT:'',outT:'',drs:'',ready:'',close:'',cn:null,art:null,dcn:null,dart:null,spec:'ABSENT',rem:g('#q_rem')};
-        else if(mode==='in_only'){o={branch:br,date:dStr,trip:selTrip,driver:drv,inT:g('#q_inT'),outT:'',drs:'',ready:'',close:'',cn:null,art:null,dcn:null,dart:null,spec:'',rem:g('#q_rem')};if(!o.inT){toast('Enter Vehicle IN time','err');return}}
-        else o={branch:br,date:dStr,trip:selTrip,driver:drv,inT:g('#q_inT'),outT:g('#q_outT'),drs:g('#q_drs'),ready:g('#q_ready'),close:g('#q_close'),cn:n('#q_cn'),art:n('#q_art'),dcn:n('#q_dcn'),dart:n('#q_dart'),spec:g('#q_spec'),rem:g('#q_rem')};
-        btn.disabled=true;const ok=await insertEntry(o);btn.disabled=false;
-        if(ok){EUI.showForm=false;go()}
-      }
-    });
-    $('#v').addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(t)showTT(e,t.dataset.tip);else hideTT()});
-    $('#v').addEventListener('mouseleave',hideTT);
-
-    // Entry User Branch Dashboard & Reports (Read-only for MY_BRANCH)
-    const userName=uid=>{
-      if(!uid)return'–';
-      const u=S.users.find(x=>x.id===uid);
-      return u?(u.name||u.email):((ME&&uid===ME.id)?ME.name:'User');
-    };
-
+    // Entry User Branch Dashboard & Reports (Read-only across dates, Editable DRS for own branch!)
     function setUPreset(pr){
       const td=today();UFILT.preset=pr;UFILT.month='';
       if(pr==='all'){UFILT.f='';UFILT.t=''}
       else if(pr==='today'){UFILT.f=td;UFILT.t=td}
-      else if(pr==='yest'){const d=new Date(td+'T00:00:00');d.setDate(d.getDate()-1);const y=d.toLocaleDateString('en-CA');UFILT.f=y;UFILT.t=y}
+      else if(pr==='yest'){const y=yesterday();UFILT.f=y;UFILT.t=y}
       else if(pr==='7d'){const d=new Date(td+'T00:00:00');d.setDate(d.getDate()-6);UFILT.f=d.toLocaleDateString('en-CA');UFILT.t=td}
       else if(pr==='month'){UFILT.f=td.slice(0,7)+'-01';UFILT.t=td;UFILT.month=td.slice(0,7)}
       else if(pr==='prev_month'){
@@ -1636,43 +1751,43 @@
       go();
     }
 
-    function resetUFilters(){
-      UFILT={preset:'all',f:'',t:'',month:'',driver:'ALL',trip:'ALL',status:'ALL',user:'ALL',q:'',sub:UFILT.sub||'entries'};
-      go();
-    }
+    function resetUFilters(){UFILT={preset:'all',f:'',t:'',month:'',driver:'ALL',trip:'ALL',status:'ALL',user:'ALL',q:'',sub:UFILT.sub||'entries'};go()}
 
     function userFilteredRows(){
       return S.rows.filter(r=>{
         if(r.branch!==MY_BRANCH)return false;
         if(UFILT.month&&!r.date.startsWith(UFILT.month))return false;
-        if(!UFILT.month){
-          if(UFILT.f&&r.date<UFILT.f)return false;
-          if(UFILT.t&&r.date>UFILT.t)return false;
-        }
+        if(!UFILT.month){if(UFILT.f&&r.date<UFILT.f)return false;if(UFILT.t&&r.date>UFILT.t)return false}
         if(UFILT.driver!=='ALL'&&r.driver!==UFILT.driver)return false;
         if(UFILT.trip!=='ALL'&&r.trip!==UFILT.trip)return false;
         if(UFILT.status!=='ALL'&&st(r)!==UFILT.status)return false;
         if(UFILT.user!=='ALL'&&r.createdBy!==UFILT.user)return false;
-        if(UFILT.q){
-          const q=UFILT.q.toLowerCase();
-          if(!(r.driver+' '+r.drs+' '+r.trip+' '+r.rem+' '+userName(r.createdBy)).toLowerCase().includes(q))return false;
-        }
+        if(UFILT.q){const q=UFILT.q.toLowerCase();if(!(r.driver+' '+r.drs+' '+r.trip+' '+r.rem+' '+userName(r.createdBy)).toLowerCase().includes(q))return false}
+        return true;
+      });
+    }
+
+    function userFilteredLogs(){
+      return S.logs.filter(l=>{
+        if(l.branch!==MY_BRANCH)return false;
+        if(UFILT.month&&!l.date.startsWith(UFILT.month))return false;
+        if(!UFILT.month){if(UFILT.f&&l.date<UFILT.f)return false;if(UFILT.t&&l.date>UFILT.t)return false}
+        if(UFILT.driver!=='ALL'&&l.driver!==UFILT.driver)return false;
+        if(UFILT.user!=='ALL'&&l.createdBy!==UFILT.user)return false;
         return true;
       });
     }
 
     function downloadBranchCSV(){
-      const rs=userFilteredRows(),h=['branch','date','trip','driver','in','out','drs','ready','close','cn','art','dcn','dart','special','status','entered_by','remarks'];
-      const csv=[h.join(',')].concat(rs.map(r=>[r.branch,r.date,r.trip,r.driver,r.inT,r.outT,r.drs,r.ready,r.close,r.cn,r.art,r.dcn,r.dart,r.spec,st(r),userName(r.createdBy),r.rem].map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(','))).join('\n');
-      triggerDownload(`${MY_BRANCH.toLowerCase()}-report-${today()}.csv`,csv,'text/csv;charset=utf-8');
+      triggerDownload(`${MY_BRANCH.toLowerCase()}-report-${today()}.csv`,buildCSV(userFilteredRows()),'text/csv;charset=utf-8');
       toast('Branch CSV downloaded!','ok');
     }
 
     function renderUdashBody(){
-      const R=userFilteredRows(),C=R.filter(cnt),tc=sum(C,r=>r.cn),dc=sum(C,r=>r.dcn),ta=sum(C,r=>r.art),da=sum(C,r=>r.dart),pcn=tc-dc,pct=tc?dc/tc*100:0;
-      const H=wh(R),tm=sum(H,x=>x.tot),dd=H.filter(x=>x.ok).length,otm=sum(H,x=>x.ot);
-      const ab=R.filter(r=>r.spec==='ABSENT').length,nd=R.filter(r=>st(r)==='NO DRS').length,okTgt=tc>0&&pct>=S.set.tgt;
-      const grp=rs=>{const c=rs.filter(cnt);return{drs:c.length,cn:sum(c,r=>r.cn),dc:sum(c,r=>r.dcn),ta:sum(c,r=>r.art),da:sum(c,r=>r.dart),pa:sum(c,pa),ab:rs.filter(r=>r.spec==='ABSENT').length}};
+      const R=userFilteredRows(),LS=userFilteredLogs(),C=R.filter(cnt),tc=sum(C,r=>r.cn),dc=sum(C,r=>r.dcn),ta=sum(C,r=>r.art),da=sum(C,r=>r.dart),pcn=tc-dc,pct=tc?dc/tc*100:0;
+      const H=wh(R,LS),tm=sum(H,x=>x.tot),dd=H.filter(x=>x.ok).length,otm=sum(H,x=>x.ot),totKm=sum(H,x=>x.km||0);
+      const ab=H.filter(x=>x.absent).length,nd=R.filter(r=>st(r)==='NO DRS').length,okTgt=tc>0&&pct>=S.set.tgt;
+      const grp=rs=>{const c=rs.filter(cnt);return{drs:c.length,cn:sum(c,r=>r.cn),dc:sum(c,r=>r.dcn),ta:sum(c,r=>r.art),da:sum(c,r=>r.dart),pa:sum(c,pa)}};
 
       let h=`<div class="box" style="margin-bottom:12px;--i:0">
         <div class="kpi-band">
@@ -1681,7 +1796,7 @@
             <div>
               <span class="m" style="font-size:11.5px;font-weight:600">${esc(branchName(MY_BRANCH))} Delivery %</span>
               <b class="${tc?(okTgt?'g':'r'):'m'}" ${tc?`data-count="${pct.toFixed(1)}" data-dec="1" data-sfx="%"`:''}>${tc?pct.toFixed(1)+'%':'–'}</b>
-              <span class="m" style="font-size:11px">Target ${S.set.tgt}% • ART ${pc1(da,ta)} • ${R.length} rows</span>
+              <span class="m" style="font-size:11px">Target ${S.set.tgt}% • ART ${pc1(da,ta)} • ${R.length} DRS</span>
             </div>
           </div>
           <div class="mini-kpis">
@@ -1692,8 +1807,8 @@
             ${mkTile('Delivered ART',da,pc1(da,ta),'g',da)}
             ${mkTile('Pending ART',ta-da,'',ta-da?'r':'g',ta-da)}
             ${mkTile('Work Hours',hm(tm),dd+' days','b')}
-            ${mkTile('Avg / Day',dd?hm(Math.round(tm/dd)):'–','OT '+hm(otm))}
-            ${mkTile('Absent / No DRS',ab+' / '+nd,'',ab||nd?'r':'m')}
+            ${mkTile('Total KM',Math.round(totKm)+' km','OT '+hm(otm),'b')}
+            ${mkTile('Present / Abs',H.filter(x=>x.present).length+' / '+ab,'No DRS: '+nd,ab||nd?'r':'m')}
           </div>
         </div>
       </div>`;
@@ -1701,78 +1816,72 @@
       if(UFILT.sub==='entries'){
         const sorted=[...R].sort((a,b)=>a.date>b.date?-1:a.date<b.date?1:0);
         h+=`<div class="bento bento-eq">
-          <div class="box" style="--i:1"><div class="box-hdr"><h3>📈 14-Day Trend (${esc(branchName(MY_BRANCH))})</h3></div>${trendChartSVG(R)}</div>
+          <div class="box" style="--i:1"><div class="box-hdr"><h3>📈 14-Day Trend (${esc(branchName(MY_BRANCH))})</h3></div>${trendChartSVG(R,LS)}</div>
           <div class="box" style="--i:2">
-            <div class="box-hdr"><h3>📋 Filtered Entries (${sorted.length})</h3><span class="m" style="font-size:11px">Past dates read-only</span></div>
+            <div class="box-hdr"><h3>📋 Filtered DRS (${sorted.length})</h3><span class="m" style="font-size:11px">Edit allowed on your branch</span></div>
             ${tblBox(
-              ['Date','Driver','Trip','IN→OUT','DRS','Del/Tot','By','Status',''],
-              sorted.map(r=>{
-                const canEd=r.createdBy===ME.id&&r.date===today();
-                return [
-                  dt(r.date),`<b>${esc(r.driver)}</b>`,esc(r.trip||'–'),
-                  r.spec==='ABSENT'?'–':`${f12(r.inT)}→${r.outT?f12(r.outT):'<span class="o">pend</span>'}`,
-                  esc(r.drs)||'–',r.cn==null?'–':`${r.dcn||0}/${r.cn}`,
-                  `<span class="m" style="font-size:11px">${esc(userName(r.createdBy))}</span>`,
-                  `<span class="tag ${STC[st(r)]}">${st(r)}</span>`,
-                  canEd?`<button type="button" class="s xs" data-act="edit-row" data-id="${r.id}">✏️</button>`:''
-                ];
-              }),null,'No entries match your filters.',true,true
+              ['Date','Driver','DRS / Trip','Ready→Close','Del/Tot','Status',''],
+              sorted.map(r=>[
+                dt(r.date),
+                `<b>${esc(r.driver)}</b><br><span class="m" style="font-size:10px">${esc(userName(r.createdBy))}</span>`,
+                `<b>${esc(r.drs||'–')}</b><br><span class="m" style="font-size:10px">${esc(r.trip||'–')}</span>`,
+                `${f12(r.ready)}→${f12(r.close)}`,r.cn==null?'–':`${r.dcn||0}/${r.cn}`,
+                `<span class="tag ${STC[st(r)]}">${st(r)}</span>`,
+                `<button type="button" class="s xs" title="Edit DRS" data-act="edit-row" data-id="${r.id}">✏️</button>`
+              ]),null,'No DRS entries match your filters.',true,true
             )}
           </div>
         </div>`;
       }else if(UFILT.sub==='datewise'){
-        const days=[...new Set(R.map(r=>r.date))].sort((a,b)=>b.localeCompare(a));
+        const days=[...new Set([...R.map(r=>r.date),...LS.map(l=>l.date)])].sort((a,b)=>b.localeCompare(a));
         const tot=grp(R);
         h+=`<div class="box" style="--i:1">
           <div class="box-hdr"><h3>📅 Date-wise Report – ${esc(branchName(MY_BRANCH))}</h3><span class="tag b">${days.length} days</span></div>
           ${tblBox(
-            ['Date','DRS','Total CN','Del CN','Pend CN','Del ART','Pend ART','Delivery %','Absent','Work Hrs'],
+            ['Date','DRS','Total CN','Del CN','Pend CN','Del ART','Pend ART','Del %','Pres/Abs','KM','Work Hrs'],
             days.map(d=>{
-              const rs=R.filter(r=>r.date===d),g=grp(rs);
-              return [dt(d)+(isSun(d)?' <span class="sun-tag">SUN</span>':''),g.drs,g.cn,g.dc,g.cn-g.dc,g.da,g.pa,pc1(g.dc,g.cn),g.ab||'–',hm(sum(wh(rs),x=>x.tot)||null)];
+              const rs=R.filter(r=>r.date===d),ls=LS.filter(l=>l.date===d),dh=wh(rs,ls),g=grp(rs);
+              return [dt(d)+(isSun(d)?' <span class="sun-tag">SUN</span>':''),g.drs,g.cn,g.dc,g.cn-g.dc,g.da,g.pa,pc1(g.dc,g.cn),`${dh.filter(x=>x.present).length}/${dh.filter(x=>x.absent).length}`,Math.round(sum(dh,x=>x.km||0))||'–',hm(sum(dh,x=>x.tot)||null)];
             }),
-            days.length?['TOTAL',tot.drs,tot.cn,tot.dc,tot.cn-tot.dc,tot.da,tot.pa,pc1(tot.dc,tot.cn),tot.ab,hm(tm||null)]:null,
+            days.length?['TOTAL',tot.drs,tot.cn,tot.dc,tot.cn-tot.dc,tot.da,tot.pa,pc1(tot.dc,tot.cn),`${H.filter(x=>x.present).length}/${ab}`,Math.round(totKm),hm(tm||null)]:null,
             'No date-wise records match filters.',true
           )}
         </div>`;
       }else if(UFILT.sub==='monthwise'){
-        const ms=[...new Set(R.map(r=>r.date.slice(0,7)))].sort();
+        const ms=[...new Set([...R.map(r=>r.date.slice(0,7)),...LS.map(l=>l.date.slice(0,7))])].sort();
         let prevPct=null;
         h+=`<div class="box" style="--i:1">
           <div class="box-hdr"><h3>🗓️ Month-wise Report – ${esc(branchName(MY_BRANCH))}</h3><span class="tag b">${ms.length} months</span></div>
           ${tblBox(
-            ['Month','DRS','Total CN','Del CN','Pend CN','Del ART','Delivery %','MoM Change','Work Hrs','Overtime'],
+            ['Month','DRS','Total CN','Del CN','Pend CN','Del ART','Delivery %','MoM','KM','Work Hrs','Overtime'],
             ms.map(mo=>{
-              const rs=R.filter(r=>r.date.startsWith(mo)),g=grp(rs),w=wh(rs),pct=g.cn?g.dc/g.cn*100:null;
+              const rs=R.filter(r=>r.date.startsWith(mo)),ls=LS.filter(l=>l.date.startsWith(mo)),g=grp(rs),w=wh(rs,ls),pct=g.cn?g.dc/g.cn*100:null;
               let mom='–';if(pct!=null&&prevPct!=null){const diff=pct-prevPct;mom=`<span class="${diff>=0?'g':'r'}">${diff>=0?'+':''}${diff.toFixed(1)}%</span>`}
               if(pct!=null)prevPct=pct;
-              return [new Date(mo+'-01T00:00:00').toLocaleDateString('en-GB',{month:'short',year:'numeric'}),g.drs,g.cn,g.dc,g.cn-g.dc,g.da,pc1(g.dc,g.cn),mom,hm(sum(w,x=>x.tot)||null),hm(sum(w,x=>x.ot)||null)];
+              return [new Date(mo+'-01T00:00:00').toLocaleDateString('en-GB',{month:'short',year:'numeric'}),g.drs,g.cn,g.dc,g.cn-g.dc,g.da,pc1(g.dc,g.cn),mom,Math.round(sum(w,x=>x.km||0))||'–',hm(sum(w,x=>x.tot)||null),hm(sum(w,x=>x.ot)||null)];
             }),null,'No monthly records match filters.',true
           )}
         </div>`;
       }else{
-        const drvList=[...new Set([...driversForBranch(MY_BRANCH),...R.map(r=>r.driver).filter(Boolean)])];
+        const drvList=[...new Set([...driversForBranch(MY_BRANCH),...R.map(r=>r.driver),...LS.map(l=>l.driver)].filter(Boolean))];
         const dr=drvList.map(n=>{
-          const drRows=R.filter(r=>r.driver===n),c=drRows.filter(cnt),w=wh(drRows),lag=readyLagMin(drRows);
-          return{n,d:sum(c,r=>r.dart),p:sum(c,pa),cn:sum(c,r=>r.cn),dc:sum(c,r=>r.dcn),ab:drRows.filter(r=>r.spec==='ABSENT').length,hr:sum(w,x=>x.tot),lag,n1:c.length,any:drRows.length};
+          const drRows=R.filter(r=>r.driver===n),drLogs=LS.filter(l=>l.driver===n),c=drRows.filter(cnt),w=wh(drRows,drLogs),lag=readyLagMin(drRows,drLogs);
+          return{n,veh:driverVeh(MY_BRANCH,n)||(w[0]&&w[0].veh)||'',d:sum(c,r=>r.dart),p:sum(c,pa),cn:sum(c,r=>r.cn),dc:sum(c,r=>r.dcn),pres:w.filter(x=>x.present).length,ab:w.filter(x=>x.absent).length,km:sum(w,x=>x.km||0),hr:sum(w,x=>x.tot),lag};
         }).sort((a,b)=>b.d-a.d);
         const mx=Math.max(1,...dr.map(x=>x.d+x.p));
 
         const uids=[...new Set([...S.users.filter(u=>(u.branch_id||'MAIN')===MY_BRANCH).map(u=>u.id),...R.map(r=>r.createdBy).filter(Boolean)])];
-        const usrRows=uids.map(uid=>{
-          const ur=R.filter(r=>r.createdBy===uid),g=grp(ur);
-          return{uid,name:userName(uid),totRows:ur.length,g};
-        }).sort((a,b)=>b.totRows-a.totRows);
+        const usrRows=uids.map(uid=>{const ur=R.filter(r=>r.createdBy===uid),g=grp(ur);return{uid,name:userName(uid),totRows:ur.length,g}}).sort((a,b)=>b.totRows-a.totRows);
 
         h+=`<div class="bento bento-eq">
           <div class="box" style="--i:1">
-            <div class="box-hdr"><h3>🚚 Driver-wise Report (${dr.length})</h3></div>
+            <div class="box-hdr"><h3>🚚 Driver-wise Attendance, KM &amp; Delivery</h3></div>
             ${tblBox(
-              ['Driver','Progress','Del/P','Del %','Work Hrs','Lag','Abs'],
+              ['Driver','Veh No','Progress','Del/P','Del %','Pres/Abs','KM','Work Hrs'],
               dr.map(x=>[
-                `<b>${esc(x.n)}</b>`,
+                `<b>${esc(x.n)}</b>`,`<span class="m">${esc(x.veh||'–')}</span>`,
                 `<div class="bw"><i style="width:${x.d/mx*100}%;background:var(--g)"></i><i style="width:${x.p/mx*100}%;background:var(--r)"></i></div>`,
-                `${x.d}/${x.p}`,x.cn?pc1(x.dc,x.cn):'–',x.hr?hm(x.hr):'–',x.lag!=null?`${x.lag}m`:'–',x.ab||'–'
+                `${x.d}/${x.p}`,x.cn?pc1(x.dc,x.cn):'–',`${x.pres}/${x.ab}`,x.km?Math.round(x.km):'–',x.hr?hm(x.hr):'–'
               ]),null,'No driver data.',true
             )}
           </div>
@@ -1791,15 +1900,12 @@
       return h;
     }
 
-    function updateUdashBody(){
-      const b=$('#udash_body');
-      if(b){b.innerHTML=renderUdashBody();animateCounts()}
-    }
+    function updateUdashBody(){const b=$('#udash_body');if(b){b.innerHTML=renderUdashBody();animateCounts()}}
 
     V.udash=()=>{
-      const brRows=S.rows.filter(r=>r.branch===MY_BRANCH);
-      const drvOpts=[...new Set([...driversForBranch(MY_BRANCH),...brRows.map(r=>r.driver).filter(Boolean)])];
-      const trpOpts=[...new Set([...tripsForBranch(MY_BRANCH),...brRows.map(r=>r.trip).filter(Boolean)])];
+      const brRows=S.rows.filter(r=>r.branch===MY_BRANCH),brLogs=S.logs.filter(l=>l.branch===MY_BRANCH);
+      const drvOpts=[...new Set([...driversForBranch(MY_BRANCH),...brRows.map(r=>r.driver),...brLogs.map(l=>l.driver)].filter(Boolean))];
+      const trpOpts=[...new Set([...tripsForBranch(MY_BRANCH),...brRows.map(r=>r.trip)].filter(Boolean))];
       const usrIds=[...new Set([...S.users.filter(u=>(u.branch_id||'MAIN')===MY_BRANCH).map(u=>u.id),...brRows.map(r=>r.createdBy).filter(Boolean)])];
 
       return `<div class="toolbar" style="flex-direction:column;align-items:stretch;gap:7px">
@@ -1824,11 +1930,64 @@
       <div id="udash_body">${renderUdashBody()}</div>`;
     };
 
+    // Delegated Events
+    $('#v').addEventListener('click',async e=>{
+      const btn=e.target.closest('[data-act]');if(!btn)return;
+      const act=btn.dataset.act;
+      if(act==='pick-drv'){
+        EUI.driver=btn.dataset.drv;go();
+        const p=$('#step2-panel');if(p&&window.innerWidth<768)p.scrollIntoView({behavior:'smooth',block:'nearest'});
+      }else if(act==='jump-status'){
+        const s=btn.dataset.status;
+        if(s==='ALL DELIVERED'){ADM_MODE='log';ADM_FILT.allDates=true;ADM_FILT.status=s;tab='entry';go()}
+        else{EXC_FILT=s;tab='exc';go()}
+      }else if(act==='save-vlog'){
+        if(BUSY)return;
+        const n=id=>{const v=$(id)?$(id).value:'';return v===''?null:+v};
+        const abs=btn.dataset.abs==='1';
+        btn.disabled=true;
+        const ok=await saveVehicleLog(btn.dataset.br,btn.dataset.date,btn.dataset.drv,{
+          veh:$('#vl_veh')?$('#vl_veh').value.trim().toUpperCase():'',
+          inT:$('#vl_inT')?$('#vl_inT').value:'',inR:n('#vl_inR'),
+          outT:$('#vl_outT')?$('#vl_outT').value:'',outR:n('#vl_outR'),
+          absent:abs,rem:''
+        });
+        btn.disabled=false;if(ok)go();
+      }else if(act==='adm-log-modal'){
+        openLogModal(btn.dataset.br,btn.dataset.date,btn.dataset.drv);
+      }else if(act==='all-del'){
+        await quickAllDelivered(btn.dataset.id);
+      }else if(act==='edit-row'){
+        openEditModal(btn.dataset.id);
+      }else if(act==='del-row'){
+        await delRow(btn.dataset.id);
+      }else if(act==='save-drs'){
+        if(BUSY)return;
+        const drv=btn.dataset.drv,dStr=btn.dataset.date,br=btn.dataset.br;
+        const g=id=>$(id)?$(id).value:'',n=id=>g(id)===''?null:+g(id);
+        const selTrip=$('#q_trips .pill.on')?$('#q_trips .pill.on').dataset.trip:g('#q_trip_fallback');
+        const o={branch:br,date:dStr,trip:selTrip,driver:drv,inT:'',outT:'',drs:g('#q_drs'),ready:g('#q_ready'),close:g('#q_close'),cn:n('#q_cn'),art:n('#q_art'),dcn:n('#q_dcn'),dart:n('#q_dart'),spec:g('#q_spec'),rem:g('#q_rem')};
+        // Auto-save unsaved Vehicle IN/OUT & Reading if user filled them above and no log exists yet
+        const hasVLInput=($('#vl_inT')&&$('#vl_inT').value)||($('#vl_inR')&&$('#vl_inR').value!=='')||($('#vl_outT')&&$('#vl_outT').value)||($('#vl_outR')&&$('#vl_outR').value!=='');
+        const existingLog=findLog(br,dStr,drv);
+        if(HAS_V4&&hasVLInput&&!existingLog&&!$('#vl_inT').disabled){
+          const vlOk=await saveVehicleLog(br,dStr,drv,{
+            veh:g('#vl_veh').trim().toUpperCase(),inT:g('#vl_inT'),inR:n('#vl_inR'),outT:g('#vl_outT'),outR:n('#vl_outR'),absent:false,rem:''
+          });
+          if(!vlOk)return;
+        }
+        btn.disabled=true;const ok=await insertEntry(o);btn.disabled=false;
+        if(ok)go();
+      }
+    });
+    $('#v').addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(t)showTT(e,t.dataset.tip);else hideTT()});
+    $('#v').addEventListener('mouseleave',hideTT);
+
     // Navigation & Boot
     const TABS=()=>{
       if(ROLE!=='admin')return[['entry','Quick Entry'],['udash','Branch Dashboard']];
-      const R=rows(),miss=wh(R).filter(x=>x.miss).length,pend=R.filter(r=>['PENDING','PARTIAL','ABSENT','GB OFFICE','NO DRS'].includes(st(r))).length,excN=miss+pend;
-      return [['dash','Dashboard'],['entry','Entry'],['hours','Working Hours'],['official','Official Report'],['rep','Reports'],['exc','Exceptions'+(excN?` <span class="nb">${excN}</span>`:'')],['set','Settings'],['users','Users']];
+      const R=rows(),LS=logsFiltered(),miss=wh(R,LS).filter(x=>x.miss).length,pend=R.filter(r=>['PENDING','PARTIAL','ABSENT','GB OFFICE','NO DRS'].includes(st(r))).length,excN=miss+pend;
+      return [['dash','Dashboard'],['entry','Entry'],['hours','Hours, KM & Attendance'],['official','Official Report'],['rep','Reports'],['exc','Exceptions'+(excN?` <span class="nb">${excN}</span>`:'')],['set','Settings'],['users','Users']];
     };
 
     function go(){
@@ -1882,7 +2041,7 @@
       tab=ROLE==='admin'?'dash':'entry';renderWho();go();
     }
 
-    async function logout(){await sb.auth.signOut();S.rows=[];S.users=[];ROLE='';ME=null;UFILT={preset:'all',f:'',t:'',month:'',driver:'ALL',trip:'ALL',status:'ALL',user:'ALL',q:'',sub:'entries'};showLogin()}
+    async function logout(){await sb.auth.signOut();S.rows=[];S.logs=[];S.users=[];ROLE='';ME=null;UFILT={preset:'all',f:'',t:'',month:'',driver:'ALL',trip:'ALL',status:'ALL',user:'ALL',q:'',sub:'entries'};showLogin()}
 
     async function boot(){
       if(SB_URL.includes('YOUR-')){$('#v').innerHTML='<div class="al bad">Set SB_URL and SB_KEY at the top of index.html.</div>';return}
