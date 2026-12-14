@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vehicle Desk – Local Vehicle Report</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{--bg:#ECEFF1;--card:#fff;--ink:#14202B;--mut:#5B6B79;--line:#D5DBE0;--y:#F2B705;--g:#1E8E5A;--r:#C8372D;--b:#2B5C8A;--hd:#14202B;--hdt:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0E151C;--card:#18222C;--ink:#E8EDF1;--mut:#93A3B1;--line:#2B3947;--g:#3CC285;--r:#F0665B;--b:#6BA6DB;--hd:#0A0F14}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0E151C;--card:#18222C;--ink:#E8EDF1;--mut:#93A3B1;--line:#2B3947;--g:#3CC285;--r:#F0665B;--b:#6BA6DB;--hd:#0A0F14}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Barlow,system-ui,sans-serif}
+header{background:var(--hd);color:var(--hdt);border-top:6px solid transparent;border-image:repeating-linear-gradient(135deg,#F2B705 0 12px,#14202B 12px 24px) 6;padding:10px 16px 0}
+h1{font:700 22px 'Barlow Condensed',sans-serif;margin:0 0 6px;letter-spacing:.3px}h1 small{font:400 12px Barlow;opacity:.7;margin-left:8px}
+nav{display:flex;gap:2px;overflow-x:auto}nav button{background:none;border:0;color:#B8C4CE;padding:9px 14px;font:600 14px Barlow;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button.on{color:#fff;border-color:var(--y)}nav button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+main{padding:16px;max-width:1200px;margin:auto}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}.bar label{font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:2px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-width:0}
+button.p{background:var(--y);border:0;color:#14202B;font:600 14px Barlow;padding:8px 14px;border-radius:4px;cursor:pointer}button.s{background:none;border:1px solid var(--line);color:var(--ink);padding:6px 10px;border-radius:4px;cursor:pointer;font:inherit}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px}.c b{display:block;font:700 30px/1.1 'Barlow Condensed';margin:2px 0}.c span{color:var(--mut);font-size:12px}
+.c.big{border-left:6px solid var(--y)}.c.big b{font-size:46px}
+.g{color:var(--g)}.r{color:var(--r)}.o{color:#C77700}.m{color:var(--mut)}
+.al{padding:10px 12px;border-radius:6px;margin-bottom:14px;font-weight:600;background:color-mix(in srgb,var(--g) 15%,var(--card));border-left:6px solid var(--g)}.al.bad{background:color-mix(in srgb,var(--r) 14%,var(--card));border-color:var(--r)}
+.w{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:6px;margin-bottom:16px}table{border-collapse:collapse;width:100%;white-space:nowrap}
+th{background:var(--hd);color:#fff;font-weight:600;padding:7px 9px;text-align:center;position:sticky;top:0}td{padding:6px 9px;border-top:1px solid var(--line);text-align:center}td:first-child,th:first-child{text-align:left}
+tfoot td,tr.t td{font-weight:700;background:color-mix(in srgb,var(--y) 18%,var(--card))}h2{font:700 18px 'Barlow Condensed';margin:18px 0 8px}
+.f{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:12px}.f label{font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:2px}
+.bw{display:flex;height:14px;background:var(--line);border-radius:3px;overflow:hidden;min-width:140px}.bw i{display:block}
+.tag{padding:1px 7px;border-radius:9px;font-size:12px;font-weight:600;border:1px solid currentColor}textarea{width:100%;height:150px;font:12px monospace}
+</style></head><body>
+<header><div id="who" style="float:right;font-size:13px;padding-top:4px"></div><h1>Vehicle Desk<small>Saachi Logistics – Local Vehicle Report</small></h1><nav id="nav"></nav></header>
+<main id="v"></main>
+<script>
+const $=s=>document.querySelector(s),K='vdesk1';
+const d0='2025-12-29';
+const R0=(driver,inT,drs,ready,close,cn,art,dcn,dart,spec,rem)=>({id:Math.random().toString(36).slice(2),date:d0,trip:'Trip-1',driver,inT:inT||'',outT:'',drs:drs||'',ready:ready||'',close:close||'',cn:cn??null,art:art??null,dcn:dcn??null,dart:dart??null,spec:spec||'',rem:rem||''});
+const seed=()=>({set:{shift:9,gb:'PENDING',tgt:98},drivers:['VIKRANT','KAILASH','PRASHANT','SATISH','ADITYA','AKBAR','VINOD','NARESH JI'],trips:['Trip-1','Trip-2','Trip-3'],rows:[
+R0('VIKRANT','11:29','6474','12:36','',3,80,3,80),R0('VIKRANT','11:29','60022985','14:21','',19,22,null,null,'GB OFFICE','In same trip'),R0('VIKRANT','11:29','6483','14:27','',2,12,2,12),R0('VIKRANT','11:29','6488','16:36','',2,38,2,38),
+R0('KAILASH','11:34','6475','12:43','15:21',12,51,12,51),R0('PRASHANT','11:37','6473','12:35','',3,57,3,57),R0('SATISH','','','','',null,null,null,null,'ABSENT'),R0('ADITYA','12:18','6480','13:49','14:57',11,49,11,49),R0('AKBAR','12:22'),R0('VINOD','11:14','6472','11:47','12:51',2,65,2,65),R0('NARESH JI','11:35','6477','12:47','',6,103,6,103)]});
+const SB_URL='https://owsogtgkpcqkhnloftwo.supabase.co',SB_KEY='sb_publishable_DlIAsRP98wqk0pmCd5KXJg_Uo4uDLkS'; // anon key is public by design; security comes from RLS in schema.sql
+let S={set:{shift:9,gb:'PENDING',tgt:98},drivers:[],trips:[],rows:[],users:[]},sb,ME,ROLE='';
+const today=()=>new Date().toLocaleDateString('en-CA'),hh=t=>t?String(t).slice(0,5):'';
+const fromDB=r=>({id:r.id,date:r.entry_date,trip:r.trip||'',driver:r.driver,inT:hh(r.in_time),outT:hh(r.out_time),drs:r.drs||'',ready:hh(r.ready_time),close:hh(r.close_time),cn:r.cn,art:r.art,dcn:r.dcn,dart:r.dart,spec:r.spec||'',rem:r.remarks||''});
+const toDB=o=>({entry_date:o.date,trip:o.trip,driver:o.driver,in_time:o.inT||null,out_time:o.outT||null,drs:o.drs||null,ready_time:o.ready||null,close_time:o.close||null,cn:o.cn,art:o.art,dcn:o.dcn,dart:o.dart,spec:o.spec||'',remarks:o.rem||null});
+const save=async()=>{const {error}=await sb.from('settings').upsert({id:1,shift:S.set.shift,tgt:S.set.tgt,gb:S.set.gb,drivers:S.drivers,trips:S.trips});if(error)alert(error.message)};
+async function load(){const a=await sb.from('settings').select('*').eq('id',1).single();if(a.data){S.set={shift:+a.data.shift,tgt:+a.data.tgt,gb:a.data.gb};S.drivers=a.data.drivers;S.trips=a.data.trips}
+let rows=[],from=0;for(;;){const {data,error}=await sb.from('entries').select('*').order('entry_date').order('id').range(from,from+999);if(error){alert(error.message);break}rows=rows.concat(data);if(data.length<1000)break;from+=1000}
+S.rows=rows.map(fromDB);if(ROLE=='admin'){const p=await sb.from('profiles').select('*').order('email');S.users=p.data||[]}}
+let tab='dash',P={f:'',t:''},HM='',ED=null,FD='';
+const last=()=>S.rows.reduce((a,r)=>r.date>a?r.date:a,'');
+FD=today();
+const esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const m=t=>t?(+t.slice(0,2))*60+ +t.slice(3,5):null;
+const f12=t=>{if(!t)return'–';const h=+t.slice(0,2);return((h+11)%12+1)+':'+t.slice(3,5)+(h<12?' AM':' PM')};
+const hm=x=>x==null?'–':Math.floor(x/60)+'h '+String(x%60).padStart(2,'0')+'m';
+const dt=d=>d?new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'';
+const pc1=(a,b)=>b?(a/b*100).toFixed(1)+'%':'–';
+const rows=()=>S.rows.filter(r=>(!P.f||r.date>=P.f)&&(!P.t||r.date<=P.t));
+const cnt=r=>r.cn!=null&&(!r.spec||(r.spec=='GB OFFICE'&&S.set.gb=='PENDING'));
+const pc=r=>cnt(r)?r.cn-(r.dcn||0):0,pa=r=>cnt(r)?(r.art||0)-(r.dart||0):0;
+const st=r=>r.spec||(r.cn==null?'NO DRS':pc(r)<=0?'ALL DELIVERED':(r.dcn>0?'PARTIAL':'PENDING'));
+const sum=(a,f)=>a.reduce((x,r)=>x+(f(r)||0),0);
+function wh(rs){const g={};rs.filter(r=>r.spec!='ABSENT'&&r.driver).forEach(r=>{const k=r.driver+'|'+r.date,o=g[k]=g[k]||{driver:r.driver,date:r.date,i:[],o:[]};const a=m(r.inT),b=m(r.outT);if(a!=null)o.i.push(a);if(b!=null)o.o.push(b)});
+return Object.values(g).map(x=>{x.in=x.i.length?Math.min(...x.i):null;x.out=x.o.length?Math.max(...x.o):null;x.ok=x.in!=null&&x.out!=null&&x.out>=x.in;x.tot=x.ok?x.out-x.in:0;x.am=x.ok?Math.max(0,Math.min(x.out,720)-x.in):0;x.pm=x.tot-x.am;x.ot=Math.max(0,x.tot-S.set.shift*60);x.miss=x.in!=null&&x.out==null;return x}).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.driver<b.driver?-1:1)}
+const tbl=(h,b,foot)=>`<div class="w"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${b.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${h.length}" class="m">No data yet – add entries in the Entry tab.</td></tr>`}</tbody>${foot?`<tfoot><tr>${foot.map(x=>`<td>${x}</td>`).join('')}</tr></tfoot>`:''}</table></div>`;
+const kp=(l,v,s,c)=>`<div class="c"><span>${l}</span><b class="${c||''}">${v}</b><span>${s||''}</span></div>`;
+const per=()=>`<div class="bar"><label>From<input type="date" value="${P.f}" onchange="P.f=this.value;go()"></label><label>To<input type="date" value="${P.t}" onchange="P.t=this.value;go()"></label><span class="m">Empty dates = all data</span></div>`;
+const STC={'ALL DELIVERED':'g',PARTIAL:'r',PENDING:'r','GB OFFICE':'o',ABSENT:'r','NO DRS':'o'};
+const V={};
+V.dash=()=>{const R=rows(),C=R.filter(cnt),tc=sum(C,r=>r.cn),dc=sum(C,r=>r.dcn),ta=sum(C,r=>r.art),da=sum(C,r=>r.dart),pcn=tc-dc,pct=tc?dc/tc*100:0;
+const H=wh(R),tm=sum(H,x=>x.tot),dd=H.filter(x=>x.ok).length,miss=H.filter(x=>x.miss).length,ab=R.filter(r=>r.spec=='ABSENT').length,nd=R.filter(r=>st(r)=='NO DRS').length,gb=R.filter(r=>r.spec=='GB OFFICE');
+const bad=pcn>0||ab||nd||miss;
+let h=per()+`<div class="al ${bad?'bad':''}">${!R.length?'No data in this period.':bad?`Attention: ${pcn} CN / ${ta-da} ART pending${S.set.gb=='PENDING'&&gb.length?` (GB OFFICE ${sum(gb,r=>r.cn)} CN)`:''}${ab?` | ${ab} driver absent`:''}${nd?` | ${nd} vehicle without DRS`:''}${miss?` | ${miss} driver-day without out time`:''}`:'All consignments delivered. No absentee.'}</div>`;
+h+=`<div class="k"><div class="c big"><span>Delivery % (CN)</span><b class="${tc&&pct>=S.set.tgt?'g':'r'}">${pc1(dc,tc)}</b><span>Target ${S.set.tgt}% – ${!tc?'no data':pct>=S.set.tgt?'met':'below target'}</span></div>`+kp('Total CN',tc,'consignments')+kp('Delivered CN',dc,'','g')+kp('Pending CN',pcn,'','r')+kp('Total ART',ta)+kp('Delivered ART',da,pc1(da,ta)+' of ART','g')+kp('Pending ART',ta-da,'','r')+kp('Working hours',hm(tm),dd+' driver-days complete')+kp('Avg / driver-day',dd?hm(Math.round(tm/dd)):'–','shift '+S.set.shift+'h')+kp('Absent',ab,'','r')+'</div>';
+const dr=S.drivers.map(n=>{const c=C.filter(r=>r.driver==n),w=wh(R.filter(r=>r.driver==n));return{n,d:sum(c,r=>r.dart),p:sum(c,pa),cn:sum(c,r=>r.cn),dc:sum(c,r=>r.dcn),ab:R.some(r=>r.driver==n&&r.spec=='ABSENT'),hr:sum(w,x=>x.tot),n1:c.length}}).sort((a,b)=>b.d-a.d),mx=Math.max(1,...dr.map(x=>x.d+x.p));
+h+='<h2>Drivers – delivered vs pending ART</h2>'+tbl(['Driver','Delivered / Pending ART','Del ART','Pend ART','Delivery % (CN)','Work hours','Remark'],dr.map(x=>[`<b>${esc(x.n)}</b>`,`<div class="bw"><i style="width:${x.d/mx*100}%;background:var(--g)"></i><i style="width:${x.p/mx*100}%;background:var(--r)"></i></div>`,x.d,x.p,x.cn?pc1(x.dc,x.cn):'–',hm(x.hr||null),x.ab?'<span class="tag r">ABSENT</span>':!x.n1?'<span class="tag o">NO DRS</span>':x.p?'<span class="tag r">PENDING</span>':'<span class="tag g">OK</span>']));
+const sc={};R.forEach(r=>{const s=st(r);sc[s]=(sc[s]||0)+1});
+h+='<h2>Status split</h2><div class="k">'+Object.keys(STC).map(s=>kp(s,sc[s]||0,'',STC[s])).join('')+'</div>';return h};
+V.entry=()=>{const e=ED?S.rows.find(r=>r.id==ED):null,v=k=>e&&e[k]!=null?esc(e[k]):'',o=(a,s)=>a.map(x=>`<option ${x==s?'selected':''}>${esc(x)}</option>`).join('');
+let h=`<div class="f"><label>Date<input id="e_date" type="date" value="${e?e.date:FD}"></label><label>Trip<select id="e_trip">${o(S.trips,e&&e.trip)}</select></label><label>Driver<select id="e_driver">${o(S.drivers,e&&e.driver)}</select></label>
+<label>Vehicle IN<input id="e_inT" type="time" value="${v('inT')}"></label><label>Vehicle OUT<input id="e_outT" type="time" value="${v('outT')}"></label><label>DRS / MF no<input id="e_drs" value="${v('drs')}"></label><label>DRS ready<input id="e_ready" type="time" value="${v('ready')}"></label><label>DRS close<input id="e_close" type="time" value="${v('close')}"></label>
+<label>Total CN<input id="e_cn" type="number" min="0" value="${v('cn')}"></label><label>Total ART<input id="e_art" type="number" min="0" value="${v('art')}"></label><label>Delivered CN<input id="e_dcn" type="number" min="0" value="${v('dcn')}"></label><label>Delivered ART<input id="e_dart" type="number" min="0" value="${v('dart')}"></label>
+<label>Special<select id="e_spec"><option value="">Normal</option><option ${e&&e.spec=='ABSENT'?'selected':''}>ABSENT</option><option ${e&&e.spec=='GB OFFICE'?'selected':''}>GB OFFICE</option></select></label><label>Remarks<input id="e_rem" value="${v('rem')}"></label></div>
+<div class="bar"><button class="p" id="sv" onclick="saveRow()">${e?'Update entry':'Save entry'}</button>${e?'<button class="s" onclick="ED=null;go()">Cancel edit</button>':''}<span id="msg" class="r"></span><span class="m">Times show in AM/PM. Add OUT time when the vehicle leaves for the last time.</span></div>`;
+const L=S.rows.filter(r=>r.date==FD);
+h+=`<div class="bar"><label>Show date<input type="date" value="${FD}" onchange="FD=this.value;go()"></label></div>`+tbl(['Driver','Trip','IN','OUT','DRS','CN / ART','Delivered','Pending','Status',''],L.map(r=>[`<b>${esc(r.driver)}</b>`,esc(r.trip),f12(r.inT),f12(r.outT),esc(r.drs)||'–',r.cn==null?'–':r.cn+' / '+(r.art||0),r.cn==null?'–':(r.dcn||0)+' / '+(r.dart||0),cnt(r)?pc(r)+' / '+pa(r):'–',`<span class="tag ${STC[st(r)]}">${st(r)}</span>`,ROLE=='admin'?`<button class="s" onclick="ED='${r.id}';go()">Edit</button> <button class="s" onclick="delRow('${r.id}')">Delete</button>`:'']));return h};
+V.hours=()=>{const R=S.rows.filter(r=>r.date.startsWith(HM)),H=wh(R),ok=H.filter(x=>x.ok);
+let h=`<div class="bar"><label>Month<input type="month" value="${HM}" onchange="HM=this.value;go()"></label><span class="m">Hours = last OUT − first IN per driver per day. AM = before 12:00 PM, PM = after. Overtime above ${S.set.shift}h shift.</span></div>`;
+h+='<div class="k">'+kp('Total hours',hm(sum(ok,x=>x.tot)),ok.length+' driver-days','')+kp('AM hours',hm(sum(ok,x=>x.am)))+kp('PM hours',hm(sum(ok,x=>x.pm)))+kp('Avg / driver-day',ok.length?hm(Math.round(sum(ok,x=>x.tot)/ok.length)):'–')+kp('Overtime',hm(sum(ok,x=>x.ot)),'','o')+kp('Out time missing',H.filter(x=>x.miss).length,'driver-days','r')+'</div>';
+const days=[...new Set(H.map(x=>x.date))];
+h+='<h2>Daily working hours</h2>'+tbl(['Date','Drivers','Total hours','AM','PM','Overtime','Avg / driver','Out missing'],days.map(d=>{const a=H.filter(x=>x.date==d),b=a.filter(x=>x.ok);return[dt(d),a.length,hm(sum(b,x=>x.tot)),hm(sum(b,x=>x.am)),hm(sum(b,x=>x.pm)),hm(sum(b,x=>x.ot)),b.length?hm(Math.round(sum(b,x=>x.tot)/b.length)):'–',a.filter(x=>x.miss).length||'–']}));
+h+='<h2>Monthly working hours by driver</h2>'+tbl(['Driver','Days','Total hours','AM','PM','Avg / day','Overtime','Out missing'],S.drivers.map(n=>{const a=H.filter(x=>x.driver==n),b=a.filter(x=>x.ok);return[`<b>${esc(n)}</b>`,b.length,hm(sum(b,x=>x.tot)),hm(sum(b,x=>x.am)),hm(sum(b,x=>x.pm)),b.length?hm(Math.round(sum(b,x=>x.tot)/b.length)):'–',hm(sum(b,x=>x.ot)),a.filter(x=>x.miss).length||'–']}));
+h+='<h2>Driver-day detail</h2>'+tbl(['Date','Driver','IN','OUT','Hours','AM','PM','Overtime'],H.map(x=>[dt(x.date),`<b>${esc(x.driver)}</b>`,f12(x.in!=null?String(x.in/60|0).padStart(2,0)+':'+String(x.in%60).padStart(2,0):''),x.miss?'<span class="r">OUT pending</span>':f12(x.out!=null?String(x.out/60|0).padStart(2,0)+':'+String(x.out%60).padStart(2,0):''),x.ok?hm(x.tot):'<span class="r">check</span>',x.ok?hm(x.am):'–',x.ok?hm(x.pm):'–',x.ot?hm(x.ot):'–']));return h};
+V.rep=()=>{const R=rows(),yr=HM.slice(0,4);let h=per();
+const grp=(rs)=>{const c=rs.filter(cnt);return{drs:c.length,cn:sum(c,r=>r.cn),dc:sum(c,r=>r.dcn),pa:sum(c,pa),da:sum(c,r=>r.dart),ab:rs.filter(r=>r.spec=='ABSENT').length}};
+const days=[...new Set(R.map(r=>r.date))].sort();
+h+='<h2>Day-wise</h2>'+tbl(['Date','DRS','Total CN','Delivered CN','Pending CN','Delivered ART','Pending ART','Delivery %','Absent','Work hrs'],days.map(d=>{const rs=R.filter(r=>r.date==d),g=grp(rs);return[dt(d),g.drs,g.cn,g.dc,g.cn-g.dc,g.da,g.pa,pc1(g.dc,g.cn),g.ab||'–',hm(sum(wh(rs),x=>x.tot)||null)]}));
+const ms=[...new Set(S.rows.map(r=>r.date.slice(0,7)))].sort();
+h+='<h2>Month-wise</h2>'+tbl(['Month','DRS','Total CN','Delivered CN','Pending CN','Delivered ART','Delivery %','Work hrs','Overtime'],ms.map(mo=>{const rs=S.rows.filter(r=>r.date.startsWith(mo)),g=grp(rs),w=wh(rs);return[new Date(mo+'-01T00:00').toLocaleDateString('en-GB',{month:'short',year:'numeric'}),g.drs,g.cn,g.dc,g.cn-g.dc,g.da,pc1(g.dc,g.cn),hm(sum(w,x=>x.tot)||null),hm(sum(w,x=>x.ot)||null)]}));
+const trips=S.trips.map(t=>{const g=grp(R.filter(r=>r.trip==t));return[t,g.drs,g.cn,g.dc,g.cn-g.dc,pc1(g.dc,g.cn)]});
+h+='<h2>Trip-wise (selected period)</h2>'+tbl(['Trip','DRS','Total CN','Delivered CN','Pending CN','Delivery %'],trips);return h};
+V.exc=()=>{const R=rows(),H=wh(R);const a=R.filter(r=>['PENDING','PARTIAL','ABSENT','GB OFFICE','NO DRS'].includes(st(r))).map(r=>[dt(r.date),esc(r.driver),esc(r.trip),esc(r.drs)||'–',`<span class="tag ${STC[st(r)]}">${st(r)}</span>`,cnt(r)?pc(r):'–',cnt(r)?pa(r):'–',esc(r.rem)]);
+const b=H.filter(x=>x.miss).map(x=>[dt(x.date),esc(x.driver),'–','–','<span class="tag o">OUT MISSING</span>','–','–','IN '+f12(String(x.in/60|0).padStart(2,0)+':'+String(x.in%60).padStart(2,0))]);
+return per()+tbl(['Date','Driver','Trip','DRS','Issue','Pending CN','Pending ART','Note'],a.concat(b))};
+V.set=()=>`<div class="f"><label>Shift hours<input type="number" step="0.5" value="${S.set.shift}" onchange="S.set.shift=+this.value;save()"></label><label>Delivery target %<input type="number" value="${S.set.tgt}" onchange="S.set.tgt=+this.value;save()"></label><label>GB OFFICE CN are<select onchange="S.set.gb=this.value;save()"><option ${S.set.gb=='PENDING'?'selected':''}>PENDING</option><option ${S.set.gb=='EXCLUDE'?'selected':''}>EXCLUDE</option></select></label></div>
+<h2>Drivers (comma separated)</h2><textarea id="s_dr" style="height:60px">${esc(S.drivers.join(', '))}</textarea><h2>Trips</h2><textarea id="s_tr" style="height:40px">${esc(S.trips.join(', '))}</textarea>
+<div class="bar" style="margin-top:8px"><button class="p" onclick="S.drivers=$('#s_dr').value.split(',').map(x=>x.trim()).filter(Boolean);S.trips=$('#s_tr').value.split(',').map(x=>x.trim()).filter(Boolean);save();go()">Save lists</button></div>
+<h2>Export</h2><div class="bar"><button class="s" onclick="csv()">Show all entries as CSV</button></div>
+<textarea id="bx" placeholder="CSV appears here – copy and paste into Excel."></textarea><p class="m">Data is stored in Supabase. Take regular backups from the Supabase dashboard too.</p>`;
+const confirm_=()=>true;
+function csv(){const h=['date','trip','driver','in','out','drs','ready','close','cn','art','dcn','dart','special','status','remarks'];$('#bx').value=[h.join(',')].concat(S.rows.map(r=>[r.date,r.trip,r.driver,r.inT,r.outT,r.drs,r.ready,r.close,r.cn,r.art,r.dcn,r.dart,r.spec,st(r),r.rem].map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(','))).join('\n')}
+function restore(){try{const j=JSON.parse($('#bx').value);if(!j.rows||!j.set)throw 0;S=j;save();go()}catch(e){alert('Backup text is not valid. Paste the full JSON backup.')}}
+async function saveRow(){const g=k=>$('#e_'+k).value,n=k=>g(k)===''?null:+g(k),o={date:g('date'),trip:g('trip'),driver:g('driver'),inT:g('inT'),outT:g('outT'),drs:g('drs'),ready:g('ready'),close:g('close'),cn:n('cn'),art:n('art'),dcn:n('dcn'),dart:n('dart'),spec:g('spec'),rem:g('rem')},er=[];
+if(!o.date)er.push('Date is required');if(!o.driver)er.push('Add a driver in Settings first');if(o.dcn!=null&&o.cn!=null&&o.dcn>o.cn)er.push('Delivered CN is more than Total CN');if(o.dart!=null&&o.art!=null&&o.dart>o.art)er.push('Delivered ART is more than Total ART');if(o.inT&&o.outT&&o.outT<o.inT)er.push('OUT time is before IN time');if(o.ready&&o.inT&&o.ready<o.inT)er.push('DRS ready is before IN time');
+if(er.length){$('#msg').textContent=er.join('. ');return}
+$('#sv').disabled=true;const {error}=await(ED?sb.from('entries').update(toDB(o)).eq('id',ED):sb.from('entries').insert(toDB(o)));
+if(error){$('#msg').textContent=error.message;$('#sv').disabled=false;return}
+ED=null;FD=o.date;await load();go();$('#msg').className='g';$('#msg').textContent='Entry saved'}
+async function delRow(id){if(ROLE!='admin'||!confirm('Delete this entry?'))return;const {error}=await sb.from('entries').delete().eq('id',id);if(error)alert(error.message);await load();go()}
+async function setRole(id,r){if(id==ME.id){alert('You cannot change your own role.');go();return}const {error}=await sb.from('profiles').update({role:r}).eq('id',id);if(error)alert(error.message);await load();go()}
+V.users=()=>`<h2>Users</h2><p class="m">Create a login in Supabase → Authentication → Users → Add user. It appears here; choose the role. entry = can only add entries. admin = everything.</p>`+tbl(['Email','Name','Role'],S.users.map(u=>[esc(u.email),esc(u.name),`<select onchange="setRole('${u.id}',this.value)"><option ${u.role=='entry'?'selected':''}>entry</option><option ${u.role=='admin'?'selected':''}>admin</option></select>`]));
+const TABS=()=>ROLE=='admin'?[['dash','Dashboard'],['entry','Entry'],['hours','Working hours'],['rep','Reports'],['exc','Exceptions'],['set','Settings'],['users','Users']]:[['entry','New entry']];
+function go(){$('#nav').innerHTML=TABS().map(([k,l])=>`<button class="${k==tab?'on':''}" onclick="tab='${k}';go()">${l}</button>`).join('');$('#v').innerHTML=V[tab]()}
+function showLogin(msg){$('#nav').innerHTML='';$('#who').innerHTML='';$('#v').innerHTML=`<div class="f" style="max-width:340px;margin:40px auto;grid-template-columns:1fr"><h2 style="margin:0">Sign in</h2><label>Email<input id="l_e" type="email" autocomplete="username"></label><label>Password<input id="l_p" type="password" autocomplete="current-password" onkeydown="if(event.key=='Enter')login()"></label><button class="p" onclick="login()">Sign in</button><span class="r">${esc(msg||'')}</span></div>`}
+async function login(){const {error}=await sb.auth.signInWithPassword({email:$('#l_e').value.trim(),password:$('#l_p').value});if(error)showLogin(error.message);else start()}
+async function start(){const {data:{user}}=await sb.auth.getUser();ME=user;const p=await sb.from('profiles').select('*').eq('id',user.id).single();if(!p.data){await sb.auth.signOut();showLogin('No profile for this account. Ask the admin.');return}
+ROLE=p.data.role;ME.name=p.data.name||user.email;await load();FD=today();HM=(last()||FD).slice(0,7);tab=ROLE=='admin'?'dash':'entry';$('#who').innerHTML=`${esc(ME.name)} (${ROLE}) <button class="s" style="color:#fff;border-color:#5B6B79" onclick="logout()">Sign out</button>`;go()}
+async function logout(){await sb.auth.signOut();S.rows=[];ROLE='';showLogin()}
+async function boot(){if(SB_URL.includes('YOUR-')){$('#v').innerHTML='<div class="al bad">Set SB_URL and SB_KEY at the top of the script in index.html (see README).</div>';return}
+sb=supabase.createClient(SB_URL,SB_KEY);const {data}=await sb.auth.getSession();data.session?start():showLogin()}
+boot();
+</script></body></html>
