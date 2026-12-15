@@ -125,5 +125,72 @@ end $$;
 revoke all on function public.admin_clear_entries(text, date) from public, anon;
 grant execute on function public.admin_clear_entries(text, date) to authenticated;
 
+create or replace function public.entry_add_branch_driver(p_driver text, p_vehicle_no text) returns void
+language plpgsql security definer set search_path = public as $$
+declare
+  v_branch text;
+  v_driver text := upper(trim(coalesce(p_driver, '')));
+  v_vehicle text := upper(trim(coalesce(p_vehicle_no, '')));
+  v_drivers jsonb;
+begin
+  if auth.uid() is null then raise exception 'Not authenticated'; end if;
+  if v_driver = '' or v_vehicle = '' then raise exception 'Driver name and vehicle number are required'; end if;
+
+  select branch_id into v_branch
+  from public.profiles
+  where id = auth.uid() and role = 'entry';
+  if not found then raise exception 'Permission denied: entry users only'; end if;
+
+  select drivers into v_drivers
+  from public.branches
+  where id = v_branch
+  for update;
+  if not found then raise exception 'Assigned branch not found'; end if;
+  if exists (
+    select 1 from jsonb_array_elements_text(coalesce(v_drivers, '[]'::jsonb)) d(value)
+    where upper(trim(d.value)) = v_driver
+  ) then raise exception 'Driver already exists in this branch'; end if;
+
+  update public.branches
+  set drivers = coalesce(v_drivers, '[]'::jsonb) || jsonb_build_array(v_driver),
+      vehicles = coalesce(vehicles, '{}'::jsonb) || jsonb_build_object(v_driver, v_vehicle)
+  where id = v_branch;
+end $$;
+
+create or replace function public.entry_add_branch_trip(p_trip text) returns void
+language plpgsql security definer set search_path = public as $$
+declare
+  v_branch text;
+  v_trip text := trim(coalesce(p_trip, ''));
+  v_trips jsonb;
+begin
+  if auth.uid() is null then raise exception 'Not authenticated'; end if;
+  if v_trip = '' then raise exception 'Trip name is required'; end if;
+
+  select branch_id into v_branch
+  from public.profiles
+  where id = auth.uid() and role = 'entry';
+  if not found then raise exception 'Permission denied: entry users only'; end if;
+
+  select trips into v_trips
+  from public.branches
+  where id = v_branch
+  for update;
+  if not found then raise exception 'Assigned branch not found'; end if;
+  if exists (
+    select 1 from jsonb_array_elements_text(coalesce(v_trips, '[]'::jsonb)) t(value)
+    where lower(trim(t.value)) = lower(v_trip)
+  ) then raise exception 'Trip already exists in this branch'; end if;
+
+  update public.branches
+  set trips = coalesce(v_trips, '[]'::jsonb) || jsonb_build_array(v_trip)
+  where id = v_branch;
+end $$;
+
+revoke all on function public.entry_add_branch_driver(text, text) from public, anon;
+grant execute on function public.entry_add_branch_driver(text, text) to authenticated;
+revoke all on function public.entry_add_branch_trip(text) from public, anon;
+grant execute on function public.entry_add_branch_trip(text) to authenticated;
+
 -- AFTER creating your own login in Authentication -> Users, make yourself admin:
 -- update public.profiles set role='admin' where email='YOUR-EMAIL';

@@ -1217,6 +1217,54 @@
       return h;
     };
 
+    V.branchsetup=()=>{
+      if(ROLE!=='entry')return'<div class="al bad">Branch Setup is available to entry users only.</div>';
+      const b=branchObj(MY_BRANCH),drivers=b.drivers||[],vehicles=b.vehicles||{},trips=b.trips||[];
+      return `<div class="bento bento-eq">
+        <div class="box" style="--i:0">
+          <div class="box-hdr"><h3>🚚 ${esc(branchName(MY_BRANCH))} Drivers &amp; Vehicles</h3><span class="tag b">${drivers.length} drivers</span></div>
+          <div class="chips">${drivers.map(d=>`<span class="chip"><b>${esc(d)}</b>${vehicles[d]?` <span class="veh-tag">${esc(vehicles[d])}</span>`:''}</span>`).join('')||'<span class="m">No drivers added yet.</span>'}</div>
+          <div class="fgrid" style="grid-template-columns:1fr 1fr">
+            <label>Driver Name<input id="bs_driver" placeholder="Driver name" autocomplete="off"></label>
+            <label>Vehicle No<input id="bs_vehicle" placeholder="e.g. MH-31-AB-1234" style="text-transform:uppercase" autocomplete="off"></label>
+          </div>
+          <div class="bar" style="margin:10px 0 0"><button type="button" id="bs_driver_btn" class="p" onclick="entryAddDriver()">+ Add Driver &amp; Vehicle</button></div>
+        </div>
+        <div class="box" style="--i:1">
+          <div class="box-hdr"><h3>🛣️ ${esc(branchName(MY_BRANCH))} Trips</h3><span class="tag b">${trips.length} trips</span></div>
+          <div class="chips">${trips.map(t=>`<span class="chip">${esc(t)}</span>`).join('')||'<span class="m">No trips added yet.</span>'}</div>
+          <div class="bar" style="margin:10px 0 0">
+            <input id="bs_trip" placeholder="New trip name" style="flex:1" onkeydown="if(event.key==='Enter')entryAddTrip()">
+            <button type="button" id="bs_trip_btn" class="p" onclick="entryAddTrip()">+ Add Trip</button>
+          </div>
+        </div>
+      </div>`;
+    };
+
+    async function entryAddDriver(){
+      const driver=$('#bs_driver').value.trim(),vehicle=$('#bs_vehicle').value.trim().toUpperCase();
+      if(!driver||!vehicle){toast('Driver name and vehicle number are required','err');return}
+      const btn=$('#bs_driver_btn');btn.disabled=true;
+      try{
+        const {error}=await sb.rpc('entry_add_branch_driver',{p_driver:driver,p_vehicle_no:vehicle});
+        if(error){toast(error.message,'err');return}
+        toast(`Added ${driver.toUpperCase()} with vehicle ${vehicle}`,'ok');
+        await load();go();
+      }finally{if(btn)btn.disabled=false}
+    }
+
+    async function entryAddTrip(){
+      const trip=$('#bs_trip').value.trim();
+      if(!trip){toast('Trip name is required','err');return}
+      const btn=$('#bs_trip_btn');btn.disabled=true;
+      try{
+        const {error}=await sb.rpc('entry_add_branch_trip',{p_trip:trip});
+        if(error){toast(error.message,'err');return}
+        toast(`Added trip ${trip}`,'ok');
+        await load();go();
+      }finally{if(btn)btn.disabled=false}
+    }
+
     function filterAdminEntries(){
       return S.rows.filter(r=>{
         if(BR_FILT!=='ALL'&&r.branch!==BR_FILT)return false;
@@ -1985,7 +2033,7 @@
 
     // Navigation & Boot
     const TABS=()=>{
-      if(ROLE!=='admin')return[['entry','Quick Entry'],['udash','Branch Dashboard']];
+      if(ROLE!=='admin')return[['entry','Quick Entry'],['udash','Branch Dashboard'],['branchsetup','Branch Setup']];
       const R=rows(),LS=logsFiltered(),miss=wh(R,LS).filter(x=>x.miss).length,pend=R.filter(r=>['PENDING','PARTIAL','ABSENT','GB OFFICE','NO DRS'].includes(st(r))).length,excN=miss+pend;
       return [['dash','Dashboard'],['entry','Entry'],['hours','Hours, KM & Attendance'],['official','Official Report'],['rep','Reports'],['exc','Exceptions'+(excN?` <span class="nb">${excN}</span>`:'')],['set','Settings'],['users','Users']];
     };

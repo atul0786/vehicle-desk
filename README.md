@@ -9,6 +9,7 @@ Ek hi `index.html`: login ke baad role aur assigned branch dekh kar page badalta
   - **Pure DRS Form:** DRS add/update karte waqt Vehicle IN/OUT ki zaroorat nahi — ek vehicle par 50+ DRS add aur update kar sakte ho.
   - **Driver vs All Tabs:** Right panel mein default **Selected Driver** ki DRS dikhti hai, aur **All** tab mein us date ki poori branch ki entries.
   - **Branch Dashboard:** Sirf apni assigned branch ke **Date-wise**, **Month-wise**, **Driver-wise**, **User-wise**, Hours/KM/Attendance aur CSV reports. Doosri branches aur `Delete` strictly blocked rehte hain.
+  - **Branch Setup:** Apni branch ke liye driver + vehicle number aur naye trips add kar sakte hain. Entry users existing branch setup ko edit ya delete nahi kar sakte.
 - **admin** login (All Branches Control):
   - Top bar mein **Branch Switcher** (`All Branches` ya specific branch).
   - **Dashboard:** Branch-wise comparison table, Live Fleet Status, 14-day SVG trend chart, Animated Ring Gauge & KPIs.
@@ -24,7 +25,7 @@ Ek hi `index.html`: login ke baad role aur assigned branch dekh kar page badalta
 ## Upgrade to v4 (Agar pehle se setup chal raha hai)
 
 1. **Supabase SQL Editor** kholo → `New query` → **`schema_v4.sql`** paste karke **Run** dabao.
-   - *(Isse `branches.vehicles`, `vehicle_logs` table, aur apni branch ki past-date update permissions ban jayengi aur purana IN/OUT/Absent data automatically backfill ho jayega. Bilkul naye project mein sirf **`schema.sql`** chalana hai.)*
+   - *(Isse `branches.vehicles`, `vehicle_logs` table, apni branch ki past-date update permissions, aur entry users ke Branch Setup RPCs ban jayenge; purana IN/OUT/Absent data automatically backfill ho jayega. Bilkul naye project mein sirf **`schema.sql`** chalana hai.)*
 2. **In-App User Creation enable karo (1-time, agar pehle nahi kiya):**
    - Supabase Dashboard → **Edge Functions** → **Deploy a new function** → **Via Editor**.
    - Function name: **`manage-users`** (`supabase/functions/manage-users/index.ts` paste karke Deploy dabao).
