@@ -1,6 +1,6 @@
--- Vehicle Desk Full Schema v4 (Multi-Branch + Vehicle Logs/Readings + Branch-wide Entry Edit)
+-- Vehicle Desk Full Schema v5 (Multi-Branch + Vehicle Logs/Readings + Branch Offices)
 -- Run once on a FRESH Supabase project in SQL Editor.
--- (If upgrading an existing database, run schema_v4.sql instead.)
+-- For an existing v4 database, run schema_v5.sql instead.
 
 create table public.branches(
   id text primary key,
@@ -8,6 +8,7 @@ create table public.branches(
   drivers jsonb not null default '[]'::jsonb,
   vehicles jsonb not null default '{}'::jsonb,
   trips jsonb not null default '["Trip-1","Trip-2","Trip-3"]'::jsonb,
+  offices jsonb not null default '["GB OFFICE"]'::jsonb,
   active boolean not null default true,
   created_at timestamptz not null default now());
 insert into public.branches(id,name,drivers) values
@@ -52,7 +53,7 @@ create table public.entries(
   entry_date date not null, trip text, driver text not null,
   in_time time, out_time time, drs text, ready_time time, close_time time,
   cn int check (cn>=0), art int check (art>=0), dcn int check (dcn>=0), dart int check (dart>=0),
-  spec text not null default '' check (spec in ('','ABSENT','GB OFFICE')),
+  spec text not null default '',
   remarks text,
   created_by uuid not null default auth.uid() references auth.users,
   created_at timestamptz not null default now(),
@@ -191,6 +192,92 @@ revoke all on function public.entry_add_branch_driver(text, text) from public, a
 grant execute on function public.entry_add_branch_driver(text, text) to authenticated;
 revoke all on function public.entry_add_branch_trip(text) from public, anon;
 grant execute on function public.entry_add_branch_trip(text) to authenticated;
+
+create or replace function public.manage_branch_office(
+  p_action text,
+  p_office_name text,
+  p_new_name text default null,
+  p_branch_id text default null
+) returns void
+language plpgsql security definer set search_path = public as $$
+declare
+  v_role text;
+  v_profile_branch text;
+  v_branch text;
+  v_office text := trim(coalesce(p_office_name, ''));
+  v_new_name text := trim(coalesce(p_new_name, ''));
+  v_action text := lower(trim(coalesce(p_action, '')));
+  v_offices jsonb;
+begin
+  if auth.uid() is null then raise exception 'Not authenticated'; end if;
+
+  select role, branch_id into v_role, v_profile_branch
+  from public.profiles
+  where id = auth.uid();
+  if not found or v_role not in ('admin', 'entry') then
+    raise exception 'Permission denied: admin or entry role required';
+  end if;
+
+  if v_role = 'entry' then
+    v_branch := v_profile_branch;
+  else
+    v_branch := coalesce(nullif(trim(p_branch_id), ''), v_profile_branch);
+  end if;
+
+  select offices into v_offices
+  from public.branches
+  where id = v_branch
+  for update;
+  if not found then raise exception 'Branch not found'; end if;
+  if jsonb_typeof(v_offices) is distinct from 'array' then
+    raise exception 'Branch office list is invalid';
+  end if;
+
+  if v_action = 'add' then
+    if v_office = '' then raise exception 'Office name is required'; end if;
+    if upper(v_office) = 'ABSENT' then raise exception 'ABSENT is reserved'; end if;
+    if exists (
+      select 1 from jsonb_array_elements_text(v_offices) o(value)
+      where lower(trim(o.value)) = lower(v_office)
+    ) then raise exception 'Office already exists in this branch'; end if;
+    update public.branches
+    set offices = v_offices || jsonb_build_array(v_office)
+    where id = v_branch;
+  elsif v_action = 'rename' then
+    if v_office = '' or v_new_name = '' then raise exception 'Old and new office names are required'; end if;
+    if upper(v_new_name) = 'ABSENT' then raise exception 'ABSENT is reserved'; end if;
+    if not exists (
+      select 1 from jsonb_array_elements_text(v_offices) o(value)
+      where o.value = v_office
+    ) then raise exception 'Office not found in this branch'; end if;
+    if exists (
+      select 1 from jsonb_array_elements_text(v_offices) o(value)
+      where o.value <> v_office and lower(trim(o.value)) = lower(v_new_name)
+    ) then raise exception 'Office already exists in this branch'; end if;
+    select jsonb_agg(
+      case when o.value = v_office then to_jsonb(v_new_name) else to_jsonb(o.value) end
+      order by o.ordinality
+    ) into v_offices
+    from jsonb_array_elements_text(v_offices) with ordinality as o(value, ordinality);
+    update public.branches set offices = v_offices where id = v_branch;
+  elsif v_action = 'delete' then
+    if v_office = '' then raise exception 'Office name is required'; end if;
+    if not exists (
+      select 1 from jsonb_array_elements_text(v_offices) o(value)
+      where o.value = v_office
+    ) then raise exception 'Office not found in this branch'; end if;
+    select coalesce(jsonb_agg(to_jsonb(o.value) order by o.ordinality), '[]'::jsonb)
+    into v_offices
+    from jsonb_array_elements_text(v_offices) with ordinality as o(value, ordinality)
+    where o.value <> v_office;
+    update public.branches set offices = v_offices where id = v_branch;
+  else
+    raise exception 'Unsupported office action';
+  end if;
+end $$;
+
+revoke all on function public.manage_branch_office(text, text, text, text) from public, anon;
+grant execute on function public.manage_branch_office(text, text, text, text) to authenticated;
 
 -- AFTER creating your own login in Authentication -> Users, make yourself admin:
 -- update public.profiles set role='admin' where email='YOUR-EMAIL';
