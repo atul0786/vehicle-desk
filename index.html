@@ -128,6 +128,7 @@
     }
     .pill:hover{border-color:var(--ink);color:var(--ink)}
     .pill.on{background:var(--hd);color:#fff;border-color:var(--hd)}
+    .pill.completed{color:var(--g);border-color:color-mix(in srgb,var(--g) 38%,var(--line));background:color-mix(in srgb,var(--g) 8%,var(--card))}
     :root[data-theme=dark] .pill.on{background:var(--y);color:#131E29;border-color:var(--y)}
 
     /* Bento Box Grid */
@@ -374,7 +375,7 @@
     let tab='dash',P={f:'',t:'',preset:'all'},HM='',FD='',BR_FILT='ALL',ENTRY_BR='',RPT_DATE='',RPT_TRIP='ALL',RPT_BR='ALL',RPT_SUB='overview',EXC_FILT='ALL';
     let ADM_MODE='quick',ADM_FILT={allDates:false,driver:'ALL',trip:'ALL',status:'ALL',q:''},SET_BR='',SEL_IDS=new Set();
     let UFILT={preset:'all',f:'',t:'',month:'',driver:'ALL',trip:'ALL',status:'ALL',user:'ALL',q:'',sub:'entries'};
-    let EUI={driver:'',rtab:'driver',bulkSet:false,tripByKey:{}},BUSY=false;
+    let EUI={driver:'',rtab:'driver',bulkSet:false,tripFlow:{}},BUSY=false;
 
     // Theme
     function applyTheme(t){
@@ -968,10 +969,16 @@
       if(EUI.driver&&!drvList.includes(EUI.driver))EUI.driver=drvList[0]||'';
       const vehicleOptions=[...new Set(Object.values(branchObj(brId).vehicles||{}).filter(Boolean))];
       const tripKey=`${brId}|${entryDate}|${EUI.driver}`;
-      const previousEntry=dayRows.filter(r=>r.driver===EUI.driver).sort((a,b)=>(a.createdAt||'').localeCompare(b.createdAt||'' )).pop();
-      const previousTripIndex=previousEntry?trList.indexOf(previousEntry.trip):-1;
-      const savedTrip=EUI.tripByKey[tripKey];
-      const defaultTrip=trList.includes(savedTrip)?savedTrip:trList[previousTripIndex>=0?Math.min(previousTripIndex+1,trList.length-1):0]||'Trip-1';
+      const driverRows=dayRows.filter(r=>r.driver===EUI.driver);
+      const completedTripIndexes=driverRows.map(r=>trList.indexOf(r.trip)).filter(i=>i>=0);
+      const highestCompletedTrip=Math.max(-1,...completedTripIndexes);
+      const flow=EUI.tripFlow[tripKey]||{visibleIndex:Math.max(0,highestCompletedTrip),selectedIndex:Math.max(0,highestCompletedTrip)};
+      flow.visibleIndex=Math.min(Math.max(flow.visibleIndex,Math.max(0,highestCompletedTrip)),trList.length-1);
+      flow.selectedIndex=Math.min(flow.selectedIndex,flow.visibleIndex);
+      EUI.tripFlow[tripKey]=flow;
+      const visibleTrips=trList.slice(0,flow.visibleIndex+1);
+      const defaultTrip=trList[flow.selectedIndex]||trList[0]||'Trip-1';
+      const canAddNextTrip=flow.visibleIndex<trList.length-1&&completedTripIndexes.includes(flow.visibleIndex);
 
       let h=`<div class="box" style="--i:0">
         <div class="box-hdr">
@@ -1041,7 +1048,12 @@
             <span class="entry-drs-title">📦 DRS ENTRY FOR ${esc(d)}</span>
             <div class="entry-trip-pick">
               <span class="entry-trip-label">SELECT TRIP:</span>
-              <div class="pills" id="q_trips">${trList.map(t=>`<button type="button" class="pill ${t===defTrip?'on':''}" data-trip="${esc(t)}" onclick="$$('#q_trips .pill').forEach(x=>x.classList.remove('on'));this.classList.add('on')">${esc(t)}</button>`).join('')}</div>
+              <div class="pills" id="q_trips">${visibleTrips.map((t,idx)=>{
+                const count=driverRows.filter(r=>r.trip===t).length,completed=count>0;
+                return `<button type="button" class="pill ${t===defTrip?'on':''} ${completed?'completed':''}" data-act="select-trip" data-trip-index="${idx}" data-br="${esc(brId)}" data-date="${esc(entryDate)}" data-drv="${esc(d)}" data-trip="${esc(t)}" title="${completed?`${count} DRS saved`:'Current trip'}">${completed?'✓ ':''}${esc(t)}${count>1?` (${count})`:''}</button>`;
+              }).join('')}
+                ${canAddNextTrip?`<button type="button" class="s xs" data-act="next-trip" data-br="${esc(brId)}" data-date="${esc(entryDate)}" data-drv="${esc(d)}">➕ Next Trip: ${esc(trList[flow.visibleIndex+1])}</button>`:''}
+              </div>
               <input type="hidden" id="q_trip_fallback" value="${esc(defTrip)}">
             </div>
           </div>
@@ -2101,10 +2113,21 @@
     };
 
     // Delegated Events
-    function advanceEntryTrip(brId,entryDate,driver,trip){
-      const trips=tripsForBranch(brId),currentIndex=trips.indexOf(trip);
-      if(currentIndex<0)return;
-      EUI.tripByKey[`${brId}|${entryDate}|${driver}`]=trips[Math.min(currentIndex+1,trips.length-1)];
+    function selectEntryTrip(brId,entryDate,driver,index){
+      const key=`${brId}|${entryDate}|${driver}`,flow=EUI.tripFlow[key];
+      if(flow&&index>=0&&index<=flow.visibleIndex)flow.selectedIndex=index;
+    }
+
+    function revealNextEntryTrip(brId,entryDate,driver){
+      const trips=tripsForBranch(brId),key=`${brId}|${entryDate}|${driver}`,flow=EUI.tripFlow[key];
+      if(!flow||flow.visibleIndex>=trips.length-1)return;
+      const currentTrip=trips[flow.visibleIndex];
+      if(!S.rows.some(r=>r.branch===brId&&r.date===entryDate&&r.driver===driver&&r.trip===currentTrip)){
+        toast(`Save a DRS for ${currentTrip} before adding the next trip.`,'err');return;
+      }
+      flow.visibleIndex++;
+      flow.selectedIndex=flow.visibleIndex;
+      go();
     }
 
     $('#v').addEventListener('click',async e=>{
@@ -2113,6 +2136,11 @@
       if(act==='pick-drv'){
         EUI.driver=btn.dataset.drv;go();
         const p=$('#step2-panel');if(p&&window.innerWidth<768)p.scrollIntoView({behavior:'smooth',block:'nearest'});
+      }else if(act==='select-trip'){
+        selectEntryTrip(btn.dataset.br,btn.dataset.date,btn.dataset.drv,+btn.dataset.tripIndex);
+        $$('#q_trips .pill').forEach(x=>x.classList.toggle('on',x===btn));
+      }else if(act==='next-trip'){
+        revealNextEntryTrip(btn.dataset.br,btn.dataset.date,btn.dataset.drv);
       }else if(act==='jump-status'){
         const s=btn.dataset.status;
         if(s==='ALL DELIVERED'){ADM_MODE='log';ADM_FILT.allDates=true;ADM_FILT.status=s;tab='entry';go()}
@@ -2153,7 +2181,7 @@
           if(!vlOk)return;
         }
         btn.disabled=true;const ok=await insertEntry(o);btn.disabled=false;
-        if(ok){advanceEntryTrip(br,dStr,drv,selTrip);go()}
+        if(ok)go()
       }
     });
     $('#v').addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(t)showTT(e,t.dataset.tip);else hideTT()});
@@ -2217,7 +2245,7 @@
       tab=ROLE==='admin'?'dash':'entry';renderWho();go();
     }
 
-    async function logout(){await sb.auth.signOut();S.rows=[];S.logs=[];S.users=[];ROLE='';ME=null;EUI={driver:'',rtab:'driver',bulkSet:false,tripByKey:{}};UFILT={preset:'all',f:'',t:'',month:'',driver:'ALL',trip:'ALL',status:'ALL',user:'ALL',q:'',sub:'entries'};showLogin()}
+    async function logout(){await sb.auth.signOut();S.rows=[];S.logs=[];S.users=[];ROLE='';ME=null;EUI={driver:'',rtab:'driver',bulkSet:false,tripFlow:{}};UFILT={preset:'all',f:'',t:'',month:'',driver:'ALL',trip:'ALL',status:'ALL',user:'ALL',q:'',sub:'entries'};showLogin()}
 
     async function boot(){
       if(SB_URL.includes('YOUR-')){$('#v').innerHTML='<div class="al bad">Set SB_URL and SB_KEY at the top of index.html.</div>';return}
