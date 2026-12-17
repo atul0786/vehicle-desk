@@ -374,7 +374,7 @@
     let tab='dash',P={f:'',t:'',preset:'all'},HM='',FD='',BR_FILT='ALL',ENTRY_BR='',RPT_DATE='',RPT_TRIP='ALL',RPT_BR='ALL',RPT_SUB='overview',EXC_FILT='ALL';
     let ADM_MODE='quick',ADM_FILT={allDates:false,driver:'ALL',trip:'ALL',status:'ALL',q:''},SET_BR='',SEL_IDS=new Set();
     let UFILT={preset:'all',f:'',t:'',month:'',driver:'ALL',trip:'ALL',status:'ALL',user:'ALL',q:'',sub:'entries'};
-    let EUI={driver:'',rtab:'driver',bulkSet:false},BUSY=false;
+    let EUI={driver:'',rtab:'driver',bulkSet:false,tripByKey:{}},BUSY=false;
 
     // Theme
     function applyTheme(t){
@@ -423,7 +423,7 @@
     const fromDB=r=>{
       const spec=r.spec||'',officeDrop=!!spec&&spec!=='ABSENT';
       return{
-        id:r.id,branch:r.branch_id||'MAIN',date:r.entry_date,trip:r.trip||'',driver:r.driver,
+        id:r.id,branch:r.branch_id||'MAIN',date:r.entry_date,trip:r.trip||'',driver:r.driver,createdAt:r.created_at||'',
         inT:hh(r.in_time),outT:hh(r.out_time),drs:r.drs||'',ready:hh(r.ready_time),close:hh(r.close_time),
         cn:r.cn,art:r.art,dcn:officeDrop&&r.cn!=null?r.cn:r.dcn,dart:officeDrop&&r.art!=null?r.art:r.dart,
         spec,rem:r.remarks||'',createdBy:r.created_by||''
@@ -966,6 +966,12 @@
       const drvList=driversForBranch(brId),trList=tripsForBranch(brId),officeList=officesForBranch(brId),Hday=wh(dayRows,dayLogs);
       if(!EUI.driver&&drvList.length)EUI.driver=drvList[0];
       if(EUI.driver&&!drvList.includes(EUI.driver))EUI.driver=drvList[0]||'';
+      const vehicleOptions=[...new Set(Object.values(branchObj(brId).vehicles||{}).filter(Boolean))];
+      const tripKey=`${brId}|${entryDate}|${EUI.driver}`;
+      const previousEntry=dayRows.filter(r=>r.driver===EUI.driver).sort((a,b)=>(a.createdAt||'').localeCompare(b.createdAt||'' )).pop();
+      const previousTripIndex=previousEntry?trList.indexOf(previousEntry.trip):-1;
+      const savedTrip=EUI.tripByKey[tripKey];
+      const defaultTrip=trList.includes(savedTrip)?savedTrip:trList[previousTripIndex>=0?Math.min(previousTripIndex+1,trList.length-1):0]||'Trip-1';
 
       let h=`<div class="box" style="--i:0">
         <div class="box-hdr">
@@ -1000,7 +1006,7 @@
         const inT=(l&&l.inT)||(w.in!=null?minToHHMM(w.in):''),outT=(l&&l.outT)||(w.out!=null?minToHHMM(w.out):'');
         const inR=l?l.inR:null,outR=l?l.outR:null;
         const kmRun=(!isAbs&&inR!=null&&outR!=null&&outR>=inR)?+(outR-inR).toFixed(1):null;
-        const defTrip=trList[0]||'Trip-1';
+        const defTrip=defaultTrip;
 
         h+=`<div id="step2-panel" style="border-top:2px solid var(--y);padding-top:10px;margin-top:2px">
           <div class="box-hdr" style="margin-bottom:8px">
@@ -1022,7 +1028,7 @@
               </div>
             </div>
             <div class="vgrid">
-              <label>Vehicle No<input id="vl_veh" value="${esc(veh)}" placeholder="MH-31-XX-0000" ${isAbs?'disabled':''}></label>
+              <label>Vehicle No (select or type)<input id="vl_veh" list="vl_vehicle_options" value="${esc(veh)}" placeholder="MH-31-XX-0000" ${isAbs?'disabled':''}><datalist id="vl_vehicle_options">${vehicleOptions.map(v=>`<option value="${esc(v)}"></option>`).join('')}</datalist></label>
               <label>IN Time<div class="trow"><input id="vl_inT" type="time" value="${esc(inT)}" ${isAbs?'disabled':''}><button type="button" class="now-btn" onclick="$('#vl_inT').value=nowHHMM()" ${isAbs?'disabled':''}>Now</button></div></label>
               <label>IN Reading (km)<input id="vl_inR" type="number" step="0.1" min="0" value="${inR??''}" placeholder="e.g. 45210" ${isAbs?'disabled':''}></label>
               <label>OUT Time<div class="trow"><input id="vl_outT" type="time" value="${esc(outT)}" ${isAbs?'disabled':''}><button type="button" class="now-btn" onclick="$('#vl_outT').value=nowHHMM()" ${isAbs?'disabled':''}>Now</button></div></label>
@@ -1035,7 +1041,7 @@
             <span class="entry-drs-title">📦 DRS ENTRY FOR ${esc(d)}</span>
             <div class="entry-trip-pick">
               <span class="entry-trip-label">SELECT TRIP:</span>
-              <div class="pills" id="q_trips">${trList.map((t,idx)=>`<button type="button" class="pill ${idx===0?'on':''}" data-trip="${esc(t)}" onclick="$$('#q_trips .pill').forEach(x=>x.classList.remove('on'));this.classList.add('on')">${esc(t)}</button>`).join('')}</div>
+              <div class="pills" id="q_trips">${trList.map(t=>`<button type="button" class="pill ${t===defTrip?'on':''}" data-trip="${esc(t)}" onclick="$$('#q_trips .pill').forEach(x=>x.classList.remove('on'));this.classList.add('on')">${esc(t)}</button>`).join('')}</div>
               <input type="hidden" id="q_trip_fallback" value="${esc(defTrip)}">
             </div>
           </div>
@@ -2095,6 +2101,12 @@
     };
 
     // Delegated Events
+    function advanceEntryTrip(brId,entryDate,driver,trip){
+      const trips=tripsForBranch(brId),currentIndex=trips.indexOf(trip);
+      if(currentIndex<0)return;
+      EUI.tripByKey[`${brId}|${entryDate}|${driver}`]=trips[Math.min(currentIndex+1,trips.length-1)];
+    }
+
     $('#v').addEventListener('click',async e=>{
       const btn=e.target.closest('[data-act]');if(!btn)return;
       const act=btn.dataset.act;
@@ -2141,7 +2153,7 @@
           if(!vlOk)return;
         }
         btn.disabled=true;const ok=await insertEntry(o);btn.disabled=false;
-        if(ok)go();
+        if(ok){advanceEntryTrip(br,dStr,drv,selTrip);go()}
       }
     });
     $('#v').addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(t)showTT(e,t.dataset.tip);else hideTT()});
@@ -2205,7 +2217,7 @@
       tab=ROLE==='admin'?'dash':'entry';renderWho();go();
     }
 
-    async function logout(){await sb.auth.signOut();S.rows=[];S.logs=[];S.users=[];ROLE='';ME=null;UFILT={preset:'all',f:'',t:'',month:'',driver:'ALL',trip:'ALL',status:'ALL',user:'ALL',q:'',sub:'entries'};showLogin()}
+    async function logout(){await sb.auth.signOut();S.rows=[];S.logs=[];S.users=[];ROLE='';ME=null;EUI={driver:'',rtab:'driver',bulkSet:false,tripByKey:{}};UFILT={preset:'all',f:'',t:'',month:'',driver:'ALL',trip:'ALL',status:'ALL',user:'ALL',q:'',sub:'entries'};showLogin()}
 
     async function boot(){
       if(SB_URL.includes('YOUR-')){$('#v').innerHTML='<div class="al bad">Set SB_URL and SB_KEY at the top of index.html.</div>';return}

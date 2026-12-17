@@ -6,7 +6,8 @@ Ek hi `index.html`: login ke baad role aur assigned branch dekh kar page badalta
 - **entry** login (Branch-locked):
   - **Quick Entry (Any-Date Register Mode):** Upar **Entry Date** picker (`Today`, `Yesterday`, ya koi bhi pichhli date) se manual register ke hisaab se subah pichhle din ki saari entries & updates ek saath chadha sakte ho (apni branch ki past dates edit karna bhi allowed hai; Delete sirf `admin` ke liye hai).
   - **Alag Vehicle IN/OUT + Reading Bar:** Driver select karne par `Selected` line mein hi **Vehicle No**, **Vehicle IN Time + IN Reading**, **Vehicle OUT Time + OUT Reading**, aur **Absent / Present** button dikhta hai (`vehicle_logs` table).
-  - **Pure DRS Form:** DRS add/update karte waqt Vehicle IN/OUT ki zaroorat nahi — ek vehicle par 50+ DRS add aur update kar sakte ho.
+  - **Pure DRS Form:** DRS add/update karte waqt Vehicle IN/OUT ki zaroorat nahi — ek vehicle par 50+ DRS add aur update kar sakte ho. Driver tile par assigned vehicle number dikhega; Vehicle No field mein branch ke saved numbers suggestions ke roop mein milenge, aur custom number type bhi kar sakte ho.
+  - **Trip Selection:** Nayi DRS save hone ke baad agla configured trip select hota hai (Trip-1 → Trip-2). Date/driver ke existing DRS se bhi next trip infer hota hai; har trip selection manually badli ja sakti hai.
   - **Driver vs All Tabs:** Right panel mein default **Selected Driver** ki DRS dikhti hai, aur **All** tab mein us date ki poori branch ki entries.
   - **Branch Dashboard:** Sirf apni assigned branch ke **Date-wise**, **Month-wise**, **Driver-wise**, **User-wise**, Hours/KM/Attendance aur CSV reports. Doosri branches aur `Delete` strictly blocked rehte hain.
   - **Branch Setup:** Apni branch ke liye driver + vehicle number aur naye trips add kar sakte hain. Entry users existing drivers/trips ko edit ya delete nahi kar sakte; offices ko add, rename aur remove kar sakte hain.
